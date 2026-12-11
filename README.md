@@ -1,5 +1,8 @@
 # PortföyOptim — BIST 30 ML Destekli Portföy Optimizasyonu
 
+- [`projem/README.md`](projem/README.md) — Modül bazlı detaylı açıklamalar
+- [`projem/haftalik_tahmin_rehberi.md`](projem/haftalik_tahmin_rehberi.md) — Haftalık tahmin operasyon rehberi
+
 Modern Portföy Teorisi (MPT), Black-Litterman dengeleme, ARIMA zaman serisi modelleri ve LSTM derin öğrenmeyi bir araya getirerek BIST 30 hisseleri için getiri/risk tahmini ve optimal portföy önerisi sunan Flask tabanlı web uygulaması.
 
 > **Not:** Uygulama kaynak kodu `projem/` klasöründedir. Veritabanı (`mpt_veritabani.db`) ve eğitilmiş LSTM modelleri (`lstm_models/`) depo kökünde tutulur.
@@ -416,8 +419,7 @@ Bu proje bir **bitirme tezi** çalışmasıdır. Sunulan tahminler, portföy ön
 
 ## Ek Dokümantasyon
 
-- [`projem/README.md`](projem/README.md) — Modül bazlı detaylı açıklamalar
-- [`projem/haftalik_tahmin_rehberi.md`](projem/haftalik_tahmin_rehberi.md) — Haftalık tahmin operasyon rehberi
+
 
 ## Lisans
 
