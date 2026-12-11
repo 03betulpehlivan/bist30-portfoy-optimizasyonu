@@ -1,5 +1,5 @@
 # PortföyOptim — BIST 30 ML Destekli Portföy Optimizasyonu
-
+[![CI/CD](https://github.com/03betulpehlivan/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/03betulpehlivan/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml)
 - [`projem/README.md`](projem/README.md) — Modül bazlı detaylı açıklamalar
 - [`projem/haftalik_tahmin_rehberi.md`](projem/haftalik_tahmin_rehberi.md) — Haftalık tahmin operasyon rehberi
 
@@ -424,4 +424,4 @@ Bu proje bir **bitirme tezi** çalışmasıdır. Sunulan tahminler, portföy ön
 ## Lisans
 
 Bitirme tezi projesi — akademik kullanım.
-[![CI/CD](https://github.com/03betulpehlivan/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/03betulpehlivan/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml)
+
