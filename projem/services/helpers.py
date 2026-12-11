@@ -1,4 +1,4 @@
-SUPPORTED_HORIZON_MONTHS = (1, 3, 6, )
+SUPPORTED_HORIZON_MONTHS = (1, 3, 6, 12 )
 
 
 def sanitize_months(value, default=12):
