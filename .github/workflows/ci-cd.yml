@@ -37,3 +37,29 @@ jobs:
         with:
           name: test-raporu-${{ matrix.python-version }}
           path: test-raporu-${{ matrix.python-version }}.xml
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: GitHub paket deposuna giriş
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker imajını oluştur ve yükle
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/portfoyoptim:latest
