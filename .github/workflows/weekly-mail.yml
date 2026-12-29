@@ -1,0 +1,54 @@
+name: BIST30 haftalık e-posta
+on:
+  workflow_run:
+    workflows: [model-jobs]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: Son yayımlanan raporu test olarak gönder
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-mail
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'schedule' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: tahmin-verisi
+          path: market-data
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install reportlab==4.4.3 xlsxwriter==3.2.5
+      - name: Raporu oluştur ve doğrula
+        env:
+          MODEL_RUN: ${{ github.event.workflow_run.html_url }}
+        run: python projem/weekly_mail.py
+      - name: Gmail ile gönder
+        if: github.event_name == 'workflow_run' || inputs.send_test
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python projem/weekly_mail.py --send
