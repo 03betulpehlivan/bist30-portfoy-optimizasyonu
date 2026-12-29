@@ -21,6 +21,61 @@ def pct(x):
     return "—" if x is None else f"%{100*x:.2f}".replace(".", ",")
 
 
+def previous_report(con, day):
+    # Compare with the preceding published batch, even if its results are pending.
+    prior = con.execute("""SELECT max(date(tahmin_tarihi)) FROM tahminler
+        WHERE tahmin_horizon=5 AND date(tahmin_tarihi) < ?
+        AND tahmini_getiri IS NOT NULL""", (day.isoformat(),)).fetchone()[0]
+    headers = ["Hisse", "Tahmin", "Gerçekleşen", "Mutlak hata (puan)", "Yön"]
+    if not prior:
+        return "Önceki tahmin", ["Daha eski haftalık kayıt yok."], headers, []
+    rows = con.execute("""SELECT ticker,tahmini_getiri,gerceklesen_getiri FROM (
+        SELECT *,row_number() OVER (PARTITION BY ticker ORDER BY tahmin_tarihi DESC,id DESC) AS rn
+        FROM tahminler WHERE date(tahmin_tarihi)=? AND tahmin_horizon=5)
+        WHERE rn=1 AND tahmini_getiri IS NOT NULL ORDER BY ticker""", (prior,))
+    values = []
+    errors = []
+    correct = 0
+    for ticker, forecast, actual in rows:
+        error, direction = None, "Bekliyor"
+        if actual is not None:
+            error = abs(forecast-actual)*100
+            errors.append(error)
+            match = (forecast*actual > 0 or forecast == actual == 0)
+            correct += int(match)
+            direction = "Doğru" if match else "Yanlış"
+        values.append((ticker.removesuffix(".IS"), forecast, actual, error, direction))
+    n = len(errors)
+    score = (f"Yön başarısı {correct}/{n} ({pct(correct/n)})  ·  "
+             f"Ortalama mutlak hata {number(sum(errors)/n)} puan" if n else "Sonuçlar bekleniyor")
+    notes = [f"{score}  ·  Bekleyen {len(values)-n}"]
+    port = con.execute("""SELECT portfoy_tahmini_getiri,portfoy_gerceklesen_getiri,benchmark_getiri
+        FROM portfoy_performans WHERE date(tahmin_tarihi)=? AND tahmin_horizon=5
+        ORDER BY tahmin_tarihi DESC,id DESC LIMIT 1""", (prior,)).fetchone()
+    if port:
+        expected, realized, benchmark = port
+        notes.append(f"AI portföyü  ·  Tahmin {pct(expected)}  ·  Gerçekleşen {pct(realized)}  ·  BIST30 {pct(benchmark)}")
+        if realized is not None and benchmark is not None:
+            notes.append(f"Portföy getirisi − BIST30 getirisi = {number(100*(realized-benchmark))} puan")
+        else:
+            notes.append("Endeks karşılaştırması için sonuç bekleniyor.")
+    else:
+        notes.append("Bu tarihte portföy kaydı yok.")
+    label = date.fromisoformat(prior).strftime("%d.%m.%Y")
+    if (day-date.fromisoformat(prior)).days > 10:
+        notes.append("İki tahmin tarihi arasında haftalık kayıtlar eksik.")
+    return "Önceki tahmin · "+label, notes, headers, values
+
+
+def number(x):
+    return "—" if x is None else f"{x:.2f}".replace(".", ",")
+
+
+def display(row):
+    return [v if isinstance(v,str) else number(v) if len(row)==5 and i==3 else pct(v)
+            for i,v in enumerate(row)]
+
+
 def report():
     db = DATA / "tahmin_verisi.db"
     meta = market_data.verify_status(DATA / "durum.json", db)
@@ -33,6 +88,7 @@ def report():
     label = day.strftime("%d.%m.%Y")
     con = sqlite3.connect(db.resolve().as_uri()+"?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
+    previous = previous_report(con, day)
     portfolio = con.execute("""SELECT * FROM portfoy_performans
         WHERE date(tahmin_tarihi)=? AND tahmin_horizon=5
         ORDER BY tahmin_tarihi DESC LIMIT 1""", (day.isoformat(),)).fetchone()
@@ -51,31 +107,55 @@ def report():
     title = f"BIST30 haftalık tahminleri · {label}"
     headers = ["Hisse", "Tahmini getiri", "Yükseliş olasılığı", "Portföy ağırlığı"]
     values = [(t.removesuffix(".IS"), r, p, weights.get(t, 0)) for t,r,p in rows]
-    table = [[t,pct(r),pct(p),pct(w)] for t,r,p,w in values]
     note = f"{len(rows)} hisse · 5 işlem günü · Model tahminidir, yatırım tavsiyesi değildir."
+    current = ("Yeni tahmin · "+label,
+               [note, summary, "Haftalık %95 VaR "+pct(portfolio["var_95"])], headers, values)
+    sections = [previous, current]
     OUT.mkdir(exist_ok=True)
-    body = '<div style="font:15px Arial;color:#153451;max-width:680px">'
-    body += f'<h2>{title}</h2><p>{note}</p><p>{summary}</p><table width="100%" cellpadding="7">'
-    for i,row in enumerate([headers]+table):
-        style = "background:#143556;color:white" if not i else "background:#eef6fa" if i%2 else ""
-        body += f'<tr style="{style}">' + "".join(f"<td>{html.escape(x)}</td>" for x in row) + "</tr>"
-    body += '</table><p><a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">Arayüz demosunu aç</a></p></div>'
+    body = '<div style="font:14px Arial;color:#153451;max-width:680px">'
+    body += f'<h2>{title}</h2>'
+    plain = [title]
+    for heading, notes, columns, data in sections:
+        plain.extend(["",heading,*notes])
+        body += f'<h3 style="color:#08776b">{heading}</h3>'
+        body += "".join(f"<p>{html.escape(line)}</p>" for line in notes)
+        if not data:
+            continue
+        body += '<table width="100%" cellpadding="6" style="font-size:13px">'
+        for i,row in enumerate([columns]+[display(r) for r in data]):
+            plain.append(" | ".join(row))
+            style = "background:#143556;color:white" if not i else "background:#eef6fa" if i%2 else ""
+            body += f'<tr style="{style}">' + "".join(f"<td>{html.escape(x)}</td>" for x in row) + "</tr>"
+        body += "</table>"
+    body += '<p><a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">Arayüz demosunu aç</a></p></div>'
     (OUT/"body.html").write_text(body,encoding="utf8")
-    (OUT/"body.txt").write_text("\n".join([title,note,summary]+[" | ".join(r) for r in [headers]+table]),encoding="utf8")
+    (OUT/"body.txt").write_text(chr(10).join(plain),encoding="utf8")
+    attachments(sections,title)
+    print(title, len(rows), "hisse", previous[0], len(previous[3]), "hisse")
+
+
+def attachments(sections,title):
     import xlsxwriter
     with xlsxwriter.Workbook(str(OUT/"BIST30.xlsx"), {"strings_to_formulas":False,"strings_to_urls":False}) as book:
-        sheet = book.add_worksheet(label)
-        sheet.set_column(0,3,23)
-        sheet.merge_range("A1:D1",title)
-        sheet.merge_range("A2:D2",summary)
-        sheet.merge_range("A3:D3",note)
-        sheet.write_row(3,0,headers,book.add_format({"bold":True,"bg_color":"#D9EAF4"}))
-        fmt = book.add_format({"num_format":"0.00%"})
-        for i,row in enumerate(values,4):
-            sheet.write_string(i,0,row[0])
-            sheet.write_row(i,1,row[1:],fmt)
-        sheet.freeze_panes(4,1)
-        sheet.autofilter(3,0,len(values)+3,3)
+        head = book.add_format({"bold":True,"bg_color":"#D9EAF4"})
+        percent = book.add_format({"num_format":"0.00%"})
+        points = book.add_format({"num_format":"0.00"})
+        for heading, notes, columns, data in sections:
+            sheet = book.add_worksheet(heading)
+            end = len(columns)-1
+            sheet.set_column(0,end,24)
+            sheet.merge_range(0,0,0,end,heading,head)
+            for i,line in enumerate(notes,1):
+                sheet.merge_range(i,0,i,end,line)
+            start = len(notes)+1
+            sheet.write_row(start,0,columns,head)
+            for i,row in enumerate(data,start+1):
+                for j,value in enumerate(row):
+                    fmt = points if end==4 and j==3 else percent
+                    sheet.write(i,j,value,None if isinstance(value,str) else fmt)
+            sheet.freeze_panes(start+1,1)
+            if data:
+                sheet.autofilter(start,0,start+len(data),end)
     from reportlab.pdfgen.canvas import Canvas
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
@@ -84,21 +164,23 @@ def report():
     pdfmetrics.registerFont(TTFont("Report",str(font)))
     pdf = Canvas(str(OUT/"BIST30.pdf"), pagesize=(595,842))
     pdf.setTitle(title)
-    pdf.setFillColorRGB(.07,.19,.32)
-    pdf.setFont("Report",19)
-    pdf.drawString(32,796,title)
-    pdf.setFont("Report",10)
-    pdf.drawString(32,770,note)
-    pdf.drawString(32,746,summary)
-    for i,row in enumerate([headers]+table):
-        y = 710-i*min(21,660/len(rows))
-        pdf.setFillColorRGB(*((.07,.19,.32) if not i else (.93,.96,.98) if i%2 else (1,1,1)))
-        pdf.rect(30,y-5,535,19,fill=1,stroke=0)
-        pdf.setFillColorRGB(*((1,1,1) if not i else (.07,.19,.32)))
-        for x,text in zip([40,145,280,430],row):
-            pdf.drawString(x,y,text)
+    for heading, notes, columns, data in sections:
+        pdf.setFillColorRGB(.07,.19,.32)
+        pdf.setFont("Report",18)
+        pdf.drawString(32,796,"BIST30  /  "+heading)
+        pdf.setFont("Report",10)
+        for i,line in enumerate(notes):
+            pdf.drawString(32,769-18*i,line)
+        positions = [40,122,216,320,467] if len(columns)==5 else [40,145,280,430]
+        for i,row in enumerate([columns]+[display(r) for r in data]):
+            y = 681-i*min(20,630/max(1,len(data)))
+            pdf.setFillColorRGB(*((.07,.19,.32) if not i else (.93,.96,.98) if i%2 else (1,1,1)))
+            pdf.rect(30,y-5,535,19,fill=1,stroke=0)
+            pdf.setFillColorRGB(*((1,1,1) if not i else (.07,.19,.32)))
+            for x,text in zip(positions,row):
+                pdf.drawString(x,y,text)
+        pdf.showPage()
     pdf.save()
-    print(title, len(rows), "hisse")
 
 
 def send():
