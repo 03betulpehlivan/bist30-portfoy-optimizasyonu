@@ -1,0 +1,44 @@
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<style>
+.dashboard-content::before {
+  content: "Arayüz demosu · Veriler örnektir. Canlı tahmin ve kayıt işlemleri kapalıdır.";
+  display: block; background: #fff4d6; color: #704006; border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 16px; font: 600 14px/1.5 system-ui;
+}
+</style>
+<script>
+(() => {
+  const message = "Bu işlem için Flask sunucusu gerekir. Şu anda arayüz demosundasınız.";
+  const examples = {
+    "/api/bist30_live": {
+      success: true, as_of: "Demo", bist30_avg_change_pct: 0.4,
+      tickers: [
+        {ticker:"THYAO", price:300, change_pct:1.2},
+        {ticker:"ASELS", price:150, change_pct:-0.6},
+        {ticker:"AKBNK", price:72, change_pct:0.6}
+      ]
+    },
+    "/api/crash_radar": {probability:25, level:"Düşük · Demo", message:"Örnek risk göstergesi"},
+    "/api/macro_dashboard": {available:true, stress_label:"Düşük", regime_label:"Normal seyir",
+      message:"Örnek makro veriler", metrics:{usdtry_mom_20d_pct:1.2, xu100_trend_pct:2.4}},
+    "/api/portfolios": {success:true, portfolios:[]},
+    "/api/upcoming_ipos": {ipos:[]},
+    "/api/ipo_backtest": {dogrulanmis_kayit:0, toplam_kayit:0, kalite_etiket:"Demo",
+      kalite_renk:"#64748b", metrikler:[], backtest_aciklama:"Demo modunda geçmiş test sonuçları gösterilmez.", kalite_yorumu:message}
+  };
+  window.fetch = async (url, options = {}) => {
+    const data = (options.method || "GET") === "GET" && examples[url];
+    return new Response(JSON.stringify(data || {success:false, error:message, message}),
+                        {status:data ? 200 : 503, headers:{"Content-Type":"application/json"}});
+  };
+  function explain(event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    alert(message);
+  }
+  document.addEventListener("submit", explain, true);
+  document.addEventListener("click", event => {
+    if (event.target.closest('a[href^="/"], [onclick*="location.href"]')) explain(event);
+  }, true);
+})();
+</script>
