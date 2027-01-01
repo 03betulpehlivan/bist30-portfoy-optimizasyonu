@@ -7,13 +7,15 @@
 BIST 30 hisseleri için her hafta yenilenen yapay zekâ tahminleri,<br>
 portföy önerisi ve herkese açık başarı karnesi.
 
-**[Canlı siteyi aç](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/)** · [Nasıl tahmin ediyor?](#nasıl-tahmin-ediyor) · [Kurulum](#kurulum) · [Teknik belge](docs/TEKNIK.md)
+<a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/"><img src="docs/gorseller/dugme-site.svg" height="46" alt="Canlı siteyi aç"></a>
+
+[Neler var?](#neler-var) · [Nasıl tahmin ediyor?](#nasıl-tahmin-ediyor) · [Ne kadar başarılı?](#ne-kadar-başarılı) · [Mimari](#mimari) · [Kurulum](#kurulum) · [Teknik belge](docs/TEKNIK.md)
 
 [![tests](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/tests.yml)
 [![CI/CD](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml/badge.svg?branch=master)](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml)
 [![GitHub Pages](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/pages.yml/badge.svg?branch=master)](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/pages.yml)
 
-<a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/"><img src="docs/gorseller/ana-sayfa.webp" alt="Ana sayfa: haftanın yükseliş beklenen hisseleri ve önerilen portföyün endeksle karşılaştırması"></a>
+<a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/"><img src="docs/gorseller/tanitim.webp" alt="Sitenin bilgisayarda ve telefonda görünümü: haftanın yükseliş beklenen hisseleri ve önerilen portföyün endeksle karşılaştırması"></a>
 
 </div>
 
@@ -52,20 +54,33 @@ Depodaki **Flask uygulaması** aynı tahminlerin üzerine üyelik, kayıtlı por
 
 ## Nasıl tahmin ediyor?
 
+Bir haftada borsanın yönünü güvenilir biçimde bilmek mümkün değil. Bu yüzden sistem, hangi hissenin diğerlerinden iyi gideceğini bulmaya çalışır.
+
 ```mermaid
 flowchart LR
-    A["Hisse fiyatları, dolar,<br/>petrol, BIST 100"] --> B["İstatistik<br/>ARIMA + Black-Litterman"]
-    A --> C["Derin öğrenme<br/>LSTM"]
-    D["~125 BIST hissesinin<br/>2010'dan beri fiyatları"] --> E["Sıralama modeli"]
-    B --> F["30 hissenin<br/>sıralaması"]
-    C --> F
-    E --> F
+    A["30 hissenin fiyatları,<br/>dolar, petrol, BIST 100"] --> B["ARIMA +<br/>Black-Litterman"]
+    A --> C["LSTM"]
+    D["~125 BIST hissesinin<br/>2010'dan beri verisi"] --> E["Sıralama modeli"]
+    B --> O["Ortak beklenti"]
+    C --> O
+    O -- "%30" --> F["30 hissenin<br/>sıralaması"]
+    E -- "%70" --> F
     F --> G["İlk 8 hisse"]
     G --> H["Portföy dağılımı"]
     H --> I["5 iş günü sonra<br/>karne"]
+    classDef vurgu fill:#0284c7,stroke:#38bdf8,color:#ffffff
+    class E,F,H vurgu
 ```
 
-Bir haftada borsanın yönünü güvenilir biçimde bilmek mümkün değil. Bu yüzden sistem, hangi hissenin diğerlerinden iyi gideceğini bulmaya çalışır. Son sıralamanın %70'i sıralama modelinden, %30'u diğer iki yöntemden gelir.
+| Model | Görevi |
+|---|---|
+| **Sıralama modeli**<br>Ridge, gradyan artırmalı ağaç, extra trees | Hisseleri birbirine göre sıralar. Her hafta baştan eğitilir, son sıralamanın %70'ini belirler. |
+| **ARIMA + Black-Litterman** | Her hissenin haftalık getirisini tahmin eder ve piyasa dengesine göre yumuşatır. |
+| **LSTM**<br>Üç katmanlı sinir ağı | Aynı getiriyi teknik göstergelerden ayrıca tahmin eder. İkisinin ortak payı %30'dur. |
+| **GARCH(1,1)** | Her hissenin ne kadar dalgalandığını ölçer. |
+| **Monte Carlo** | Seçilen hisseler için 25.000 dağılım dener, piyasanın durumuna en uygun olanı seçer. |
+
+Yayımlanan beklenti, endeksin uzun dönem haftalık ortalamasına hissenin sırasından gelen farkın eklenmesiyle bulunur. Sıralama modelinin verisi alınamazsa sistem kalan modellerle çalışmaya devam eder.
 
 ## Ne kadar başarılı?
 
@@ -75,11 +90,27 @@ Bir haftada borsanın yönünü güvenilir biçimde bilmek mümkün değil. Bu y
 | **Tek tek hisselerin yönü**<br>Canlı, 635 tahmin | 316'sı doğru, yani yaklaşık yarısı. |
 | **Sıralama modeli**<br>2024-2026 verisiyle test, 149 hafta | En beğendiği 8 hisse, 30 hissenin ortalamasını haftada ortalama 0,21 puan geçti. |
 
-Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
+> [!NOTE]
+> Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
 
-## Kendi kendine çalışır
+## Mimari
 
-Sunucu gerekmez, bütün işler GitHub Actions üzerinde döner.
+Site için sunucu gerekmez, bütün işler GitHub Actions üzerinde kendiliğinden döner.
+
+```mermaid
+flowchart LR
+    Y["Yahoo Finance"] --> M["Model işleri<br/>GitHub Actions"]
+    M --> V[("tahmin-verisi<br/>dalı")]
+    V --> S["Canlı site<br/>GitHub Pages"]
+    Y -- "güncel fiyatlar" --> S
+    V --> P["Haftalık e-posta<br/>PDF ve Excel"]
+    V --> F["Flask uygulaması"]
+    K[("Üyelikler ve<br/>portföyler")] --- F
+    classDef vurgu fill:#0284c7,stroke:#38bdf8,color:#ffffff
+    class S,F vurgu
+```
+
+`tahmin-verisi` dalında yalnızca piyasa verisi bulunur. Üyelikler ve kayıtlı portföyler uygulamanın çalıştığı bilgisayardaki SQLite veritabanında kalır, GitHub'a gönderilmez.
 
 | Ne zaman | Ne olur |
 |---|---|
@@ -111,6 +142,14 @@ docker compose up -d --build
 
 Bu kez adres `http://localhost:8000` olur.
 
+Testler, `projem` klasöründe:
+
+```bash
+python -m unittest discover -p "test_*.py"
+```
+
+Testler internete çıkmaz ve gerçek veritabanına dokunmaz.
+
 ## Proje yapısı
 
 ```
@@ -125,7 +164,22 @@ Bu kez adres `http://localhost:8000` olur.
 └── .github/workflows/  Otomatik işler
 ```
 
-**Kullanılanlar:** Python, Flask, SQLite, TensorFlow/Keras, scikit-learn, statsmodels, pmdarima, Docker, GitHub Actions
+## Kullanılanlar
+
+<img src="https://img.shields.io/badge/Python-0d1829?style=flat-square&logo=python&logoColor=38bdf8" alt="Python">
+<img src="https://img.shields.io/badge/Flask-0d1829?style=flat-square&logo=flask&logoColor=38bdf8" alt="Flask">
+<img src="https://img.shields.io/badge/SQLite-0d1829?style=flat-square&logo=sqlite&logoColor=38bdf8" alt="SQLite">
+<img src="https://img.shields.io/badge/TensorFlow-0d1829?style=flat-square&logo=tensorflow&logoColor=38bdf8" alt="TensorFlow">
+<img src="https://img.shields.io/badge/Keras-0d1829?style=flat-square&logo=keras&logoColor=38bdf8" alt="Keras">
+<img src="https://img.shields.io/badge/scikit--learn-0d1829?style=flat-square&logo=scikitlearn&logoColor=38bdf8" alt="scikit-learn">
+<img src="https://img.shields.io/badge/pandas-0d1829?style=flat-square&logo=pandas&logoColor=38bdf8" alt="pandas">
+<img src="https://img.shields.io/badge/NumPy-0d1829?style=flat-square&logo=numpy&logoColor=38bdf8" alt="NumPy">
+<img src="https://img.shields.io/badge/SciPy-0d1829?style=flat-square&logo=scipy&logoColor=38bdf8" alt="SciPy">
+<img src="https://img.shields.io/badge/Plotly-0d1829?style=flat-square&logo=plotly&logoColor=38bdf8" alt="Plotly">
+<img src="https://img.shields.io/badge/Docker-0d1829?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker">
+<img src="https://img.shields.io/badge/GitHub%20Actions-0d1829?style=flat-square&logo=githubactions&logoColor=38bdf8" alt="GitHub Actions">
+
+Zaman serileri için `statsmodels`, `pmdarima` ve `arch`; canlı site için ek kütüphane kullanmayan HTML, CSS ve JavaScript.
 
 ## Belgeler
 
@@ -138,6 +192,7 @@ Bu kez adres `http://localhost:8000` olur.
 
 ---
 
-Bu proje bir bitirme tezi çalışmasıdır ve akademik kullanım içindir. Tahminler ve portföyler **yatırım tavsiyesi değildir**; geçmiş sonuçlar gelecek için güvence vermez.
+> [!IMPORTANT]
+> Bu proje bir bitirme tezi çalışmasıdır ve akademik kullanım içindir. Tahminler ve portföyler **yatırım tavsiyesi değildir**; geçmiş sonuçlar gelecek için güvence vermez.
 
 Geliştiren: [Enes Karaca](https://github.com/EnesKaraca44)
