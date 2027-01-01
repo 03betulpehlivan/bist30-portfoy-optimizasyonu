@@ -3,10 +3,22 @@ on:
   push:
     branches: [master]
     paths:
-      - 'projem/templates/**'
       - 'projem/config.py'
+      - 'projem/ipo_predictor.py'
+      - 'projem/data/**'
       - 'pages/**'
       - '.github/workflows/pages.yml'
+  # Haftalik tahmin yayinlaninca site hemen yeni tahminlere gecer
+  workflow_run:
+    workflows: [model-jobs]
+    types: [completed]
+    branches: [master]
+  # Borsa acikken yarim saatte bir, kapanistan sonra da iki kez guncel fiyatlarla yenilenir (UTC; Turkiye = UTC+3).
+  # Dakikalar bilerek yogun olmayan anlara denk gelir; GitHub zamanlanmis isleri yine de geciktirebilir.
+  schedule:
+    - cron: "13,43 7-15 * * 1-5"
+    - cron: "27 16 * * 1-5"
+    - cron: "37 17 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -23,11 +35,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: actions/checkout@v5          # haftalik tahminler (kisisel veri icermez)
+        with:
+          ref: tahmin-verisi
+          path: market-data
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m pip install Jinja2==3.1.6
-      - run: python pages/build.py
+      # Tahminleri, guncel fiyatlari ve fiyat gecmisini siteye yazar; yalnizca standart kutuphane kullanir
+      - run: python pages/canli_site.py --veri market-data
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
