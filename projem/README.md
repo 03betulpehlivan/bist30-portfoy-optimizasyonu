@@ -1,8 +1,8 @@
 # 🤖 BIST 30 Portföy Optimizasyonu - ML Destekli Yatırım Sistemi
 
 > Bu dosya `projem/` (uygulama kaynak kodu) için geliştirici odaklı özettir.
-> Genel bakış, API listesi ve veritabanı tabloları için depo kökündeki
-> [`README.md`](../README.md), üretim kurulumu için [`DEPLOY.md`](DEPLOY.md) dosyasına bakın.
+> Genel bakış, API listesi ve veritabanı tabloları için
+> [`docs/TEKNIK.md`](../docs/TEKNIK.md), üretim kurulumu için [`DEPLOY.md`](DEPLOY.md) dosyasına bakın.
 
 ## 📋 Proje Özeti
 
@@ -151,7 +151,7 @@ projem/
 │   ├── index/                      # _styles_*, _sidebar, _topbar, _tab_*, _scripts_* parçaları
 │   └── ...                         # landing, login, register, hesap, admin, yasal sayfalar ...
 ├── data/                           # IPO JSON verileri, backtest raporları
-├── scripts/                        # Operasyon/analiz scriptleri (bkz. kök README)
+├── scripts/                        # Operasyon/analiz scriptleri (bkz. docs/TEKNIK.md)
 ├── testing_db.py                   # Test izolasyonu
 └── test_*.py                       # unittest test paketi
 ```
