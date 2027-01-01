@@ -30,6 +30,7 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ !github.event.repository.fork }}     # site yalnizca ana depodan yayinlanir
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
