@@ -1,0 +1,44 @@
+{# Ortak görünüm (canlı site ve mobil uygulamayla aynı logo, renk ve yazı tipi).
+   Her sayfanın <head> bölümüne, sayfanın kendi stilinden önce eklenir: {% include '_tema.html' %}
+   Renk değiştirmek için yalnızca buradaki değişkenler düzenlenir. #}
+    <meta name="theme-color" content="#0e1213">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='21' fill='%23131819'/%3E%3Cg transform='translate(25.5 19.5) scale(.194)'%3E%3Cpath fill='%2300f5ba' d='M0 0H139A101 101 0 0 1 139 202H86V294H0Z'/%3E%3Cpath d='M33 164L100 113L141 148L250 46' fill='none' stroke='%23131819' stroke-width='22'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --zemin: #1c2325; --acik: #232b2e; --koyu: #131819; --katman: #293235; --cam: rgba(255, 255, 255, .045); --girdi: rgba(0, 0, 0, .2);
+            --yazi: #f6f9f8; --yazi-2: #c3cdca; --yazi-3: #a5b1ad;
+            --cizgi: rgba(255, 255, 255, .12); --cizgi-2: rgba(255, 255, 255, .26); --cizgi-3: rgba(255, 255, 255, .5);
+            --vurgu: #00f5ba; --vurgu-acik: #6dffdb; --vurgu-soluk: rgba(0, 245, 186, .13); --vurgu-cizgi: rgba(0, 245, 186, .38); --vurgu-ustu: #03140f;
+            --art: #00f5ba; --az: #ff7a85; --dikkat: #ffc24b; --kose: 12px; --kose-2: 18px;
+            --durum-iyi: linear-gradient(135deg, rgba(0, 245, 186, .2), rgba(0, 245, 186, .05)); --durum-orta: linear-gradient(135deg, rgba(255, 194, 75, .2), rgba(255, 194, 75, .05));
+            --durum-kotu: linear-gradient(135deg, rgba(255, 122, 133, .24), rgba(255, 122, 133, .07)); --durum-notr: rgba(255, 255, 255, .045);
+            --desen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 294'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='.7' y2='1'%3E%3Cstop stop-color='%2300f5ba' stop-opacity='.3'/%3E%3Cstop offset='.6' stop-color='%2300f5ba' stop-opacity='.08'/%3E%3Cstop offset='1' stop-color='%2300f5ba' stop-opacity='.01'/%3E%3C/linearGradient%3E%3Cmask id='k'%3E%3Cpath fill='%23fff' d='M0 0H240V294H0Z'/%3E%3Cpath d='M33 164L100 113L141 148L250 46' fill='none' stroke='%23000' stroke-width='15'/%3E%3C/mask%3E%3C/defs%3E%3Cpath fill='url(%23c)' mask='url(%23k)' d='M0 0H139A101 101 0 0 1 139 202H86V294H0Z'/%3E%3C/svg%3E");
+
+            /* Sayfalardaki satır içi stillerin kullandığı adlar */
+            --bg-deep: var(--zemin); --bg-primary: var(--zemin); --bg-secondary: var(--katman); --bg-card: var(--acik); --bg-card-hover: var(--katman); --bg: var(--zemin); --card: var(--acik);
+            --accent-primary: var(--vurgu); --accent-secondary: var(--vurgu-acik); --gradient-accent: var(--vurgu); --primary: var(--vurgu);
+            --text-primary: var(--yazi); --text-secondary: var(--yazi-2); --text-main: var(--yazi); --text-muted: var(--yazi-3);
+            --border-color: var(--cizgi); --border-subtle: var(--cizgi); --border: var(--cizgi);
+            --success: var(--art); --danger: var(--az); --warning: var(--dikkat);
+            --shadow-sm: none; --shadow-md: 0 10px 30px rgba(0, 0, 0, .22); --shadow-lg: 0 24px 60px rgba(0, 0, 0, .35);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scrollbar-color: var(--cizgi-2) transparent; -webkit-text-size-adjust: 100%; }
+        body { min-height: 100vh; background: radial-gradient(900px 560px at 88% -8%, rgba(0, 245, 186, .1), transparent 70%) no-repeat, var(--zemin); color: var(--yazi); font-family: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+        a { color: var(--vurgu); }
+        button, input, select, textarea { font-family: inherit; }
+        input::placeholder { color: var(--yazi-3); opacity: .75; }
+        input[type="checkbox"], input[type="radio"] { accent-color: var(--vurgu); }
+        select option { background: var(--katman); color: var(--yazi); }
+        code { padding: 2px 7px; border-radius: 6px; background: rgba(0, 0, 0, .28); color: var(--vurgu-acik); font-size: .92em; }
+        :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+        ::selection { background: var(--vurgu); color: var(--vurgu-ustu); }
+        .marka { display: inline-flex; align-items: center; gap: 11px; color: var(--yazi); font-size: 1.36rem; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; text-decoration: none; }
+        .marka:hover { color: var(--yazi); text-decoration: none; }
+        .marka svg { flex: none; width: 27px; height: 33px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    </style>

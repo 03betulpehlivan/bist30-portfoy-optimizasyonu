@@ -58,11 +58,11 @@ CSRF_ERROR_MESSAGE = 'Güvenlik doğrulaması başarısız oldu (CSRF). Lütfen 
 _CSRF_ERROR_PAGE = """<!DOCTYPE html>
 <html lang="tr">
 <head><meta charset="UTF-8"><title>Geçersiz İstek</title></head>
-<body style="font-family: sans-serif; background:#0f172a; color:#e2e8f0; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0;">
-  <div style="max-width:480px; text-align:center; padding:32px; background:#1e293b; border-radius:12px;">
+<body style="font-family: Figtree, system-ui, sans-serif; background:#1c2325; color:#f6f9f8; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0;">
+  <div style="max-width:480px; text-align:center; padding:32px; background:#232b2e; border:1px solid rgba(255,255,255,.14); border-radius:18px;">
     <h1 style="font-size:1.4rem;">Oturum doğrulaması başarısız</h1>
     <p>{message}</p>
-    <p><a href="{back}" style="color:#38bdf8;">Geri dön ve tekrar dene</a></p>
+    <p><a href="{back}" style="color:#00f5ba;">Geri dön ve tekrar dene</a></p>
   </div>
 </body>
 </html>"""

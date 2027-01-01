@@ -59,14 +59,14 @@
                 
                 const card = document.getElementById('crash-radar-card');
                 if (data.probability >= 70) {
-                    card.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
-                    card.style.color = 'white';
+                    card.style.background = 'var(--durum-kotu)';
+                    card.style.color = 'var(--yazi)';
                 } else if (data.probability >= 45) {
-                    card.style.background = 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)';
-                    card.style.color = 'white';
+                    card.style.background = 'var(--durum-orta)';
+                    card.style.color = 'var(--yazi)';
                 } else {
-                    card.style.background = 'linear-gradient(135deg, #10b981 0%, #047857 100%)';
-                    card.style.color = 'white';
+                    card.style.background = 'var(--durum-iyi)';
+                    card.style.color = 'var(--yazi)';
                 }
             } catch (e) {
                 console.error(e);
@@ -81,14 +81,14 @@
             const msgEl = document.getElementById('macro-dashboard-msg');
             const weeklyBanner = document.getElementById('weeklyMacroBanner');
             const weeklyText = document.getElementById('weeklyMacroBannerText');
-            const chipStyle = 'background:rgba(255,255,255,0.18); padding:6px 12px; border-radius:8px; font-size:0.95em;';
+            const chipStyle = 'padding:3px 11px; background:rgba(0,0,0,.16); border:1px solid var(--cizgi); border-radius:999px;';
 
             if (!data.available) {
                 stressEl.innerText = '—';
                 regimeEl.innerText = data.message || 'Veri alınamadı';
                 metricsEl.innerHTML = '';
                 msgEl.innerText = 'Kısa süre sonra tekrar deneyin.';
-                card.style.background = 'linear-gradient(135deg, #64748b 0%, #475569 100%)';
+                card.style.background = 'var(--durum-notr)';
                 return;
             }
 
@@ -120,13 +120,13 @@
 
             const level = data.regime_level || 'neutral';
             if (level === 'stress') {
-                card.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+                card.style.background = 'var(--durum-kotu)';
             } else if (level === 'positive') {
-                card.style.background = 'linear-gradient(135deg, #10b981 0%, #047857 100%)';
+                card.style.background = 'var(--durum-iyi)';
             } else if (level === 'weak') {
-                card.style.background = 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)';
+                card.style.background = 'var(--durum-orta)';
             } else {
-                card.style.background = 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)';
+                card.style.background = 'var(--durum-notr)';
             }
 
             if (weeklyBanner && weeklyText) {
@@ -149,8 +149,8 @@
         let activeIpos = [];
 
         const IPO_STATUS_COLORS = {
-            planlanan: '#94a3b8',
-            onaylandi: '#0ea5e9',
-            talep_topluyor: '#f59e0b',
-            islem_bekliyor: '#10b981',
+            planlanan: '#a5b1ad',
+            onaylandi: '#8cc4ff',
+            talep_topluyor: '#ffc24b',
+            islem_bekliyor: '#00f5ba',
         };

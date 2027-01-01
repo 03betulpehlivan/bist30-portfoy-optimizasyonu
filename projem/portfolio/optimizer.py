@@ -338,17 +338,17 @@ def run_monte_carlo_simulation(
 
     scatter_trace = go.Scatter(
         x=sim_results_df["Risk"], y=sim_results_df["Getiri"], mode="markers",
-        marker=dict(color=sim_results_df["SharpeOrani"], colorscale="Viridis", showscale=True, size=5, opacity=0.4),
-        hoverinfo="none",
+        marker=dict(color=sim_results_df["SharpeOrani"], colorscale=[[0, "#2c4a45"], [1, "#00f5ba"]], showscale=True, size=5, opacity=0.4),
+        hoverinfo="none", showlegend=False,
     )
     max_sharpe_trace = go.Scatter(
         x=[primary_port["Risk"]], y=[primary_port["Getiri"]],
-        mode="markers", marker=dict(color="yellow", size=15, symbol="star", line=dict(width=1, color="black")),
+        mode="markers", marker=dict(color="#ffffff", size=15, symbol="star", line=dict(width=1, color="#131819")),
         name="Secilen Portfoy" if strategy != "max_sharpe" else "Maksimum Sharpe Oranı",
     )
     min_vol_trace = go.Scatter(
         x=[min_vol_port["Risk"]], y=[min_vol_port["Getiri"]],
-        mode="markers", marker=dict(color="red", size=15, symbol="star", line=dict(width=1, color="black")),
+        mode="markers", marker=dict(color="#ffb454", size=15, symbol="star", line=dict(width=1, color="#131819")),
         name="Minimum Risk",
     )
     layout = go.Layout(

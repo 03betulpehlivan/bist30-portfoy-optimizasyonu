@@ -5,163 +5,68 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Model Tahmin Performans Özeti</title>
+    {% include '_tema.html' %}
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            min-height: 100vh; 
-            padding: 40px 20px; 
-        }
-        .container { 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(20px); 
-            padding: 40px; 
-            border-radius: 24px; 
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
-        }
-        h1 { 
-            color: #1a1a2e; 
-            font-size: 2.5em; 
-            font-weight: 700; 
-            margin-bottom: 10px; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-        }
-        .subtitle { color: #666; font-size: 1.1em; margin-bottom: 40px; }
-        .nav { margin-bottom: 30px; }
-        .nav a { 
-            display: inline-block; 
-            padding: 10px 20px; 
-            background: #667eea; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 8px; 
-            margin-right: 10px; 
-        }
-        .nav a:hover { background: #5568d3; }
-        .general-stats { 
-            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); 
-            padding: 30px; 
-            border-radius: 16px; 
-            margin-bottom: 30px; 
-            color: white; 
-        }
-        .general-stats h2 { margin-bottom: 20px; }
-        .stat-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-            gap: 20px; 
-        }
-        .stat-card { 
-            background: rgba(255,255,255,0.2); 
-            padding: 20px; 
-            border-radius: 12px; 
-        }
-        .stat-value { font-size: 2em; font-weight: bold; }
-        .stat-label { font-size: 0.9em; opacity: 0.9; }
-        .stat-value.positive { color: #4caf50; }
-        .stat-value.negative { color: #ff5252; }
-        .ticker-section { 
-            margin-bottom: 40px; 
-            border: 2px solid #e0e0e0; 
-            border-radius: 12px; 
-            padding: 20px; 
-            background: #f9f9f9; 
-        }
-        .ticker-header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            margin-bottom: 20px; 
-            padding-bottom: 15px; 
-            border-bottom: 2px solid #667eea; 
-        }
-        .ticker-name { font-size: 1.5em; font-weight: bold; color: #1a1a2e; }
-        .ticker-stats { display: flex; gap: 30px; }
-        .ticker-stat { text-align: center; }
-        .ticker-stat-value { font-size: 1.5em; font-weight: bold; color: #667eea; }
-        .ticker-stat-label { font-size: 0.9em; color: #666; }
-        .success-badge { 
-            display: inline-block; 
-            padding: 5px 15px; 
-            border-radius: 20px; 
-            font-weight: bold; 
-            font-size: 0.9em; 
-        }
-        .success-high { background: #4caf50; color: white; }
-        .success-medium { background: #ff9800; color: white; }
-        .success-low { background: #f44336; color: white; }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px; 
-        }
-        th { 
-            background: #667eea; 
-            color: white; 
-            padding: 12px; 
-            text-align: left; 
-        }
-        td { 
-            padding: 12px; 
-            border-bottom: 1px solid #e0e0e0; 
-        }
-        tr:hover { background: #f5f5f5; }
-        .correct { color: #4caf50; font-weight: bold; }
-        .incorrect { color: #f44336; font-weight: bold; }
-        .loading { text-align: center; padding: 40px; font-size: 1.2em; color: #666; }
-        .error { 
-            background: #ffebee; 
-            color: #c62828; 
-            padding: 20px; 
-            border-radius: 8px; 
-            margin: 20px 0; 
-        }
-        .toggle-details { 
-            background: #667eea; 
-            color: white; 
-            border: none; 
-            padding: 8px 16px; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            margin-top: 10px; 
-        }
-        .toggle-details:hover { background: #5568d3; }
-        .details-table { display: none; margin-top: 15px; }
-        .details-table.show { display: block; }
-        .info-box {
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        code {
-            background: #f5f5f5;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: monospace;
-            color: #c7254e;
-        }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .ust { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; }
+        .back-link { color: var(--yazi-2); font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .back-link:hover { color: var(--vurgu); text-decoration: none; }
+        @media (max-width: 480px) { .container { padding: 0 18px; } .ust { flex-wrap: wrap; gap: 8px 18px; padding: 18px 0; } }
+        .nav { display: flex; flex-wrap: wrap; gap: 4px 26px; border-bottom: 1px solid var(--cizgi); }
+        .nav a { padding: 10px 0 14px; color: var(--yazi-2); font-weight: 500; text-decoration: none; }
+        .nav a:hover { color: var(--vurgu); }
+        h1 { margin: 36px 0 8px; font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+        h3 { font-size: 1.16rem; font-weight: 700; }
+        .subtitle { margin-bottom: 26px; color: var(--yazi-2); font-size: 1.1rem; }
+        .info-box { margin-bottom: 20px; padding: 18px 22px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose-2); color: var(--yazi-2); }
+        .info-box strong { color: var(--yazi); }
+        .general-stats { margin-bottom: 26px; padding: 26px; background: linear-gradient(180deg, rgba(0, 245, 186, .08), transparent 60%), var(--acik); border: 1px solid var(--vurgu-cizgi); border-radius: var(--kose-2); }
+        .general-stats h2 { margin-bottom: 18px; font-size: 1.24rem; font-weight: 700; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; }
+        .stat-card { padding: 18px 20px; background: var(--girdi); border: 1px solid var(--cizgi); border-radius: var(--kose); }
+        .stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+        .stat-label { color: var(--yazi-3); font-size: .94rem; }
+        .stat-value.positive, .positive, .correct { color: var(--art); }
+        .stat-value.negative, .negative, .incorrect { color: var(--az); }
+        .correct, .incorrect { font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+        th { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--cizgi-2); color: var(--yazi-3); font-weight: 500; text-align: left; }
+        td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--cizgi); }
+        td:first-child { white-space: nowrap; }
+        td em { color: var(--yazi-3); font-style: normal; }
+        .loading { padding: 48px 20px; color: var(--yazi-2); text-align: center; }
+        .error { margin: 18px 0; padding: 14px 18px; border: 1px solid rgba(255, 122, 133, .45); border-radius: var(--kose); background: rgba(255, 122, 133, .1); color: #ffc0c5; }
+        .toggle-details, .weights-btn { padding: 8px 16px; background: none; border: 1px solid var(--cizgi-2); border-radius: 9px; color: var(--yazi); font-size: .93rem; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s; }
+        .toggle-details:hover, .weights-btn:hover { border-color: var(--vurgu); color: var(--vurgu); }
+        #tickerDetails { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; gap: 18px; }
+        .ticker-section { padding: 22px 24px; background: var(--acik); border: 1px solid var(--cizgi); border-radius: var(--kose-2); overflow-x: auto; }
+        .ticker-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+        .ticker-name { font-size: 1.24rem; font-weight: 700; }
+        .ticker-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+        .ticker-stat-value { font-size: 1.26rem; font-weight: 700; }
+        .ticker-stat-label { color: var(--yazi-3); font-size: .9rem; }
+        .success-badge { padding: 4px 13px; border: 1px solid transparent; border-radius: 999px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+        .success-high { border-color: var(--vurgu-cizgi); background: var(--vurgu-soluk); color: var(--vurgu); }
+        .success-medium { border-color: rgba(255, 194, 75, .42); background: rgba(255, 194, 75, .1); color: var(--dikkat); }
+        .success-low { border-color: rgba(255, 122, 133, .42); background: rgba(255, 122, 133, .1); color: var(--az); }
+        .details-table { display: none; margin-top: 14px; }
+        .details-table.show { display: table; }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="ust">{% include '_marka.html' %}</div>
         <div class="nav">
             <a href="/">Ana Sayfa</a>
             <a href="/compare">MPT vs AI/ML</a>
             {% if current_user.is_authenticated %}<a href="/hesap">Hesabım</a>{% endif %}
         </div>
         
-        <h1>📊 Model Tahmin Performans Özeti</h1>
+        <h1>Model Tahmin Performans Özeti</h1>
         <p class="subtitle">Modelinizin tahminlerinin gerçekleşen değerlerle karşılaştırması</p>
         
         <div class="info-box">
-            <strong>ℹ️ Otomatik Güncelleme:</strong><br>
+            <strong>Otomatik Güncelleme:</strong><br>
             Bu sayfa her açıldığında, horizon dolmuş tahminler için otomatik olarak gerçekleşen değerler hesaplanır ve güncellenir.
             Yeni haftalık tahminler her Cuma 19:30'da GitHub Actions üzerinde otomatik üretilir ve uygulamaya aktarılır
             (elle çalıştırmak için: <code>python weekly_forecast.py</code>).
@@ -169,20 +74,20 @@
             {% if _md and _md.weekly_forecast_display %}
             <div id="forecastFreshnessBadge" data-stale="{{ 'true' if _md.stale else 'false' }}"
                  style="margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.9em; font-weight: 600;
-                        {% if _md.stale %}background: #fef3c7; color: #92400e;{% else %}background: #d1fae5; color: #065f46;{% endif %}">
-                {% if _md.stale %}⚠️{% else %}✅{% endif %}
+                        {% if _md.stale %}border: 1px solid rgba(255, 194, 75, .42); background: rgba(255, 194, 75, .1); color: var(--dikkat);{% else %}border: 1px solid var(--vurgu-cizgi); background: var(--vurgu-soluk); color: var(--vurgu);{% endif %}">
+                
                 Tahminler: {{ _md.weekly_forecast_display }} · {{ 'GitHub Actions' if _md.source == 'github_actions' else 'yerel çalıştırma' }}
                 {% if _md.stale %} — {{ _md.age_days }} gündür yeni tahmin gelmedi{% endif %}
             </div>
             {% elif _md %}
             <div id="forecastFreshnessBadge" data-stale="true"
-                 style="margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.9em; font-weight: 600; background: #fef3c7; color: #92400e;">
-                ⚠️ Henüz haftalık tahmin verisi yok
+                 style="margin-top: 8px; display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.9em; font-weight: 600; border: 1px solid rgba(255, 194, 75, .42); background: rgba(255, 194, 75, .1); color: var(--dikkat);">
+                Henüz haftalık tahmin verisi yok
             </div>
             {% endif %}
         </div>
         
-        <div id="loading" class="loading">⏳ Yükleniyor ve gerçekleşen değerler hesaplanıyor...</div>
+        <div id="loading" class="loading">Yükleniyor ve gerçekleşen değerler hesaplanıyor...</div>
         <div id="error" class="error" style="display: none;"></div>
         
         <div id="generalStats" style="display: none;"></div>
@@ -208,9 +113,9 @@
                     const infoBox = document.createElement('div');
                     infoBox.className = 'info-box';
                     infoBox.innerHTML = `<strong>✓ Otomatik Güncelleme:</strong> ${data.updated} bireysel hisse tahmini gerçekleşen değerlerle güncellendi.`;
-                    infoBox.style.background = '#d4edda';
-                    infoBox.style.borderLeft = '4px solid #28a745';
-                    infoBox.style.color = '#155724';
+                    infoBox.style.background = 'var(--vurgu-soluk)';
+                    infoBox.style.borderColor = 'var(--vurgu-cizgi)';
+                    infoBox.style.color = 'var(--yazi)';
                     document.querySelector('.container').insertBefore(infoBox, document.getElementById('loading'));
                 }
                 
@@ -221,8 +126,8 @@
                 if (general.last_week_total && general.last_week_total > 0) {
                     const lastWeekRateClass = general.last_week_success_rate >= 50 ? 'positive' : 'negative';
                     lastWeekHtml = `
-                        <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.3);">
-                            <h3 style="margin-bottom: 15px; font-size: 1.3em;">📅 Geçen Hafta Performansı (En Son Tahmin)</h3>
+                        <div style="margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--cizgi);">
+                            <h3 style="margin-bottom: 15px;">Geçen Hafta Performansı (En Son Tahmin)</h3>
                             <div class="stat-grid">
                                 <div class="stat-card">
                                     <div class="stat-value">${general.last_week_total}</div>
@@ -247,7 +152,7 @@
                 
                 document.getElementById('generalStats').innerHTML = `
                     <div class="general-stats">
-                        <h2>📈 Genel Performans (Her Hisse İçin Son 3 Tahmin)</h2>
+                        <h2>Genel Performans (Her Hisse İçin Son 3 Tahmin)</h2>
                         <div class="stat-grid">
                             <div class="stat-card">
                                 <div class="stat-value">${general.total_forecasts}</div>
@@ -286,7 +191,7 @@
                                 detailsHtml += `<tr>
                                     <td>${detail.date}</td>
                                     <td>${detail.predicted > 0 ? '+' : ''}${detail.predicted}%</td>
-                                    <td style="color: #ff9800; font-weight: bold;">⏳ Bekleniyor</td>
+                                    <td style="color: var(--dikkat); font-weight: 600;">Bekleniyor</td>
                                     <td>-</td>
                                     <td>-</td>
                                 </tr>`;

@@ -6,205 +6,44 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portföy Oluştur - Liderlik Yarışması</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% include '_tema.html' %}
     <style>
-        :root {
-            --bg-primary: #0a0e17;
-            --bg-card: #111827;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --accent-primary: #0ea5e9;
-            --accent-hover: #0284c7;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --danger: #ef4444;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 40px;
-            width: 100%;
-            max-width: 600px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        h1 {
-            font-family: 'Sora', sans-serif;
-            margin-top: 0;
-            color: var(--accent-primary);
-            text-align: center;
-        }
-
-        p {
-            color: var(--text-secondary);
-            text-align: center;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        select {
-            width: 100%;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-size: 16px;
-            outline: none;
-            transition: all 0.2s;
-            appearance: none;
-            cursor: pointer;
-        }
-
-        select:focus {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
-        }
-
-        select option {
-            background: var(--bg-card);
-            color: var(--text-primary);
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 20px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
-        }
-
-        .error-message {
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--danger);
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            margin-bottom: 25px;
-            text-align: center;
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover {
-            color: white;
-        }
-
-        .stock-row {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-
-        .stock-row .select-container {
-            flex: 2;
-            position: relative;
-        }
-
-        .stock-row .weight-container {
-            flex: 1;
-            position: relative;
-        }
-
-        .weight-container input {
-            width: 100%;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-size: 16px;
-            outline: none;
-            transition: all 0.2s;
-            box-sizing: border-box;
-        }
-
-        .weight-container input:focus {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
-        }
-
-        .weight-badge {
-            position: absolute;
-            right: 15px;
-            top: 15px;
-            color: var(--text-secondary);
-            font-weight: 500;
-            pointer-events: none;
-        }
-
-        .total-weight-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(14, 165, 233, 0.1);
-            border: 1px solid rgba(14, 165, 233, 0.3);
-            padding: 15px 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            font-weight: 600;
-        }
-
-        .total-weight-box span.valid {
-            color: #10b981;
-        }
-
-        .total-weight-box span.invalid {
-            color: var(--danger);
-        }
+        body { display: flex; flex-direction: column; align-items: center; padding: 40px 20px 0; }
+        .container { width: 100%; max-width: 580px; margin-top: 26px; padding: 38px; background: var(--acik); border: 1px solid var(--cizgi-2); border-radius: var(--kose-2); }
+        h1 { margin-bottom: 10px; font-size: 1.8rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+        .container > p { margin-bottom: 26px; color: var(--yazi-2); }
+        .container > p strong { color: var(--yazi); }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; color: var(--yazi-2); font-size: .94rem; font-weight: 500; }
+        .stock-row { display: flex; gap: 12px; }
+        .stock-row .select-container { position: relative; flex: 1; min-width: 0; }
+        .stock-row .weight-container { position: relative; width: 112px; }
+        select, .weight-container input { width: 100%; height: 52px; padding: 0 16px; background: var(--girdi); border: 1px solid var(--cizgi-2); border-radius: var(--kose); color: var(--yazi); font-size: 1rem; transition: border-color .15s, box-shadow .15s; }
+        select { appearance: none; cursor: pointer; }
+        .weight-container input { padding-right: 34px; font-weight: 600; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+        .weight-container input::-webkit-inner-spin-button { display: none; }
+        select:hover, .weight-container input:hover { border-color: var(--cizgi-3); }
+        select:focus, .weight-container input:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px var(--vurgu-soluk); }
+        .weight-badge { position: absolute; top: 50%; right: 15px; transform: translateY(-50%); color: var(--yazi-3); pointer-events: none; }
+        .total-weight-box { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding: 14px 18px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose); font-weight: 600; }
+        .total-weight-box span.valid { color: var(--art); font-size: 1.2rem; font-weight: 700; }
+        .total-weight-box span.invalid { color: var(--az); font-size: 1.2rem; font-weight: 700; }
+        .submit-btn { width: 100%; margin-top: 10px; padding: 15px 20px; background: var(--vurgu); border: 0; border-radius: var(--kose); color: var(--vurgu-ustu); font-size: 1.03rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+        .submit-btn:hover { background: var(--vurgu-acik); }
+        .submit-btn i { margin-right: 6px; }
+        .error-message { margin-bottom: 22px; padding: 12px 16px; border: 1px solid rgba(255, 122, 133, .45); border-radius: var(--kose); background: rgba(255, 122, 133, .1); color: #ffc0c5; }
+        .back-link { display: table; margin: 24px auto 0; color: var(--yazi-2); font-weight: 500; text-decoration: none; }
+        .back-link:hover { color: var(--vurgu); }
+        @media (max-width: 480px) { .container { padding: 28px 20px; } .stock-row .weight-container { width: 96px; } }
     </style>
 </head>
 
 <body>
+    {% include '_marka.html' %}
 
     <div class="container">
-        <h1>🎯 Portföy Oluştur</h1>
+        <h1>Portföy Oluştur</h1>
         <p>Haftalık liderlik tablosu yarışması için BIST30 endeksinden güvendiğiniz <strong>5 farklı hisseyi</strong>
             seçin ve ağırlıklarını belirleyin (Toplam %100 olmalıdır).</p>
 
@@ -233,7 +72,7 @@
                             {% endfor %}
                         </select>
                         <i class="fas fa-chevron-down"
-                            style="position: absolute; right: 15px; top: 18px; color: var(--text-secondary); pointer-events: none;"></i>
+                            style="position: absolute; right: 15px; top: 19px; color: var(--text-muted); font-size: 0.85rem; pointer-events: none;"></i>
                     </div>
                     <div class="weight-container">
                         <input type="number" name="weight{{ i }}" class="weight-input" min="1" max="96" step="0.1"

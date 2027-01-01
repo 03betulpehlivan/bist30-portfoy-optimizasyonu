@@ -1,7 +1,8 @@
+{%- from '_ikon.html' import ikon %}
     <!-- YASAL UYARI MODAL -->
     <div id="disclaimerModal" class="disclaimer-overlay">
         <div class="disclaimer-modal">
-            <div class="warning-icon">⚠️</div>
+            <div class="warning-icon">{{ ikon('uyari') }}</div>
             <h2>Yasal Uyarı ve Sorumluluk Reddi</h2>
             <p>
                 Bu web sitesi <strong>sadece eğitim ve bilgilendirme amaçlıdır</strong>.
@@ -18,7 +19,7 @@
                 Bu siteyi kullanarak yukarıdaki koşulları kabul etmiş sayılırsınız.
             </p>
             <button class="accept-btn" onclick="acceptDisclaimer()">
-                ✅ Okudum, Anladım, Kabul Ediyorum
+                Okudum, Anladım, Kabul Ediyorum
             </button>
             <p class="legal-note">
                 Bu onay tarayıcınızda saklanacak ve tekrar gösterilmeyecektir.

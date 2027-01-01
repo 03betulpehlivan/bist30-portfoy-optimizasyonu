@@ -1,9 +1,10 @@
+{%- from '_ikon.html' import ikon %}
             <!-- SECTION: PROFILE -->
             {% if user.is_authenticated %}
-            <div id="tab-profile" class="dashboard-section" style="max-width: 700px; margin: 0 auto;">
+            <div id="tab-profile" class="dashboard-section" style="max-width: 760px; margin: 0 auto;">
                 <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                     <div
-                        style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: 700;">
+                        style="width: 56px; height: 56px; border-radius: 50%; background: var(--accent-primary); color: var(--vurgu-ustu); display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: 700;">
                         {{ user.email[0]|upper if user.email else 'U' }}</div>
                     <div>
                         <h1 style="margin: 0; font-size: 1.8em; color: var(--text-primary);">Profilim</h1>
@@ -12,22 +13,22 @@
                     </div>
                 </div>
                 <div class="tool-card"
-                    style="border: 1px solid var(--border-color); padding: 28px; border-radius: 16px;">
+                    style="padding: 28px;">
                     <table class="comparisonTable" style="margin: 0;">
                         <tbody>
                             <tr>
-                                <td style="font-weight: 600; color: var(--text-muted);">E-posta</td>
+                                <td style="color: var(--text-muted);">E-posta</td>
                                 <td>{{ user.email }}</td>
                             </tr>
                             <tr>
-                                <td style="font-weight: 600; color: var(--text-muted);">Üyelik Tipi</td>
+                                <td style="color: var(--text-muted);">Üyelik Tipi</td>
                                 <td>{% if user.is_admin %}<span class="admin-badge">Admin</span>
                                     {% elif user.is_premium %}<span class="premium-badge">Premium</span>
                                     {% else %}<span class="free-badge">Ücretsiz</span>{% endif %}</td>
                             </tr>
                             {% if user.created_at %}
                             <tr>
-                                <td style="font-weight: 600; color: var(--text-muted);">Kayıt Tarihi</td>
+                                <td style="color: var(--text-muted);">Kayıt Tarihi</td>
                                 <td>{{ user.created_at[:10] if user.created_at else '-' }}</td>
                             </tr>
                             {% endif %}
@@ -44,15 +45,13 @@
 
                 <!-- Kaydedilen Portföylerim (Profil) -->
                 <div class="tool-card"
-                    style="margin-top: 32px; border: 1px solid var(--border-color); padding: 28px; border-radius: 16px;">
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
-                        <div
-                            style="width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.2em;">
-                            📁</div>
+                    style="margin-top: 20px; padding: 28px;">
+                    <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px;">
+                        <div class="tool-card-icon">{{ ikon('klasor') }}</div>
                         <div>
                             <h3 style="margin: 0; font-size: 1.2em; color: var(--text-primary);">Kaydedilen Portföylerim
                             </h3>
-                            <p style="margin: 2px 0 0 0; font-size: 0.85em; color: var(--text-muted);">AI tahminlerinden
+                            <p style="margin: 2px 0 0 0; font-size: 0.925em; color: var(--text-muted);">AI tahminlerinden
                                 kaydettiğiniz portföyler</p>
                         </div>
                     </div>

@@ -6,70 +6,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Yönetici Paneli - PortföyOptim</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% include '_tema.html' %}
     <style>
-        :root {
-            --bg: #0a0e17;
-            --card: #111827;
-            --card-2: #1e293b;
-            --border: #1f2937;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-            --primary: #0ea5e9;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 32px 20px; }
-        .container { max-width: 1280px; margin: 0 auto; }
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-        h1 { font-size: 1.6em; font-weight: 700; }
-        h2 { font-size: 1.15em; font-weight: 600; margin-bottom: 14px; }
-        .muted { color: var(--muted); font-size: 0.85em; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
-        .flash { padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; font-size: 0.92em; border: 1px solid; }
-        .flash.success { background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.4); color: #6ee7b7; }
-        .flash.error { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.4); color: #fca5a5; }
-        .flash.info { background: rgba(14,165,233,.1); border-color: rgba(14,165,233,.4); color: #7dd3fc; }
-        .search { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-        input[type=text], input[type=search], input[type=date], select {
-            background: var(--card-2); border: 1px solid #334155; color: var(--text);
-            border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 0.88em;
-        }
-        input[type=search] { min-width: 260px; }
-        button { font: inherit; font-size: 0.82em; font-weight: 600; border: none; border-radius: 8px; padding: 7px 11px; cursor: pointer; color: #fff; background: #334155; white-space: nowrap; }
-        button:hover { filter: brightness(1.15); }
-        button.primary { background: var(--primary); }
-        button.success { background: #059669; }
-        button.danger { background: #b91c1c; }
-        button.warning { background: #b45309; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
-        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-        th { color: var(--muted); font-weight: 600; font-size: 0.8em; text-transform: uppercase; letter-spacing: .03em; }
-        tr:hover td { background: rgba(148,163,184,.04); }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78em; font-weight: 600; }
-        .b-premium { background: rgba(16,185,129,.15); color: #6ee7b7; }
-        .b-expired { background: rgba(245,158,11,.15); color: #fcd34d; }
-        .b-free { background: rgba(148,163,184,.12); color: var(--muted); }
-        .b-admin { background: rgba(14,165,233,.15); color: #7dd3fc; }
-        .b-yes { color: #6ee7b7; } .b-no { color: var(--muted); }
-        .actions form { display: inline-flex; gap: 4px; align-items: center; margin: 2px 4px 2px 0; flex-wrap: wrap; }
-        .actions details { margin-top: 4px; }
-        .actions summary { cursor: pointer; color: var(--muted); font-size: 0.82em; }
-        .actions .panel { margin-top: 8px; padding: 10px; background: var(--card-2); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
-        .pager { display: flex; gap: 12px; align-items: center; margin-top: 16px; font-size: 0.9em; }
+        .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+        .ust { padding: 22px 0 6px; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; margin: 20px 0 26px; }
+        a { text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        h1 { margin-bottom: 4px; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+        h2 { margin-bottom: 14px; font-size: 1.2rem; font-weight: 700; }
+        .muted { color: var(--yazi-3); font-size: .93rem; font-weight: 400; }
+        .card { margin-bottom: 20px; padding: 24px; background: var(--acik); border: 1px solid var(--cizgi); border-radius: var(--kose-2); }
+        .flash { margin-bottom: 14px; padding: 12px 16px; border: 1px solid var(--cizgi-2); border-radius: var(--kose); background: var(--cam); }
+        .flash.success { border-color: var(--vurgu-cizgi); background: var(--vurgu-soluk); color: #b9ffec; }
+        .flash.error { border-color: rgba(255, 122, 133, .45); background: rgba(255, 122, 133, .1); color: #ffc0c5; }
+        .search { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        input[type=text], input[type=search], input[type=date], select { padding: 8px 12px; background: var(--girdi); border: 1px solid var(--cizgi-2); border-radius: 9px; color: var(--yazi); font-size: .93rem; }
+        input:focus, select:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px var(--vurgu-soluk); }
+        input[type=search] { flex: 1 1 240px; max-width: 420px; }
+        button { padding: 8px 15px; background: none; border: 1px solid var(--cizgi-2); border-radius: 9px; color: var(--yazi); font-size: .93rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+        button:hover { border-color: var(--vurgu); color: var(--vurgu); }
+        button.primary, button.success { background: var(--vurgu); border-color: transparent; color: var(--vurgu-ustu); font-weight: 700; }
+        button.primary:hover, button.success:hover { background: var(--vurgu-acik); color: var(--vurgu-ustu); }
+        td button.primary, td button.success { background: var(--vurgu-soluk); border-color: var(--vurgu-cizgi); color: var(--vurgu); }
+        td button.primary:hover, td button.success:hover { background: var(--vurgu); color: var(--vurgu-ustu); }
+        button.danger { border-color: rgba(255, 122, 133, .5); color: var(--az); }
+        button.danger:hover { background: var(--az); border-color: var(--az); color: #2b070b; }
+        button.warning { border-color: rgba(255, 194, 75, .5); color: var(--dikkat); }
+        button.warning:hover { background: var(--dikkat); border-color: var(--dikkat); color: #2a1c00; }
         .table-wrap { overflow-x: auto; }
-        .empty { color: var(--muted); padding: 16px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        th, td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+        tr:last-child > td, tbody tr:last-child > th { border-bottom: 0; }
+        th { color: var(--yazi-3); font-weight: 500; white-space: nowrap; }
+        thead th { border-color: var(--cizgi-2); }
+        .badge { display: inline-block; padding: 1px 10px; border: 1px solid var(--cizgi-2); border-radius: 999px; color: var(--yazi-2); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+        .b-premium { border-color: var(--vurgu-cizgi); background: var(--vurgu-soluk); color: var(--vurgu); }
+        .b-expired { border-color: rgba(255, 122, 133, .45); background: rgba(255, 122, 133, .1); color: var(--az); }
+        .b-admin { border-color: rgba(255, 194, 75, .45); background: rgba(255, 194, 75, .1); color: var(--dikkat); }
+        .b-yes { color: var(--vurgu); font-weight: 700; }
+        .b-no { color: var(--yazi-3); }
+        .actions { min-width: 300px; }
+        .actions form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 8px 8px 0; }
+        .actions summary { color: var(--yazi-2); font-size: .92rem; cursor: pointer; }
+        .actions summary:hover { color: var(--vurgu); }
+        .actions .panel { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 10px; padding: 14px 14px 8px; background: var(--girdi); border: 1px solid var(--cizgi); border-radius: var(--kose); }
+        .pager { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+        .empty { padding: 26px; color: var(--yazi-3); text-align: center; }
+        @media (max-width: 480px) { .container { padding: 0 16px; } .card { padding: 20px 16px; } }
     </style>
 </head>
 <body>
 <div class="container">
+        <div class="ust">{% include '_marka.html' %}</div>
     <div class="topbar">
         <div>
-            <h1>🛡️ Yönetici Paneli</h1>
+            <h1>Yönetici Paneli</h1>
             <div class="muted">Kullanıcılar ve Premium abonelik yönetimi · Online ödeme henüz yok; Premium buradan elle verilir.</div>
         </div>
         <div><a href="/">← Ana sayfa</a> · <a href="/abonelik">Abonelik sayfası</a></div>
@@ -100,7 +92,7 @@
         <table>
             <tbody>
             <tr>
-                <th style="width:240px">Haftalık tahmin tarihi</th>
+                <th style="width:260px">Haftalık tahmin tarihi</th>
                 <td>
                     {% if ms.weekly_forecast_display %}{{ ms.weekly_forecast_display }}
                         <span class="muted">({{ 'GitHub Actions' if ms.source == 'github_actions' else 'yerel çalıştırma' }}{% if ms.age_days is not none %}, {{ ms.age_days }} gün önce{% endif %})</span>

@@ -5,144 +5,44 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium Abonelik - PortföyOptim</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    {% include '_tema.html' %}
     <style>
-        :root {
-            --primary: #0ea5e9;
-            --primary-dark: #0284c7;
-            --teal: #0d9488;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --success: #10b981;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text-main);
-            min-height: 100vh;
-            padding: 48px 24px;
-        }
-        .container { max-width: 960px; margin: 0 auto; }
-        .header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-        .header h1 { font-size: 2em; font-weight: 800; margin-bottom: 12px; }
-        .header p { color: var(--text-muted); font-size: 1.05em; }
-        .back-link {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 32px;
-        }
-        .back-link:hover { text-decoration: underline; }
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 48px;
-        }
-        .pricing-card {
-            background: var(--card);
-            border: 2px solid var(--border);
-            border-radius: 20px;
-            padding: 32px;
-            transition: all 0.25s ease;
-        }
-        .pricing-card:hover { border-color: var(--primary); box-shadow: 0 20px 40px -15px rgba(14,165,233,0.2); }
-        .pricing-card.featured {
-            border-color: var(--primary);
-            background: linear-gradient(180deg, #fff 0%, #f0f9ff 100%);
-            transform: scale(1.02);
-        }
-        .pricing-card.featured .badge {
-            background: linear-gradient(135deg, var(--primary), var(--teal));
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75em;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 12px;
-        }
-        .pricing-card h3 { font-size: 1.3em; margin-bottom: 8px; }
-        .pricing-card .price {
-            font-size: 2.2em;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-        .pricing-card .price span { font-size: 0.5em; font-weight: 500; color: var(--text-muted); }
-        .pricing-card ul {
-            list-style: none;
-            margin: 24px 0;
-        }
-        .pricing-card li {
-            padding: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.95em;
-        }
-        .pricing-card li::before {
-            content: '✓';
-            color: var(--success);
-            font-weight: 700;
-        }
-        .pricing-card .btn {
-            display: block;
-            width: 100%;
-            padding: 14px 24px;
-            border-radius: 12px;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            transition: all 0.2s;
-            border: none;
-            cursor: pointer;
-        }
-        .pricing-card .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--teal));
-            color: white;
-        }
-        .pricing-card .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-        .pricing-card .btn-secondary {
-            background: var(--card);
-            color: var(--text-main);
-            border: 2px solid var(--border);
-        }
-        .pricing-card .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
-        .footer-note {
-            text-align: center;
-            padding: 24px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            font-size: 0.9em;
-            color: var(--text-muted);
-        }
-        .footer-note a { color: var(--primary); text-decoration: none; }
-        .status-card {
-            background: var(--card); border: 2px solid var(--border); border-radius: 16px;
-            padding: 20px 24px; margin-bottom: 32px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
-        }
-        .status-card.active { border-color: var(--success); background: #f0fdf4; }
-        .status-card.expired { border-color: #f59e0b; background: #fffbeb; }
-        .status-card .status-title { font-weight: 700; font-size: 1.05em; }
-        .status-card .status-sub { color: var(--text-muted); font-size: 0.92em; }
-        .notice {
-            background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 14px;
-            padding: 16px 20px; margin-bottom: 32px; font-size: 0.95em; line-height: 1.6;
-        }
-        .notice strong { color: #1e40af; }
-        .soon-badge {
-            display: inline-block; background: #fef3c7; color: #92400e; border-radius: 999px;
-            padding: 2px 10px; font-size: 0.75em; font-weight: 700; margin-left: 6px; vertical-align: middle;
-        }
-        .pricing-card.selected { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.15); }
-        .steps { margin: 12px 0 0 20px; }
+        .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .ust { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; }
+        .back-link { color: var(--yazi-2); font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .back-link:hover { color: var(--vurgu); text-decoration: none; }
+        @media (max-width: 480px) { .container { padding: 0 18px; } .ust { flex-wrap: wrap; gap: 8px 18px; padding: 18px 0; } }
+        .header { margin: 30px 0 32px; }
+        .header h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
+        .header p { color: var(--yazi-2); font-size: 1.12rem; }
+        .status-card, .notice { margin-bottom: 18px; padding: 20px 24px; border: 1px solid var(--cizgi-2); border-radius: var(--kose-2); background: var(--cam); }
+        .status-card.active { border-color: var(--vurgu-cizgi); background: var(--durum-iyi); }
+        .status-card.expired { border-color: rgba(255, 194, 75, .42); background: var(--durum-orta); }
+        .status-card .status-title { margin-bottom: 3px; font-size: 1.12rem; font-weight: 700; }
+        .status-card .status-sub, .notice { color: var(--yazi-2); }
+        .status-sub strong, .notice strong { color: var(--yazi); }
+        .notice a, .footer-note a { color: var(--vurgu); font-weight: 600; text-underline-offset: 3px; }
+        .steps { margin: 10px 0 0 20px; }
         .steps li { margin-bottom: 4px; }
+        .steps li::marker { color: var(--vurgu); font-weight: 700; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin: 36px 0 30px; }
+        .pricing-card { position: relative; display: flex; flex-direction: column; padding: 30px 28px; background: var(--acik); border: 1px solid var(--cizgi); border-radius: var(--kose-2); }
+        .pricing-card.featured { border-color: var(--vurgu); background: linear-gradient(180deg, rgba(0, 245, 186, .1), transparent 55%), var(--acik); }
+        .pricing-card.selected { box-shadow: 0 0 0 2px var(--vurgu); }
+        .pricing-card.featured .badge { position: absolute; top: 30px; right: 28px; padding: 3px 11px; border-radius: 999px; background: var(--vurgu); color: var(--vurgu-ustu); font-size: .78rem; font-weight: 700; }
+        .pricing-card h3 { font-size: 1.16rem; font-weight: 600; }
+        .pricing-card .price { margin: 12px 0 14px; font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+        .pricing-card .price span { color: var(--yazi-3); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+        .pricing-card ul { flex: 1; margin: 8px 0 26px; list-style: none; }
+        .pricing-card li { position: relative; padding: 7px 0 7px 28px; color: var(--yazi-2); }
+        .pricing-card li::before { content: ""; position: absolute; top: 12px; left: 3px; width: 13px; height: 7px; border: solid var(--vurgu); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+        .pricing-card .btn { display: block; padding: 13px 20px; border: 1px solid transparent; border-radius: var(--kose); font-weight: 700; text-align: center; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+        .pricing-card .btn-primary { background: var(--vurgu); color: var(--vurgu-ustu); }
+        .pricing-card .btn-primary:hover { background: var(--vurgu-acik); }
+        .pricing-card .btn-secondary { border-color: var(--cizgi-2); color: var(--yazi); font-weight: 600; }
+        .pricing-card .btn-secondary:hover { border-color: var(--vurgu); color: var(--vurgu); }
+        .soon-badge { display: inline-block; margin-left: 4px; padding: 1px 9px; border: 1px solid rgba(255, 194, 75, .45); border-radius: 999px; color: var(--dikkat); font-size: .74rem; font-weight: 700; }
+        .footer-note { color: var(--yazi-3); text-align: center; }
     </style>
 </head>
 <body>
@@ -155,10 +55,10 @@
         mailto:{{ mail_to }}?subject={{ ('Premium talebi - ' ~ plan_names.get(plan_key, 'Premium'))|urlencode }}&amp;body={{ ('Merhaba,\n\n' ~ plan_names.get(plan_key, 'Premium') ~ ' planı için Premium erişim talep ediyorum.\n\nHesap e-postam: ' ~ account_email ~ '\n')|urlencode }}
     {%- endmacro %}
     <div class="container">
-        <a href="/" class="back-link">← Ana Sayfaya Dön</a>
+        <div class="ust">{% include '_marka.html' %}<a href="/" class="back-link">← Ana Sayfaya Dön</a></div>
 
         <div class="header">
-            <h1>✨ Premium Abonelik</h1>
+            <h1>Premium Abonelik</h1>
             <p>Haftalık tahmin arşivine ve tüm özelliklere erişim</p>
         </div>
 
@@ -166,14 +66,14 @@
             {% if sub.is_admin and not sub.active %}
             <div class="status-card active">
                 <div>
-                    <div class="status-title">🛡️ Yönetici hesabı</div>
+                    <div class="status-title">Yönetici hesabı</div>
                     <div class="status-sub">Yönetici olarak tüm Premium özelliklere erişiminiz var.</div>
                 </div>
             </div>
             {% elif sub.active %}
             <div class="status-card active">
                 <div>
-                    <div class="status-title">✅ Premium üyeliğiniz aktif</div>
+                    <div class="status-title">Premium üyeliğiniz aktif</div>
                     <div class="status-sub">
                         {% if sub.unlimited %}Süresiz Premium erişim.
                         {% else %}Bitiş tarihi: <strong>{{ sub.premium_until_display }}</strong>
@@ -186,7 +86,7 @@
             {% elif sub.expired %}
             <div class="status-card expired">
                 <div>
-                    <div class="status-title">⏳ Premium üyeliğinizin süresi doldu</div>
+                    <div class="status-title">Premium üyeliğinizin süresi doldu</div>
                     <div class="status-sub">Son geçerlilik tarihi: {{ sub.premium_until_display }}. Yenilemek için aşağıdan talep oluşturabilirsiniz.</div>
                 </div>
             </div>
@@ -240,20 +140,20 @@
                     <li>Kaydedilen portföyler (sınırsız)</li>
                 </ul>
                 <a href="{{ request_href('monthly', mail_to, plan_names, account_email) }}" class="btn btn-primary">Premium talep et</a>
-                <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-top: 8px;">Online ödeme <span class="soon-badge">YAKINDA</span></p>
+                <p style="font-size: 0.9em; color: var(--text-muted); text-align: center; margin-top: 10px;">Online ödeme <span class="soon-badge">YAKINDA</span></p>
             </div>
 
             <div class="pricing-card{% if selected_plan == 'yearly' %} selected{% endif %}">
                 <h3>Premium Yıllık</h3>
                 <div class="price">899 ₺<span>/yıl</span></div>
-                <p style="font-size: 0.85em; color: var(--success); margin-top: -8px;">2 ay ücretsiz</p>
+                <p style="color: var(--success); margin-top: -8px; font-weight: 600;">2 ay ücretsiz</p>
                 <ul>
                     <li>Premium Aylık tüm özellikleri</li>
                     <li>%25 indirim</li>
                     <li>Öncelikli destek</li>
                 </ul>
                 <a href="{{ request_href('yearly', mail_to, plan_names, account_email) }}" class="btn btn-primary">Premium talep et</a>
-                <p style="font-size: 0.8em; color: var(--text-muted); text-align: center; margin-top: 8px;">Online ödeme <span class="soon-badge">YAKINDA</span></p>
+                <p style="font-size: 0.9em; color: var(--text-muted); text-align: center; margin-top: 10px;">Online ödeme <span class="soon-badge">YAKINDA</span></p>
             </div>
         </div>
 

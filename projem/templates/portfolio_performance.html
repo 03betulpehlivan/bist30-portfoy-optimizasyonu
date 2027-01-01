@@ -5,168 +5,57 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portföy Performans Takibi</title>
+    {% include '_tema.html' %}
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            min-height: 100vh; 
-            padding: 40px 20px; 
-        }
-        .container { 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(20px); 
-            padding: 40px; 
-            border-radius: 24px; 
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
-        }
-        h1 { 
-            color: #1a1a2e; 
-            font-size: 2.5em; 
-            font-weight: 700; 
-            margin-bottom: 10px; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-        }
-        .subtitle { color: #666; font-size: 1.1em; margin-bottom: 40px; }
-        .nav { margin-bottom: 30px; }
-        .nav a { 
-            display: inline-block; 
-            padding: 10px 20px; 
-            background: #667eea; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 8px; 
-            margin-right: 10px; 
-        }
-        .nav a:hover { background: #5568d3; }
-        .general-stats { 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            padding: 30px; 
-            border-radius: 16px; 
-            margin-bottom: 30px; 
-            color: white; 
-        }
-        .general-stats h2 { margin-bottom: 20px; }
-        .stat-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-            gap: 20px; 
-        }
-        .stat-card { 
-            background: rgba(255,255,255,0.2); 
-            padding: 20px; 
-            border-radius: 12px; 
-        }
-        .stat-value { font-size: 2em; font-weight: bold; }
-        .stat-label { font-size: 0.9em; opacity: 0.9; }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px; 
-        }
-        th { 
-            background: #667eea; 
-            color: white; 
-            padding: 12px; 
-            text-align: left; 
-        }
-        td { 
-            padding: 12px; 
-            border-bottom: 1px solid #e0e0e0; 
-        }
-        tr:hover { background: #f5f5f5; }
-        .correct { color: #4caf50; font-weight: bold; }
-        .incorrect { color: #f44336; font-weight: bold; }
-        .positive { color: #4caf50; }
-        .negative { color: #f44336; }
-        .loading { text-align: center; padding: 40px; font-size: 1.2em; color: #666; }
-        .error { 
-            background: #ffebee; 
-            color: #c62828; 
-            padding: 20px; 
-            border-radius: 8px; 
-            margin: 20px 0; 
-        }
-        .info-box {
-            background: #e3f2fd;
-            border-left: 4px solid #2196f3;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        .weights-btn {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 6px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9em;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-        .weights-btn:hover {
-            background: #5568d3;
-        }
-        .weights-detail-row {
-            display: none;
-        }
-        .weights-detail-row.show {
-            display: table-row;
-        }
-        .weights-container {
-            padding: 20px;
-            background: #f8f9fa;
-            border-top: 2px solid #667eea;
-        }
-        .weights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 12px;
-            margin-top: 15px;
-        }
-        .weight-card {
-            background: white;
-            padding: 12px 16px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .weight-card.high {
-            border-left-color: #4caf50;
-            background: linear-gradient(90deg, #e8f5e9 0%, white 20%);
-        }
-        .weight-ticker {
-            font-weight: 700;
-            font-size: 0.95em;
-            color: #1a1a2e;
-            margin-bottom: 4px;
-        }
-        .weight-value {
-            font-size: 1.1em;
-            font-weight: 700;
-            color: #667eea;
-        }
-        .weights-summary {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border: 1px solid #e0e0e0;
-        }
-        .weights-summary h4 {
-            margin: 0 0 10px 0;
-            color: #1a1a2e;
-            font-size: 1.1em;
-        }
+        .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+        .ust { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; }
+        .back-link { color: var(--yazi-2); font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .back-link:hover { color: var(--vurgu); text-decoration: none; }
+        @media (max-width: 480px) { .container { padding: 0 18px; } .ust { flex-wrap: wrap; gap: 8px 18px; padding: 18px 0; } }
+        .nav { display: flex; flex-wrap: wrap; gap: 4px 26px; border-bottom: 1px solid var(--cizgi); }
+        .nav a { padding: 10px 0 14px; color: var(--yazi-2); font-weight: 500; text-decoration: none; }
+        .nav a:hover { color: var(--vurgu); }
+        h1 { margin: 36px 0 8px; font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+        h3 { font-size: 1.16rem; font-weight: 700; }
+        .subtitle { margin-bottom: 26px; color: var(--yazi-2); font-size: 1.1rem; }
+        .info-box { margin-bottom: 20px; padding: 18px 22px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose-2); color: var(--yazi-2); }
+        .info-box strong { color: var(--yazi); }
+        .general-stats { margin-bottom: 26px; padding: 26px; background: linear-gradient(180deg, rgba(0, 245, 186, .08), transparent 60%), var(--acik); border: 1px solid var(--vurgu-cizgi); border-radius: var(--kose-2); }
+        .general-stats h2 { margin-bottom: 18px; font-size: 1.24rem; font-weight: 700; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; }
+        .stat-card { padding: 18px 20px; background: var(--girdi); border: 1px solid var(--cizgi); border-radius: var(--kose); }
+        .stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+        .stat-label { color: var(--yazi-3); font-size: .94rem; }
+        .stat-value.positive, .positive, .correct { color: var(--art); }
+        .stat-value.negative, .negative, .incorrect { color: var(--az); }
+        .correct, .incorrect { font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+        th { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--cizgi-2); color: var(--yazi-3); font-weight: 500; text-align: left; }
+        td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--cizgi); }
+        td:first-child { white-space: nowrap; }
+        td em { color: var(--yazi-3); font-style: normal; }
+        .loading { padding: 48px 20px; color: var(--yazi-2); text-align: center; }
+        .error { margin: 18px 0; padding: 14px 18px; border: 1px solid rgba(255, 122, 133, .45); border-radius: var(--kose); background: rgba(255, 122, 133, .1); color: #ffc0c5; }
+        .toggle-details, .weights-btn { padding: 8px 16px; background: none; border: 1px solid var(--cizgi-2); border-radius: 9px; color: var(--yazi); font-size: .93rem; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s; }
+        .toggle-details:hover, .weights-btn:hover { border-color: var(--vurgu); color: var(--vurgu); }
+        #detailsTable { overflow-x: auto; }
+        #detailsTable th, #detailsTable td { min-width: 84px; }
+        tbody tr[id^="row-"]:hover { background: var(--cam); }
+        .weights-detail-row { display: none; }
+        .weights-detail-row.show { display: table-row; }
+        .weights-container { padding: 18px 20px; background: var(--girdi); }
+        .weights-summary { margin-bottom: 12px; }
+        .weights-summary h4 { font-size: 1.04rem; font-weight: 700; }
+        .weights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+        .weight-card { padding: 11px 14px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose); }
+        .weight-card.high { border-color: var(--vurgu-cizgi); background: var(--vurgu-soluk); }
+        .weight-ticker { color: var(--yazi-2); font-size: .92rem; }
+        .weight-value { font-size: 1.14rem; font-weight: 700; }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="ust">{% include '_marka.html' %}</div>
         <div class="nav">
             <a href="/">Ana Sayfa</a>
             <a href="/compare">MPT vs AI/ML</a>
@@ -174,16 +63,16 @@
             <a href="/forecast_summary">Bireysel Hisse Performansı</a>
         </div>
         
-        <h1>📊 Portföy Performans Takibi</h1>
+        <h1>Portföy Performans Takibi</h1>
         <p class="subtitle">Modelinizin portföy seviyesindeki tahmin performansı</p>
         
         <div class="info-box">
-            <strong>ℹ️ Bu sayfa portföy seviyesinde performansı gösterir.</strong><br>
+            <strong>Bu sayfa portföy seviyesinde performansı gösterir.</strong><br>
             Model bireysel hisse tahminlerini kullanarak optimal portföy oluşturur ve portföyün gerçekleşen getirisini takip eder.
             Bu, projenizin asıl amacına (portföy optimizasyonu) daha uygundur.
         </div>
         
-        <div id="loading" class="loading">⏳ Yükleniyor...</div>
+        <div id="loading" class="loading">Yükleniyor...</div>
         <div id="error" class="error" style="display: none;"></div>
         
         <div id="generalStats" style="display: none;"></div>
@@ -219,7 +108,7 @@
                 
                 document.getElementById('generalStats').innerHTML = `
                     <div class="general-stats">
-                        <h2>📈 Portföy Performans Özeti</h2>
+                        <h2>Portföy Performans Özeti</h2>
                         <div class="stat-grid">
                             <div class="stat-card">
                                 <div class="stat-value">${general.total_forecasts}</div>
@@ -261,10 +150,10 @@
                         const predictedClass = detail.predicted > 0 ? 'positive' : 'negative';
                         const actualClass = detail.actual !== null ? (detail.actual > 0 ? 'positive' : 'negative') : '';
                         const alphaClass = detail.alpha !== null && detail.alpha > 0 ? 'positive' : 'negative';
-                        const statusText = isPending ? `<span style="color: #ff9800; font-weight: bold;">BEKLIYOR (${detail.horizon} gun)</span>` : '<span style="color: #4caf50; font-weight: bold;">TAMAMLANDI</span>';
+                        const statusText = isPending ? `<span style="color: var(--dikkat); font-weight: 600;">BEKLIYOR (${detail.horizon} gun)</span>` : '<span style="color: var(--yazi-2);">TAMAMLANDI</span>';
                         const hasWeights = detail.weights && Object.keys(detail.weights).length > 0;
                         
-                        tableHtml += `<tr style="${isPending ? 'background: #fff3e0;' : ''}" id="row-${idx}">
+                        tableHtml += `<tr style="${isPending ? 'background: rgba(255, 194, 75, .07);' : ''}" id="row-${idx}">
                             <td>${detail.date}</td>
                             <td class="${predictedClass}">${detail.predicted > 0 ? '+' : ''}${detail.predicted}%</td>
                             <td class="${actualClass}">${detail.actual !== null ? (detail.actual > 0 ? '+' : '') + detail.actual + '%' : '<em>Henüz gerçekleşmedi</em>'}</td>
@@ -289,8 +178,8 @@
                             
                             let weightsHtml = '<td colspan="11" class="weights-container">';
                             weightsHtml += `<div class="weights-summary">
-                                <h4>📊 Portföy Ağırlıkları (${detail.date})</h4>
-                                <p style="margin: 5px 0; color: #666; font-size: 0.9em;">Toplam: ${totalWeight.toFixed(2)}% | En Yüksek 10 Hisse</p>
+                                <h4>Portföy Ağırlıkları (${detail.date})</h4>
+                                <p style="margin: 5px 0; color: var(--yazi-3); font-size: 0.94em;">Toplam: ${totalWeight.toFixed(2)}% | En Yüksek 10 Hisse</p>
                             </div>`;
                             weightsHtml += '<div class="weights-grid">';
                             

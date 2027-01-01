@@ -6,97 +6,53 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liderlik Tablosu - Portföy Robotu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    {% include '_tema.html' %}
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            /* Dark Navy for background */
-            color: #f8fafc;
-        }
-
-        .transform-hover {
-            transition: transform 0.3s ease;
-        }
-
-        .transform-hover:hover {
-            transform: translateY(-5px);
-        }
-
-        .slide-up-animation {
-            animation: slideUp 1s ease-out;
-        }
-
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes slideUp {
-            0% {
-                transform: translateY(20px);
-                opacity: 0;
-            }
-
-            100% {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        .bg-gradient-primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-        }
-
-        .bg-gradient-dark {
-            background: linear-gradient(to right, #1e293b, #0f172a);
-        }
-
-        .custom-card {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #334155;
-            background-color: #1e293b;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-        }
-
-        .btn-back {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            color: white;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-
-        .btn-back:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            text-decoration: none;
-        }
+        body { background: radial-gradient(900px 560px at 88% -8%, rgba(0, 245, 186, .1), transparent 70%) no-repeat, var(--zemin); color: var(--yazi); font-family: Figtree, system-ui, sans-serif; font-size: 1rem; line-height: 1.55; }
+        .ust { display: flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 980px; margin: 0 auto; padding: 22px 15px 0; }
+        .btn-back { color: var(--yazi-2); font-weight: 500; white-space: nowrap; }
+        .btn-back:hover { color: var(--vurgu); text-decoration: none; }
+        .container { max-width: 980px; }
+        .container.mt-5 { margin-top: 1rem !important; }
+        .row > .col-md-10 { flex: 0 0 100%; max-width: 100%; }
+        h1.display-4 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700 !important; letter-spacing: -.025em; }
+        h1 .fa-trophy { color: var(--vurgu) !important; font-size: .78em; }
+        .lead { color: var(--yazi-2) !important; font-size: 1.12rem; font-weight: 400; }
+        .btn-warning, .btn-warning:hover, .btn-warning:focus, .btn-warning:not(:disabled):not(.disabled):active { padding: 14px 26px; background: var(--vurgu); border: 0; border-radius: var(--kose); box-shadow: none !important; color: var(--vurgu-ustu); font-size: 1.03rem; white-space: normal; }
+        .btn-warning:hover { background: var(--vurgu-acik); }
+        .badge { font-weight: 600; }
+        .badge-primary { background: var(--cam); border: 1px solid var(--cizgi-2); border-radius: 999px; color: var(--yazi-2); font-size: .9rem; }
+        .card, .card.bg-dark { background: var(--acik) !important; border: 1px solid var(--cizgi); border-radius: var(--kose-2); box-shadow: none !important; overflow: hidden; }
+        .card.border-info { border-color: var(--vurgu-cizgi) !important; background: linear-gradient(180deg, rgba(0, 245, 186, .12), transparent 70%), var(--acik) !important; }
+        .card .fa-robot { color: var(--vurgu) !important; font-size: 2.1rem; }
+        .card h3 { font-size: 1.2rem; }
+        .card h2.display-4 { font-size: 3.2rem; letter-spacing: -.02em; }
+        .card-header { padding: 18px 22px !important; background: none; border-bottom: 1px solid var(--cizgi); text-align: left !important; }
+        .card-header h4 { font-size: 1.16rem; font-weight: 700; }
+        .card-header .fa-users { color: var(--vurgu); }
+        .table-dark { background: none; color: var(--yazi); }
+        .table-dark th { border: 0; color: var(--yazi-3); font-weight: 500; }
+        .table-dark td { padding: 15px 12px; border-color: var(--cizgi); }
+        .table-dark.table-hover tbody tr:hover { background: var(--cam); color: inherit; }
+        .text-muted { color: var(--yazi-3) !important; }
+        .text-light { color: #cfd8d5 !important; }
+        .text-success { color: var(--art) !important; }
+        .text-danger { color: var(--az) !important; }
+        .text-warning { color: var(--dikkat) !important; }
+        td .fa-medal { font-size: 1.5rem; }
+        .badge-success, .badge-danger, .badge-warning { background: none; font-variant-numeric: tabular-nums; }
+        .badge-success { color: var(--art); }
+        .badge-danger { color: var(--az); }
+        .badge-warning { color: var(--dikkat); }
+        .legal-footer { margin-top: 10px !important; }
+        @media (max-width: 480px) { .table-dark td, .table-dark th { padding-inline: 7px; font-size: .92rem; } .card h2.display-4 { font-size: 2.6rem; } }
     </style>
 </head>
 
 <body>
-    <a href="/" class="btn-back"><i class="fas fa-arrow-left mr-2"></i> Ana Ekrana Dön</a>
+    <div class="ust">{% include '_marka.html' %}<a href="/" class="btn-back"><i class="fas fa-arrow-left mr-2"></i> Ana Ekrana Dön</a></div>
     <div class="container mt-5 pt-4">
         <div class="row mb-5">
             <div class="col-12 text-center">
@@ -105,7 +61,7 @@
                 </h1>
                 <p class="lead text-light">Kullanıcı Portföyleri vs. BIST30 Yapay Zeka Botu</p>
                 <div class="mt-4 mb-4">
-                    <a href="/create_portfolio" class="btn btn-warning btn-lg font-weight-bold shadow transform-hover">
+                    <a href="/create_portfolio" class="btn btn-warning btn-lg font-weight-bold shadow">
                         <i class="fas fa-plus-circle mr-2"></i> Kendi Portföyünü Oluştur & Yarışmaya Katıl
                     </a>
                 </div>
@@ -119,12 +75,12 @@
         <div class="row justify-content-center">
             <!-- YAPAY ZEKA SKOR KARTI -->
             <div class="col-md-10 mb-5">
-                <div class="card bg-dark border-info shadow-lg transform-hover">
+                <div class="card bg-dark border-info shadow-lg">
                     <div class="card-body text-center p-4">
-                        <i class="fas fa-robot fa-3x text-info mb-3 slide-up-animation"></i>
+                        <i class="fas fa-robot fa-3x text-info mb-3"></i>
                         <h3 class="text-white font-weight-bold">Yapay Zeka (Max Sharpe)</h3>
                         <h2
-                            class="{% if ai_return > 0 %}text-success{% elif ai_return < 0 %}text-danger{% else %}text-warning{% endif %} font-weight-bold display-4 my-2 pulse-animation">
+                            class="{% if ai_return > 0 %}text-success{% elif ai_return < 0 %}text-danger{% else %}text-warning{% endif %} font-weight-bold display-4 my-2">
                             %{{ "%.2f"|format(ai_return|default(0)) }}
                         </h2>
                         <p class="text-muted mb-0">AI'ın bu haftaki portföy getirisi</p>
@@ -135,7 +91,7 @@
             <!-- KULLANICI SIRALAMASI -->
             <div class="col-md-10 mb-5">
                 <div class="card custom-card">
-                    <div class="card-header bg-gradient-primary text-white text-center py-3">
+                    <div class="card-header text-white text-center py-3">
                         <h4 class="mb-0"><i class="fas fa-users mr-2"></i> En İyi Yatırımcılar</h4>
                     </div>
                     <div class="card-body p-0">
@@ -152,7 +108,7 @@
                                 </thead>
                                 <tbody>
                                     {% for record in leaderboard %}
-                                    <tr class="{% if loop.index <= 3 %}bg-gradient-dark{% endif %}">
+                                    <tr class="">
                                         <td class="align-middle">
                                             {% if loop.index == 1 %}
                                             <i class="fas fa-medal text-warning fa-2x"></i>

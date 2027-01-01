@@ -1,14 +1,14 @@
 {# Yasal bilgilendirme alt bilgisi — tüm sayfalarda </body> öncesine eklenir:
-   {% include '_legal_footer.html' %}
-   Açık ve koyu arka planlarda okunabilir olacak şekilde nötr renkler kullanır. #}
+   {% include '_legal_footer.html' %} #}
 <footer class="legal-footer" role="contentinfo">
     <style>
-        .legal-footer { box-sizing: border-box; width: 100%; flex: 0 0 auto; align-self: stretch; clear: both; margin: 40px auto 0; padding: 18px 16px 22px; border-top: 1px solid rgba(100,116,139,.25); text-align: center; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; line-height: 1.6; color: #64748b; background: transparent; }
+        .legal-footer { box-sizing: border-box; width: 100%; flex: 0 0 auto; align-self: stretch; clear: both; margin: 48px auto 0; padding: 22px 16px 26px; border-top: 1px solid var(--cizgi, rgba(127, 140, 137, .3)); background: transparent; color: var(--yazi-3, #7f8c89); font-size: 13px; line-height: 1.6; text-align: center; }
         .legal-footer p { margin: 0 0 6px; }
-        .legal-footer .legal-footer-disclaimer { max-width: 760px; margin: 0 auto 8px; }
-        .legal-footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 6px; }
-        .legal-footer a { color: #0ea5e9; text-decoration: none; }
-        .legal-footer a:hover { text-decoration: underline; }
+        .legal-footer .legal-footer-disclaimer { max-width: 760px; margin: 0 auto 10px; }
+        .legal-footer .legal-footer-disclaimer strong { color: var(--yazi-2, inherit); font-weight: 600; }
+        .legal-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 8px; }
+        .legal-footer a { color: var(--yazi-2, #7f8c89); text-decoration: none; }
+        .legal-footer a:hover { color: var(--vurgu, inherit); text-decoration: underline; text-underline-offset: 3px; }
     </style>
     <p class="legal-footer-disclaimer">
         <strong>Yatırım tavsiyesi değildir.</strong>

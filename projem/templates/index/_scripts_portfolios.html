@@ -14,7 +14,7 @@
 
         async function saveCurrentPortfolio() {
             if (!currentMlWeights) {
-                alert('❌ Önce bir analiz çalıştırın.');
+                alert('Önce bir analiz çalıştırın.');
                 return;
             }
 
@@ -33,20 +33,20 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    alert('✅ ' + data.message);
+                    alert(data.message);
                     nameInput.value = '';
                     loadSavedPortfolios();
                 } else {
-                    alert('❌ ' + (data.error || 'Kayıt başarısız'));
+                    alert((data.error || 'Kayıt başarısız'));
                 }
             } catch (error) {
-                alert('❌ Bir hata oluştu: ' + error.message);
+                alert('Bir hata oluştu: ' + error.message);
             }
         }
 
         async function saveCurrentPortfolioFromHorizon() {
             if (!currentMlWeights) {
-                alert('❌ Önce bir analiz çalıştırın.');
+                alert('Önce bir analiz çalıştırın.');
                 return;
             }
             const nameInput = document.getElementById('portfolioNameInputHorizon');
@@ -59,14 +59,14 @@
                 });
                 const data = await response.json();
                 if (data.success) {
-                    alert('✅ ' + data.message);
+                    alert(data.message);
                     if (nameInput) nameInput.value = '';
                     loadSavedPortfolios();
                 } else {
-                    alert('❌ ' + (data.error || 'Kayıt başarısız'));
+                    alert((data.error || 'Kayıt başarısız'));
                 }
             } catch (error) {
-                alert('❌ Bir hata oluştu: ' + error.message);
+                alert('Bir hata oluştu: ' + error.message);
             }
         }
 
@@ -107,7 +107,7 @@
                         ).join('');
 
                         if (stockCount > 4) {
-                            tagsHtml += `<span class="portfolio-card-tag" style="background: #e8e8e8; color: #666;">+${stockCount - 4} daha</span>`;
+                            tagsHtml += `<span class="portfolio-card-tag">+${stockCount - 4} daha</span>`;
                         }
 
                         html += `
@@ -115,11 +115,11 @@
                                 <div class="portfolio-card-header">
                                     <div>
                                         <h4 class="portfolio-card-title">${p.name}</h4>
-                                        <div class="portfolio-card-date">📅 ${p.created_at ? p.created_at.slice(0, 10) : 'Tarih yok'} • 📊 ${stockCount} hisse</div>
+                                        <div class="portfolio-card-date">${p.created_at ? p.created_at.slice(0, 10) : 'Tarih yok'} • ${stockCount} hisse</div>
                                     </div>
                                     <div class="portfolio-card-actions">
-                                        <button class="portfolio-card-btn view-btn" onclick="openPortfolioModal(${p.id})">👁️ Detay Gör</button>
-                                        <button class="portfolio-card-btn delete-btn" onclick="deletePortfolio(${p.id})">🗑️ Sil</button>
+                                        <button class="portfolio-card-btn view-btn" onclick="openPortfolioModal(${p.id})">Detay Gör</button>
+                                        <button class="portfolio-card-btn delete-btn" onclick="deletePortfolio(${p.id})">Sil</button>
                                     </div>
                                 </div>
                                 <div class="portfolio-card-preview">
@@ -135,10 +135,9 @@
                     if (profileListDiv) profileListDiv.innerHTML = html;
                 } else {
                     const emptyHtml = `
-                        <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 12px;">
-                            <div style="font-size: 3em; margin-bottom: 10px;">📂</div>
-                            <p style="color: #666; margin: 0;">Henüz kaydedilmiş portföy yok.</p>
-                            <p style="color: #888; font-size: 0.9em; margin-top: 8px;">Bir analiz çalıştırın ve sonuçları kaydedin!</p>
+                        <div style="text-align: center; padding: 30px 20px; border: 1px dashed var(--cizgi-2); border-radius: 12px;">
+                            <p style="color: var(--text-secondary); margin: 0;">Henüz kaydedilmiş portföy yok.</p>
+                            <p style="color: var(--text-muted); font-size: 0.9em; margin-top: 8px;">Bir analiz çalıştırın ve sonuçları kaydedin!</p>
                         </div>
                     `;
                     if (topListDiv) topListDiv.innerHTML = emptyHtml;
@@ -146,7 +145,7 @@
                     if (profileListDiv) profileListDiv.innerHTML = emptyHtml;
                 }
             } catch (error) {
-                const errorHtml = '<p style="color: #888;">Portföyler yüklenirken hata oluştu.</p>';
+                const errorHtml = '<p style="color: var(--text-muted);">Portföyler yüklenirken hata oluştu.</p>';
                 if (topListDiv) topListDiv.innerHTML = errorHtml;
                 if (bottomListDiv) bottomListDiv.innerHTML = errorHtml;
                 if (profileListDiv) profileListDiv.innerHTML = errorHtml;
@@ -170,7 +169,7 @@
             if (!portfolio) return;
 
             // Modal başlığı
-            document.getElementById('portfolioModalTitle').innerText = '📊 ' + portfolio.name;
+            document.getElementById('portfolioModalTitle').innerText = portfolio.name;
 
             // Ağırlıkları sırala
             const sortedWeights = Object.entries(portfolio.weights)
@@ -221,12 +220,12 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    alert('✅ Portföy silindi');
+                    alert('Portföy silindi');
                     loadSavedPortfolios();
                 } else {
-                    alert('❌ ' + (data.error || 'Portföy silinemedi'));
+                    alert((data.error || 'Portföy silinemedi'));
                 }
             } catch (error) {
-                alert('❌ Bir hata oluştu: ' + error.message);
+                alert('Bir hata oluştu: ' + error.message);
             }
         }

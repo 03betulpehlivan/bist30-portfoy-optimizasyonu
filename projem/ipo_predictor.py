@@ -561,13 +561,13 @@ def get_ipo_model_dashboard() -> dict[str, Any]:
     within1 = backtest["bir_gun_icinde_yuzde"]
 
     if mae <= 1.5:
-        kalite, kalite_renk = "iyi", "#10b981"
+        kalite, kalite_renk = "iyi", "#00f5ba"
         yorum = "Geçmiş arzlarda tahminler genelde güvenilir; yine de aralık olarak değerlendirin."
     elif mae <= 2.5:
-        kalite, kalite_renk = "orta", "#f59e0b"
+        kalite, kalite_renk = "orta", "#ffc24b"
         yorum = "Model yönü iyi yakalar; tek bir gün rakamına fazla anlam yüklemeyin."
     else:
-        kalite, kalite_renk = "dikkat", "#ef4444"
+        kalite, kalite_renk = "dikkat", "#ff7a85"
         yorum = "Tahminler senaryo niteliğindedir; mutlaka geniş aralıkla okuyun."
 
     kalite_etiket = {"iyi": "İyi", "orta": "Orta", "dikkat": "Dikkatli oku"}[kalite]

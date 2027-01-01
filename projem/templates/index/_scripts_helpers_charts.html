@@ -21,7 +21,7 @@
         function handleApiError(error) {
             showLoader(false);
             const errorMsg = document.getElementById('errorMessage');
-            errorMsg.innerText = '❌ Hata: ' + error.message;
+            errorMsg.innerText = 'Hata: ' + error.message;
             if (/giriş yapmalısınız/i.test(error.message || '')) {
                 const link = document.createElement('a');
                 link.href = '/login';
@@ -37,11 +37,11 @@
         function formatPortfolioText(portfolioData) {
             let text = '';
             if (!portfolioData) return "Portföy verisi alınamadı.";
-            text += `📈 Getiri: ${(portfolioData.Getiri * 100).toFixed(2)}%\n`;
-            text += `📉 Risk: ${(portfolioData.Risk * 100).toFixed(2)}%\n`;
-            text += `⚡ Sharpe: ${portfolioData.SharpeOrani.toFixed(3)}\n`;
+            text += `Getiri: ${(portfolioData.Getiri * 100).toFixed(2)}%\n`;
+            text += `Risk: ${(portfolioData.Risk * 100).toFixed(2)}%\n`;
+            text += `Sharpe: ${portfolioData.SharpeOrani.toFixed(3)}\n`;
             text += '━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-            text += '💼 Ağırlıklar:\n\n';
+            text += 'Ağırlıklar:\n\n';
             for (const key in portfolioData) {
                 if (key !== 'Getiri' && key !== 'Risk' && key !== 'SharpeOrani') {
                     const weight = portfolioData[key];
@@ -59,18 +59,18 @@
                 className = delta > 0 ? 'delta-plus' : 'delta-minus';
             }
             let sign = delta > 0 ? '+' : '';
-            let icon = className === 'delta-plus' ? '📈' : '📉';
-            return `<span class="${className}">${icon} ${sign}${delta.toFixed(2)}${suffix}</span>`;
+            return `<span class="${className}">${sign}${delta.toFixed(2)}${suffix}</span>`;
         }
 
         // --- Plotly Global Styling ---
         const CHART_THEME = {
-            font: { family: 'Inter, sans-serif', color: '#94a3b8', size: 11 },
+            font: { family: 'Figtree, sans-serif', color: '#a5b1ad', size: 13 },
             paper_bgcolor: 'rgba(0,0,0,0)',
             plot_bgcolor: 'rgba(0,0,0,0)',
-            xaxis: { gridcolor: 'rgba(255,255,255,0.03)', zeroline: false },
-            yaxis: { gridcolor: 'rgba(255,255,255,0.03)', zeroline: false },
-            margin: { t: 30, b: 40, l: 50, r: 20 }
+            xaxis: { gridcolor: 'rgba(255,255,255,0.09)', zeroline: false },
+            yaxis: { gridcolor: 'rgba(255,255,255,0.09)', zeroline: false },
+            legend: { orientation: 'h', x: 0, xanchor: 'left', y: -0.12, yanchor: 'top' },
+            margin: { t: 46, b: 80, l: 50, r: 20 }
         };
 
         function drawGraph(elementId, graphJson) {
@@ -119,10 +119,11 @@
                 insidetextorientation: 'horizontal',
                 hovertemplate: '<b>%{label}</b><br>Ağırlık: %{percent:.1%}<extra></extra>',
                 marker: {
-                    colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#fee140', '#30cfd0'],
-                    line: { color: 'white', width: 2 }
+                    // İlk 8 renk koyu zeminde ve renk körlüğünde ayırt edilebilir sırada; sonrakiler aynı sıranın açık tonları
+                    colors: ['#00b08c', '#338ced', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#e76624', '#c065d8', '#7fdcc5', '#98c6f6', '#ecc87e', '#f2a6c5', '#85d692', '#ccc3f8', '#f5b391', '#e0b2ec'],
+                    line: { color: '#232b2e', width: 2 }
                 },
-                textfont: { size: 12, color: '#ffffff' },
+                textfont: { family: 'Figtree, sans-serif', size: 13, color: '#0b1112' },
                 uniformtext: { minsize: 11, mode: 'hide' },
                 domain: { x: [0, 0.68], y: [0.05, 0.95] }
             }];
@@ -135,7 +136,7 @@
                     x: 0.72,
                     y: 0.5,
                     xanchor: 'left',
-                    font: { size: 12, color: '#475569' },
+                    font: { family: 'Figtree, sans-serif', size: 13, color: '#c3cdca' },
                     itemclick: false,
                     itemdoubleclick: false
                 },
@@ -172,7 +173,7 @@
             for (const stock of stocksToShow) {
                 let html = '<tr>';
                 if (stock.delta === 'separator') {
-                    html += `<td colspan="4" style="text-align:center; background:#f0f0f0; padding: 5px;">...</td>`;
+                    html += `<td colspan="4" style="text-align:center; color: var(--text-muted); padding: 5px;">...</td>`;
                 } else {
                     const classicPct = (stock.classic * 100).toFixed(2) + '%';
                     const mlPct = (stock.ml * 100).toFixed(2) + '%';

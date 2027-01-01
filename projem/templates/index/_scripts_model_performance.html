@@ -4,7 +4,7 @@
             const resultDiv = document.getElementById('performanceResults');
             const contentDiv = document.getElementById('performanceContent');
             resultDiv.style.display = 'none';
-            showLoader(true, "📊 Performans metrikleri yükleniyor...");
+            showLoader(true, "Performans metrikleri yükleniyor...");
 
             try {
                 const url = ticker ? `/get_performance?ticker=${ticker}` : '/get_performance';
@@ -31,7 +31,7 @@
                             </table>
                         `;
                     } else {
-                        html = `<p style="color: #888;">Henüz geçerli tahmin yok (horizon dolmamış).</p>`;
+                        html = `<p style="color: var(--text-muted);">Henüz geçerli tahmin yok (horizon dolmamış).</p>`;
                     }
                 } else {
                     // Tüm hisseler
@@ -49,7 +49,7 @@
                         }
                         html += '</tbody></table>';
                     } else {
-                        html += '<p style="color: #888;">Henüz performans verisi yok.</p>';
+                        html += '<p style="color: var(--text-muted);">Henüz performans verisi yok.</p>';
                     }
                 }
 
@@ -62,7 +62,7 @@
         }
 
         async function updatePerformance() {
-            showLoader(true, "🔄 Gerçekleşen getiriler güncelleniyor...");
+            showLoader(true, "Gerçekleşen getiriler güncelleniyor...");
             const ticker = document.getElementById('performanceTickerSelect').value;
 
             try {
@@ -80,7 +80,7 @@
                     throw new Error(data.error);
                 }
 
-                alert(data.message || `✅ ${data.updated_forecasts || data.total_updated} tahmin güncellendi.`);
+                alert(data.message || `${data.updated_forecasts || data.total_updated} tahmin güncellendi.`);
 
                 // Metrikleri yeniden yükle
                 loadPerformanceMetrics();

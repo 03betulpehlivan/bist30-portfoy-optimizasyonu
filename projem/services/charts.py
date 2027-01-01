@@ -37,9 +37,9 @@ def simulate_future_wealth(mu, sigma, initial_capital=100000, days=252, num_sims
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=days_axis, y=upper_bound, mode='lines', line=dict(width=0)))
     fig.add_trace(go.Scatter(x=days_axis, y=lower_bound, mode='lines', line=dict(width=0),
-                             fill='tonexty', fillcolor='rgba(0,184,148,0.2)', name='Olası Aralık'))
+                             fill='tonexty', fillcolor='rgba(0,245,186,0.14)', name='Olası Aralık'))
     fig.add_trace(go.Scatter(x=days_axis, y=median_line, mode='lines',
-                             line=dict(color='#6c5ce7', width=3), name='Beklenen Ortalama'))
+                             line=dict(color='#00f5ba', width=3), name='Beklenen Ortalama'))
     
     fig.update_layout(
         title="1 Yıllık Gelecek Simülasyonu (Eğitim Amaçlı - Yatırım Tavsiyesi Değildir)",
@@ -128,23 +128,25 @@ def generate_backtest_chart(weights_series, history_data_df):
         trace_portfolio = go.Scatter(
             x=dates, y=portfolio_cum.values.tolist(),
             mode='lines', name='Yapay Zeka Portföyü',
-            line=dict(color='#0ea5e9', width=3)
+            line=dict(color='#00f5ba', width=3)
         )
         
         trace_benchmark = go.Scatter(
             x=dates, y=benchmark_cum.values.tolist(),
             mode='lines', name='BIST30 (Eşit Ağırlıklı)',
-            line=dict(color='#ef4444', width=2, dash='dash')
+            line=dict(color='#a3b0ad', width=2, dash='dash')
         )
         
         layout = go.Layout(
-            title="Geçmiş 1 Yıllık Performans Kıyaslaması (Backtest)",
-            xaxis=dict(title='Tarih', showgrid=True, gridcolor='#f1f5f9'),
-            yaxis=dict(title='Kümülatif Değer (100 TL Başlangıç)', showgrid=True, gridcolor='#f1f5f9'),
+            title=dict(text="Geçmiş 1 Yıllık Performans Kıyaslaması (Backtest)", font=dict(size=13)),
+            font=dict(family='Figtree, sans-serif', color='#a5b1ad', size=13),
+            xaxis=dict(title='Tarih', showgrid=True, gridcolor='rgba(255,255,255,0.09)'),
+            yaxis=dict(title='Kümülatif Değer (100 TL Başlangıç)', showgrid=True, gridcolor='rgba(255,255,255,0.09)'),
             hovermode='x unified',
-            plot_bgcolor='white',
-            paper_bgcolor='white',
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0),
+            margin=dict(t=60, b=90, l=60, r=20)
         )
         
         fig = go.Figure(data=[trace_portfolio, trace_benchmark], layout=layout)

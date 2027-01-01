@@ -1,3 +1,4 @@
+{% from '_ikon.html' import ikon %}
 <!DOCTYPE html>
 <html lang="tr">
 
@@ -6,307 +7,68 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PortföyOptim - Yapay Zeka ile Borsa Yatırımı</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    {% include '_tema.html' %}
     <style>
-        :root {
-            --bg-deep: #f8fafc;
-            --bg-primary: #ffffff;
-            --bg-secondary: #f1f5f9;
-            --bg-card: #ffffff;
-            --accent-primary: #0ea5e9;
-            --accent-secondary: #0d9488;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --success: #10b981;
-            --gradient-accent: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
+        html { scroll-behavior: smooth; }
+        nav:not([aria-label]) { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(24px, calc(50% - 580px)); background: rgba(28, 35, 37, .78); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--cizgi); }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-link { color: var(--yazi-2); font-weight: 500; text-decoration: none; transition: color .15s; }
+        .nav-link:hover { color: var(--vurgu); }
+        .btn-nav { display: inline-block; padding: 10px 20px; border: 1px solid transparent; border-radius: var(--kose); font-weight: 700; text-align: center; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+        .btn-primary { background: var(--vurgu); color: var(--vurgu-ustu); }
+        .btn-primary:hover { background: var(--vurgu-acik); }
+        .btn-outline { border-color: var(--cizgi-2); color: var(--yazi); font-weight: 600; }
+        .btn-outline:hover { border-color: var(--vurgu); color: var(--vurgu); }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        .hero { max-width: 1208px; margin: 0 auto; padding: 96px 24px 104px; background: var(--desen) no-repeat right 20px top 46px / auto 520px; }
+        .badge-pill { display: inline-block; margin-bottom: 22px; color: var(--vurgu); font-weight: 600; }
+        .hero h1 { max-width: 780px; margin-bottom: 22px; font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+        .hero > p { max-width: 590px; margin-bottom: 34px; color: var(--yazi-2); font-size: 1.16rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+        .hero-btn { padding: 15px 28px; font-size: 1.04rem; }
+        .hero-note { display: inline-block; padding: 18px 24px; background: rgba(35, 43, 46, .66); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--cizgi-2); border-radius: var(--kose-2); }
+        .hero-note div:first-child { margin-bottom: 4px; color: var(--yazi-2); font-size: .94rem; }
+        .hero-note div:last-child { color: var(--vurgu); font-size: 1.36rem; font-weight: 700; line-height: 1.3; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-deep);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+        .stats-strip { display: flex; flex-wrap: wrap; padding: 0 max(24px, calc(50% - 580px)); background: var(--koyu); border-block: 1px solid var(--cizgi); }
+        .stat-item { flex: 1 1 200px; padding: 34px 28px; }
+        .stat-item:first-child { padding-left: 0; }
+        .stat-item + .stat-item { border-left: 1px solid var(--cizgi); }
+        .stat-val { font-size: 2.3rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+        .stat-lbl { color: var(--yazi-3); }
 
-        /* Nav */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
+        .features { max-width: 1208px; margin: 0 auto; padding: 96px 24px; scroll-margin-top: 60px; }
+        .section-header { max-width: 640px; margin-bottom: 44px; }
+        .section-header h2 { margin-bottom: 14px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+        .section-header p { color: var(--yazi-2); font-size: 1.08rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+        .feature-card { padding: 30px 28px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose-2); transition: border-color .15s; }
+        .feature-card:hover { border-color: var(--vurgu-cizgi); }
+        .feature-icon { width: 30px; margin-bottom: 20px; color: var(--vurgu); line-height: 0; }
+        .feature-card h3 { margin-bottom: 9px; font-size: 1.24rem; font-weight: 700; }
+        .feature-card p { color: var(--yazi-2); }
 
-        .logo {
-            font-size: 1.5em;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-        }
-
-        .nav-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover {
-            color: var(--accent-primary);
-        }
-
-        .btn-nav {
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: transform 0.2s;
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .btn-primary {
-            background: var(--gradient-accent);
-            color: white;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
-        }
-
-        /* Hero */
-        .hero {
-            padding: 160px 5% 100px;
-            text-align: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
-            z-index: -1;
-        }
-
-        .badge-pill {
-            background: rgba(14, 165, 233, 0.1);
-            color: var(--accent-primary);
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 0.9em;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-family: 'Sora', sans-serif;
-            font-size: 3.5em;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25em;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            margin-bottom: 60px;
-        }
-
-        .hero-btn {
-            padding: 16px 32px;
-            font-size: 1.1em;
-            border-radius: 12px;
-        }
-
-        /* Stats / Social Proof */
-        .stats-strip {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            padding: 40px;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-val {
-            font-size: 2em;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
-
-        .stat-lbl {
-            color: var(--text-muted);
-            font-size: 0.9em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Features */
-        .features {
-            padding: 100px 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5em;
-            margin-bottom: 16px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            padding: 32px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--accent-primary);
-        }
-
-        .feature-icon {
-            width: 56px;
-            height: 56px;
-            background: rgba(14, 165, 233, 0.1);
-            color: var(--accent-primary);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8em;
-            margin-bottom: 24px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.4em;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-        }
-
-        /* Footer */
-        footer {
-            padding: 60px 5%;
-            background: white;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            margin-bottom: 32px;
-        }
-
-        .copyright {
-            color: var(--text-muted);
-            font-size: 0.9em;
-        }
-
+        footer:not(.legal-footer) { padding: 40px 24px 0; border-top: 1px solid var(--cizgi); text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin-bottom: 18px; }
+        .copyright { color: var(--yazi-3); font-size: .92rem; }
+        .legal-footer { margin-top: 26px !important; border-top: 0 !important; padding-top: 0 !important; }
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5em;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            /* Mobile Menu Placeholder */
-            .hero-actions {
-                flex-direction: column;
-            }
+            nav:not([aria-label]) { padding-block: 12px; }
+            .nav-links { gap: 16px; }
+            .nav-links a[href="#features"] { display: none; }
+            .hero { padding: 56px 24px 64px; background: none; }
+            .stat-item { flex-basis: 100%; padding: 20px 0; }
+            .stat-item + .stat-item { border-left: 0; border-top: 1px solid var(--cizgi); }
+            .features { padding: 64px 24px; }
         }
+        @media (max-width: 480px) { .nav-links .btn-nav { display: none; } .hero-btn { flex: 1 1 100%; } }
     </style>
 </head>
 
 <body>
 
     <nav>
-        <a href="/" class="logo">
-            <span style="font-size: 1.2em;">📈</span> PortföyOptim
-        </a>
+        {% include '_marka.html' %}
         <div class="nav-links">
             <a href="#features" class="nav-link">Özellikler</a>
             <a href="/login" class="nav-link">Giriş Yap</a>
@@ -315,7 +77,7 @@
     </nav>
 
     <section class="hero">
-        <span class="badge-pill">🚀 Yapay Zeka Destekli v2.4 Yayında</span>
+        <span class="badge-pill">Yapay Zeka Destekli v2.4 Yayında</span>
         <h1>BIST30 Yatırımlarınızı<br>Bilimle Yönetin</h1>
         <p>Duygusal kararları bırakın. Gelişmiş LSTM ve ARIMA algoritmaları ile haftalık hisse tahminlerini görün,
             riskinizi optimize edin.</p>
@@ -325,10 +87,9 @@
             <a href="#features" class="btn-nav btn-outline hero-btn">Nasıl Çalışır?</a>
         </div>
 
-        <div
-            style="background: var(--bg-card); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); display: inline-block;">
-            <div style="color: var(--text-muted); font-size: 0.9em; margin-bottom: 8px;">Son 12 Ay Başarı Oranı</div>
-            <div style="font-size: 1.5em; font-weight: 700; color: var(--success);">BIST30 Endeksi Üzerinde +%28 Getiri
+        <div class="hero-note">
+            <div>Son 12 Ay Başarı Oranı</div>
+            <div>BIST30 Endeksi Üzerinde +%28 Getiri
             </div>
         </div>
     </section>
@@ -351,27 +112,27 @@
     <section id="features" class="features">
         <div class="section-header">
             <h2>Neden PortföyOptim?</h2>
-            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Geleneksel teknik analizin
+            <p>Geleneksel teknik analizin
                 ötesine geçin. Makine öğrenmesi modellerimiz sizin için 7/24 çalışır.</p>
         </div>
 
         <div class="grid-3">
             <div class="feature-card">
-                <div class="feature-icon">🧠</div>
+                <div class="feature-icon">{{ ikon('beyin') }}</div>
                 <h3>Yapay Zeka Tahminleri</h3>
                 <p>LSTM (Deep Learning) ve ARIMA modelleri ile hisselerin gelecek haftaki olası hareketlerini tahmin
                     edin.</p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">⚖️</div>
+                <div class="feature-icon">{{ ikon('denge') }}</div>
                 <h3>Portföy Dengeleme</h3>
                 <p>Sadece getiriye odaklanmayın. Modern Portföy Teorisi (MPT) ile riskinizi minimize eden ideal dağılımı
                     bulun.</p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">📅</div>
+                <div class="feature-icon">{{ ikon('takvim') }}</div>
                 <h3>Haftalık Bülten</h3>
                 <p>Her hafta Pazar günü güncellenen, okunması kolay piyasa ve hisse analiz raporlarına erişin.</p>
             </div>
@@ -386,7 +147,7 @@
         </div>
         <p class="copyright">
             © 2024 PortföyOptim. Tüm hakları saklıdır.<br>
-            <span style="font-size: 0.8em; color: var(--text-muted);">Yasal Uyarı: Burada yer alan bilgiler yatırım
+            <span>Yasal Uyarı: Burada yer alan bilgiler yatırım
                 tavsiyesi değildir.</span>
         </p>
     </footer>

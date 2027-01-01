@@ -5,230 +5,53 @@
     {% include '_csrf.html' %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPT vs AI/ML Karşılaştırması - BIST 30</title>
+    {% include '_tema.html' %}
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-        
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 2.5em;
-        }
-        
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 40px;
-            font-size: 1.1em;
-        }
-        
-        .controls {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        
-        .controls label {
-            font-weight: bold;
-            margin-right: 10px;
-            color: #333;
-        }
-        
-        .controls select {
-            padding: 10px 20px;
-            border: 2px solid #667eea;
-            border-radius: 5px;
-            font-size: 1em;
-            margin-right: 20px;
-        }
-        
-        .btn {
-            padding: 12px 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        
-        #loading {
-            display: none;
-            text-align: center;
-            padding: 40px;
-            font-size: 1.2em;
-            color: #667eea;
-        }
-        
-        .results {
-            display: none;
-        }
-        
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        
-        .method-card {
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .method-card.mpt {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-        }
-        
-        .method-card.aiml {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-        }
-        
-        .method-card h2 {
-            margin-bottom: 10px;
-            font-size: 1.8em;
-        }
-        
-        .method-card .description {
-            margin-bottom: 20px;
-            opacity: 0.9;
-            font-size: 0.95em;
-        }
-        
-        .metric {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-        }
-        
-        .metric-label {
-            font-size: 0.9em;
-            opacity: 0.9;
-            margin-bottom: 5px;
-        }
-        
-        .metric-value {
-            font-size: 1.8em;
-            font-weight: bold;
-        }
-        
-        .weights {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 15px;
-            border-radius: 10px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        .weight-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .improvement-section {
-            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            margin-top: 30px;
-        }
-        
-        .improvement-section h2 {
-            color: white;
-            margin-bottom: 20px;
-        }
-        
-        .improvement-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-        
-        .improvement-card {
-            background: rgba(255, 255, 255, 0.3);
-            padding: 20px;
-            border-radius: 10px;
-        }
-        
-        .improvement-card .label {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 0.9em;
-            margin-bottom: 10px;
-        }
-        
-        .improvement-card .value {
-            color: white;
-            font-size: 2em;
-            font-weight: bold;
-        }
-        
-        .improvement-card .value.positive {
-            color: #00ff88;
-        }
-        
-        .improvement-card .value.negative {
-            color: #ff4444;
-        }
-        
-        .error {
-            background: #ff4444;
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-            display: none;
-        }
-        
-        @media (max-width: 768px) {
-            .comparison-grid,
-            .improvement-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .ust { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; }
+        .back-link { color: var(--yazi-2); font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .back-link:hover { color: var(--vurgu); text-decoration: none; }
+        @media (max-width: 480px) { .container { padding: 0 18px; } .ust { flex-wrap: wrap; gap: 8px 18px; padding: 18px 0; } }
+        h1 { margin: 28px 0 8px; font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+        .subtitle { color: var(--yazi-2); font-size: 1.1rem; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 30px 0; padding: 18px 20px; background: var(--acik); border: 1px solid var(--cizgi); border-radius: var(--kose-2); }
+        .controls label { color: var(--yazi-2); font-weight: 500; }
+        .controls select { padding: 12px 16px; background: var(--girdi); border: 1px solid var(--cizgi-2); border-radius: var(--kose); color: var(--yazi); font-size: 1rem; cursor: pointer; }
+        .controls select:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px var(--vurgu-soluk); }
+        .btn { padding: 13px 24px; background: var(--vurgu); border: 0; border-radius: var(--kose); color: var(--vurgu-ustu); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+        .btn:hover { background: var(--vurgu-acik); }
+        .btn:disabled { opacity: .5; cursor: progress; }
+        #loading { display: none; padding: 44px 20px; color: var(--vurgu); font-size: 1.1rem; text-align: center; }
+        #loading small { color: var(--yazi-3); }
+        .results { display: none; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; margin-bottom: 20px; }
+        .method-card, .improvement-section { padding: 28px; background: var(--acik); border: 1px solid var(--cizgi); border-radius: var(--kose-2); }
+        .method-card.aiml { border-color: var(--vurgu-cizgi); background: linear-gradient(180deg, rgba(0, 245, 186, .09), transparent 45%), var(--acik); }
+        .method-card h2, .improvement-section h2 { font-size: 1.36rem; font-weight: 700; }
+        .method-card .description { margin: 4px 0 18px; color: var(--yazi-2); }
+        .method-card h3 { font-size: 1.05rem; font-weight: 600; }
+        .metric { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--cizgi); }
+        .metric-label { color: var(--yazi-2); }
+        .metric-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .aiml .metric-value { color: var(--vurgu); }
+        .weights { max-height: 320px; overflow-y: auto; }
+        .weight-item { display: flex; justify-content: space-between; padding: 9px 4px 9px 0; border-top: 1px solid var(--cizgi); color: var(--yazi-2); font-variant-numeric: tabular-nums; }
+        .weight-item span:last-child { color: var(--yazi); font-weight: 600; }
+        .improvement-section h2 { margin-bottom: 18px; }
+        .improvement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .improvement-card { padding: 18px 20px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: var(--kose); }
+        .improvement-card .label { color: var(--yazi-2); }
+        .improvement-card .value { font-size: 1.9rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+        .improvement-card .value.positive { color: var(--art); }
+        .improvement-card .value.negative { color: var(--az); }
+        .error { display: none; margin: 20px 0; padding: 14px 18px; border: 1px solid rgba(255, 122, 133, .45); border-radius: var(--kose); background: rgba(255, 122, 133, .1); color: #ffc0c5; }
+        @media (max-width: 768px) { .improvement-grid { grid-template-columns: 1fr; } .method-card, .improvement-section { padding: 22px 18px; } .controls .btn { flex: 1 1 100%; } }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🔬 MPT vs AI/ML Karşılaştırması</h1>
+        <div class="ust">{% include '_marka.html' %}</div>
+        <h1>MPT vs AI/ML Karşılaştırması</h1>
         <p class="subtitle">Klasik Modern Portföy Teorisi ile Gelişmiş AI/ML Sistemini Karşılaştırın</p>
         
         <div class="controls">
@@ -239,11 +62,11 @@
                 <option value="6">6 Ay</option>
                 <option value="12" selected>12 Ay (Yıllık)</option>
             </select>
-            <button class="btn" onclick="compareMethod()">🚀 Karşılaştırmayı Başlat</button>
+            <button class="btn" onclick="compareMethod()">Karşılaştırmayı Başlat</button>
         </div>
         
         <div id="loading">
-            ⏳ Sistemler hesaplanıyor, lütfen bekleyin...<br>
+            Sistemler hesaplanıyor, lütfen bekleyin...<br>
             <small>(Bu işlem 10-15 saniye sürebilir)</small>
         </div>
         
@@ -253,7 +76,7 @@
             <div class="comparison-grid">
                 <!-- MPT Card -->
                 <div class="method-card mpt">
-                    <h2>📊 Klasik MPT</h2>
+                    <h2>Klasik MPT</h2>
                     <p class="description" id="mpt-description"></p>
                     
                     <div class="metric">
@@ -277,7 +100,7 @@
                 
                 <!-- AI/ML Card -->
                 <div class="method-card aiml">
-                    <h2>🤖 Gelişmiş AI/ML</h2>
+                    <h2>Gelişmiş AI/ML</h2>
                     <p class="description" id="aiml-description"></p>
                     
                     <div class="metric">
@@ -302,7 +125,7 @@
             
             <!-- Improvement Section -->
             <div class="improvement-section">
-                <h2>🏆 İYİLEŞTİRME METRİKLERİ</h2>
+                <h2>İYİLEŞTİRME METRİKLERİ</h2>
                 <div class="improvement-grid">
                     <div class="improvement-card">
                         <div class="label">Getiri İyileşmesi</div>
@@ -318,8 +141,8 @@
                     </div>
                 </div>
                 
-                <div style="margin-top: 30px; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px;">
-                    <p style="color: white; font-size: 1.1em;">
+                <div style="margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border);">
+                    <p style="color: var(--text-secondary);">
                         <strong>Metodoloji Farkı:</strong><br>
                         <span id="method-difference"></span>
                     </p>
@@ -328,7 +151,7 @@
         </div>
         
         <div style="text-align: center; margin-top: 40px;">
-            <a href="/" style="color: #667eea; text-decoration: none; font-size: 1.1em;">← Ana Sayfaya Dön</a>
+            <a href="/" class="back-link">← Ana Sayfaya Dön</a>
         </div>
     </div>
     
@@ -431,7 +254,7 @@
         
         function showLoginRequired(message) {
             const errorDiv = document.getElementById('error');
-            errorDiv.textContent = '🔒 ' + message + ' ';
+            errorDiv.textContent = message + ' ';
             const link = document.createElement('a');
             link.href = '/login?next=' + encodeURIComponent('/compare');
             link.textContent = 'Giriş yap';
@@ -443,7 +266,7 @@
 
         function showError(message) {
             const errorDiv = document.getElementById('error');
-            errorDiv.textContent = '❌ Hata: ' + message;
+            errorDiv.textContent = 'Hata: ' + message;
             errorDiv.style.display = 'block';
         }
     </script>

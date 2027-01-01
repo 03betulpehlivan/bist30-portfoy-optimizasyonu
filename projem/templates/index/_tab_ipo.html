@@ -1,3 +1,4 @@
+{%- from '_ikon.html' import ikon %}
             <!-- SECTION: IPO PREDICTOR -->
             <div id="tab-ipo" class="dashboard-section ipo-page">
                 <div class="ipo-page-header">
@@ -16,7 +17,7 @@
                         <div class="ipo-panel">
                             <h3 class="ipo-panel-title">Yaklaşan Halka Arzlar</h3>
                             <div id="ipoUpcomingList" class="ipo-list">
-                                <p style="color: var(--text-muted); font-size: 0.88em;">Liste yükleniyor...</p>
+                                <p style="color: var(--text-muted); font-size: 0.94em;">Liste yükleniyor...</p>
                             </div>
                         </div>
 
@@ -65,29 +66,29 @@
 
                     <div id="ipoResultPanel" class="ipo-result-panel">
                         <div id="ipoResultPlaceholder" class="ipo-result-placeholder">
-                            <div class="ipo-result-placeholder-icon">📊</div>
+                            <div class="ipo-result-placeholder-icon">{{ ikon('sutun') }}</div>
                             <p>Yaklaşan bir halka arz seçin veya parametreleri girerek <strong>tahmini tavan süresini</strong> görün.</p>
                         </div>
                         <div id="ipoResultContent" style="display: none;">
                             <div id="ipoResultHeader" style="margin-bottom: 20px;"></div>
                             <div style="text-align: center; margin-bottom: 20px;">
-                                <div style="font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Tahmini Tavan Süresi</div>
-                                <div id="ipoResultDays" style="font-size: 2.4em; font-weight: 800; color: var(--accent-primary);">—</div>
+                                <div style="font-size: 0.9em; color: var(--text-muted); margin-bottom: 6px;">Tahmini Tavan Süresi</div>
+                                <div id="ipoResultDays" style="font-size: 2.6em; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--accent-primary);">—</div>
                                 <div id="ipoResultStrengthLabel" style="font-size: 0.95em; color: var(--text-secondary); margin-top: 6px;"></div>
                             </div>
                             <div style="margin-bottom: 16px;">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.85em; color: var(--text-muted); margin-bottom: 6px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.925em; color: var(--text-muted); margin-bottom: 6px;">
                                     <span>Tavan gücü</span>
                                     <span id="ipoStrengthVal">0/100</span>
                                 </div>
-                                <div style="height: 10px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden;">
-                                    <div id="ipoStrengthBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); border-radius: 999px; transition: width 0.4s;"></div>
+                                <div style="height: 8px; background: var(--girdi); border-radius: 999px; overflow: hidden;">
+                                    <div id="ipoStrengthBar" style="height: 100%; width: 0%; background: var(--accent-primary); border-radius: 999px; transition: width 0.4s;"></div>
                                 </div>
                             </div>
-                            <div id="ipoConfidenceBox" style="padding: 12px 14px; border-radius: 10px; background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2); font-size: 0.88em; margin-bottom: 16px;"></div>
+                            <div id="ipoConfidenceBox" style="padding: 13px 16px; border-radius: 12px; background: var(--cam); border: 1px solid var(--cizgi); font-size: 0.94em; margin-bottom: 16px;"></div>
                             <div id="ipoSimilarSection" style="margin-bottom: 16px;"></div>
                             <div id="ipoFactorsSection" style="margin-bottom: 16px;"></div>
-                            <p id="ipoDisclaimer" style="font-size: 0.78em; color: var(--text-muted); line-height: 1.45; margin: 0; padding-top: 12px; border-top: 1px solid var(--border-color);"></p>
+                            <p id="ipoDisclaimer" style="font-size: 0.89em; color: var(--text-muted); line-height: 1.45; margin: 0; padding-top: 12px; border-top: 1px solid var(--border-color);"></p>
                         </div>
                     </div>
                 </div>

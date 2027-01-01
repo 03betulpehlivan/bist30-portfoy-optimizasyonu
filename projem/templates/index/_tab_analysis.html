@@ -1,3 +1,4 @@
+{%- from '_ikon.html' import ikon %}
             <!-- SECTION: ANALYSIS (MPT) -->
             <div id="tab-analysis" class="dashboard-section">
                 <div class="section-divider">
@@ -6,12 +7,11 @@
                 <div class="tools-grid">
                     <div class="tool-card">
                         <div class="tool-card-header">
-                            <div class="tool-card-icon">📊</div>
+                            <div class="tool-card-icon">{{ ikon('sutun') }}</div>
                             <h3 class="tool-card-title">Klasik MPT Analizi</h3>
                         </div>
                         <div style="margin-bottom: 20px;">
-                            <label
-                                style="display: block; margin-bottom: 8px; font-size: 0.85em; color: var(--text-secondary);">Hisse
+                            <label for="tickersInput">Hisse
                                 Senedi Kodları</label>
                             <input type="text" id="tickersInput" value="GARAN.IS, THYAO.IS, EREGL.IS"
                                 placeholder="Örn: GARAN.IS, THYAO.IS">
@@ -23,12 +23,12 @@
                     <!-- ML COMPARISON IN ANALYSIS TOO -->
                     <div class="tool-card">
                         <div class="tool-card-header">
-                            <div class="tool-card-icon">🤖</div>
+                            <div class="tool-card-icon">{{ ikon('karsilastir') }}</div>
                             <h3 class="tool-card-title">ML vs MPT Karşılaştırma</h3>
                             <span class="tool-card-badge">AI Powered</span>
                         </div>
                         <p
-                            style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.85em; line-height: 1.5;">
+                            style="color: var(--text-secondary); margin-bottom: 24px; ">
                             Makine öğrenimi tahminleri ile statik MPT verilerini karşılayan hibrit analiz
                             çerçevesi
                             (Black-Litterman Destekli).
