@@ -6,7 +6,7 @@ Son kapanış: **31 Aralık 2026** · [Canlı karne](https://eneskaraca44.github
 
 ## Bu haftanın tahmini
 
-25 Aralık 2026 kapanışından sonra yapıldı. Sonuç 4 Ocak 2027 kapanışında belli olur.
+25 Aralık 2026 kapanışından sonra yapıldı. Sonuç 31 Aralık 2026 kapanışında belli oldu.
 
 | Kapanış | Önerilen portföy | BIST 30 | Fark (puan) |
 |---|---:|---:|---:|
@@ -28,10 +28,11 @@ Son kapanış: **31 Aralık 2026** · [Canlı karne](https://eneskaraca44.github
 
 ## Sonuçlanan haftalar
 
-Önerilen portföy, ölçülen 22 haftanın 14 tanesinde BIST 30 endeksini geçti. Başta konan 100 TL portföyde 99,4 TL, endekste 96,3 TL oldu. Alım satım masrafı dahil değildir.
+Önerilen portföy, ölçülen 23 haftanın 14 tanesinde BIST 30 endeksini geçti. Başta konan 100 TL portföyde 105,7 TL, endekste 102,5 TL oldu. Alım satım masrafı dahil değildir.
 
 | Tahmin tarihi | Önerilen portföy | BIST 30 | Fark (puan) | Doğru yön |
 |---|---:|---:|---:|---:|
+| 26 Aralık 2026 | +%6,3 | +%6,4 | −0,1 | 8/30 |
 | 25 Ekim 2026 | −%4,7 | −%3,3 | −1,4 | 7/30 |
 | 16 Ekim 2026 | −%8,4 | −%4,7 | −3,7 | 20/30 |
 | 11 Ekim 2026 | −%3,8 | −%3,9 | +0,1 | 14/30 |
@@ -55,6 +56,8 @@ Son kapanış: **31 Aralık 2026** · [Canlı karne](https://eneskaraca44.github
 | 2 Ocak 2026 | +%4,6 | +%5,9 | −1,3 | 9/24 |
 | 26 Aralık 2025 | +%1,6 | +%2,3 | −0,8 | 12/24 |
 | 19 Aralık 2025 | +%0,1 | −%0,6 | +0,8 | 13/24 |
+
+26 Aralık 2026 tahmini, son günü tatile denk geldiği için 31 Aralık 2026 kapanışıyla sonuçlandı.
 
 ## Dosyalar
 
