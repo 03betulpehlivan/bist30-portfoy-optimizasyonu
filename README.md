@@ -170,3 +170,4 @@ Zaman serileri için `statsmodels`, `pmdarima` ve `arch`; canlı site için ek k
 > **Önemli:** Bu proje bir bitirme tezi çalışmasıdır ve akademik kullanım içindir. Tahminler ve portföyler **yatırım tavsiyesi değildir**; geçmiş sonuçlar gelecek için güvence vermez.
 
 Geliştiren: [Enes Karaca](https://github.com/EnesKaraca44)
+            [Betül Pehlivan](https://github.com/03betulpehlivan)
