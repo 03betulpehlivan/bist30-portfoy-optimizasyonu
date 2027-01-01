@@ -1,0 +1,76 @@
+name: CI/CD
+
+# Hızlı kod kontrolü + hesaplama testleri; master'a gelen her değişiklikte Docker imajı
+# GitHub Container Registry'ye yüklenir. Tüm test paketi ayrıca tests.yml'de koşar.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Araçları kur
+        run: pip install pytest flake8
+
+      - name: Kod kontrolü (flake8)
+        run: flake8 projem pages --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Testleri çalıştır
+        run: pytest projem/tests_ci -v --junitxml=test-raporu-${{ matrix.python-version }}.xml
+
+      - name: Test raporunu sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-raporu-${{ matrix.python-version }}
+          path: test-raporu-${{ matrix.python-version }}.xml
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: GitHub paket deposuna giriş
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: İmaj adını hazırla
+        # İmaj adında büyük harf olamaz (EnesKaraca44 -> eneskaraca44)
+        run: echo "IMAJ=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/portfoyoptim" >> "$GITHUB_ENV"
+
+      - name: Docker imajını oluştur ve yükle
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAJ }}:latest
+            ${{ env.IMAJ }}:${{ github.sha }}
