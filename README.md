@@ -166,18 +166,7 @@ Testler internete çıkmaz ve gerçek veritabanına dokunmaz.
 
 ## Kullanılanlar
 
-<img src="https://img.shields.io/badge/Python-0d1829?style=flat-square&logo=python&logoColor=38bdf8" alt="Python">
-<img src="https://img.shields.io/badge/Flask-0d1829?style=flat-square&logo=flask&logoColor=38bdf8" alt="Flask">
-<img src="https://img.shields.io/badge/SQLite-0d1829?style=flat-square&logo=sqlite&logoColor=38bdf8" alt="SQLite">
-<img src="https://img.shields.io/badge/TensorFlow-0d1829?style=flat-square&logo=tensorflow&logoColor=38bdf8" alt="TensorFlow">
-<img src="https://img.shields.io/badge/Keras-0d1829?style=flat-square&logo=keras&logoColor=38bdf8" alt="Keras">
-<img src="https://img.shields.io/badge/scikit--learn-0d1829?style=flat-square&logo=scikitlearn&logoColor=38bdf8" alt="scikit-learn">
-<img src="https://img.shields.io/badge/pandas-0d1829?style=flat-square&logo=pandas&logoColor=38bdf8" alt="pandas">
-<img src="https://img.shields.io/badge/NumPy-0d1829?style=flat-square&logo=numpy&logoColor=38bdf8" alt="NumPy">
-<img src="https://img.shields.io/badge/SciPy-0d1829?style=flat-square&logo=scipy&logoColor=38bdf8" alt="SciPy">
-<img src="https://img.shields.io/badge/Plotly-0d1829?style=flat-square&logo=plotly&logoColor=38bdf8" alt="Plotly">
-<img src="https://img.shields.io/badge/Docker-0d1829?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker">
-<img src="https://img.shields.io/badge/GitHub%20Actions-0d1829?style=flat-square&logo=githubactions&logoColor=38bdf8" alt="GitHub Actions">
+![Python](https://img.shields.io/badge/Python-0d1829?style=flat-square&logo=python&logoColor=38bdf8) ![Flask](https://img.shields.io/badge/Flask-0d1829?style=flat-square&logo=flask&logoColor=38bdf8) ![SQLite](https://img.shields.io/badge/SQLite-0d1829?style=flat-square&logo=sqlite&logoColor=38bdf8) ![TensorFlow](https://img.shields.io/badge/TensorFlow-0d1829?style=flat-square&logo=tensorflow&logoColor=38bdf8) ![Keras](https://img.shields.io/badge/Keras-0d1829?style=flat-square&logo=keras&logoColor=38bdf8) ![scikit-learn](https://img.shields.io/badge/scikit--learn-0d1829?style=flat-square&logo=scikitlearn&logoColor=38bdf8) ![pandas](https://img.shields.io/badge/pandas-0d1829?style=flat-square&logo=pandas&logoColor=38bdf8) ![NumPy](https://img.shields.io/badge/NumPy-0d1829?style=flat-square&logo=numpy&logoColor=38bdf8) ![SciPy](https://img.shields.io/badge/SciPy-0d1829?style=flat-square&logo=scipy&logoColor=38bdf8) ![Plotly](https://img.shields.io/badge/Plotly-0d1829?style=flat-square&logo=plotly&logoColor=38bdf8) ![Docker](https://img.shields.io/badge/Docker-0d1829?style=flat-square&logo=docker&logoColor=38bdf8) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-0d1829?style=flat-square&logo=githubactions&logoColor=38bdf8)
 
 Zaman serileri için `statsmodels`, `pmdarima` ve `arch`; canlı site için ek kütüphane kullanmayan HTML, CSS ve JavaScript.
 
