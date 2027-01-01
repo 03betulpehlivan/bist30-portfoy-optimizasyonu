@@ -44,7 +44,7 @@ main:focus-visible { outline: 0; } .sayfa[hidden] { display: none; } .sayfa { an
 .sayfa-bas { padding: 44px 0 28px; max-width: 720px; } .sayfa-bas h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); } .sayfa-bas p { margin-top: 12px; color: var(--yazi-2); font-size: 1.05rem; }
 .dugme { display: inline-block; border: 1px solid var(--cizgi); background: var(--kart); border-radius: 12px; padding: 11px 20px; font-size: .95rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
 .dugme:hover { background: var(--kart-2); border-color: rgba(150, 180, 255, .3); } .dugme.ana { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: transparent; color: #fff; } .dugme.ana { color: #021824; font-weight: 700; } .dugme.ana:hover { filter: brightness(1.08); } .dugme:disabled { opacity: .5; cursor: default; }
-.dugmeler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .dugmeler[hidden] { display: none; }
 .serit { overflow: hidden; border-bottom: 1px solid var(--cizgi); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .serit-ic { display: flex; width: max-content; height: 46px; align-items: center; font-size: .9rem; animation: kay 110s linear infinite; }
 .serit:hover .serit-ic { animation-play-state: paused; }

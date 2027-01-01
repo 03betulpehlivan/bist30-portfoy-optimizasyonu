@@ -41,7 +41,7 @@ PortföyOptim, tek bir platformda şu işlevleri birleştirir:
 |------|----------|
 | **Uzun vade tahmin** | Her BIST 30 hissesi için 1, 3, 6 ve 12 aylık dönem getirisi (ARIMA + Black-Litterman + LSTM ensemble) |
 | **Haftalık tahmin** | 5 iş günlük ufuk; ARIMA + BL + LSTM sonucu, hisseleri birbirine göre sıralayan panel modeliyle birleştirilir; yükseliş olasılığı, dinamik stop-loss |
-| **Canlı site** | GitHub Pages; tahminler, bülten, karne, portföy robotu, halka arz analizi ve yarışma. Fiyatlar borsa açıkken yaklaşık yarım saatte bir yenilenir, sunucu gerekmez (`pages/`) |
+| **Canlı site** | GitHub Pages; tahminler, bülten, karne, portföy robotu, halka arz analizi ve yarışma. Fiyatlar borsa açıkken yaklaşık yarım saatte bir yenilenir, sunucu gerekmez. Haftalık rapor PDF ve Excel olarak indirilebilir (`pages/`) |
 | **Bileşen model takibi** | ARIMA, BL ve LSTM tahminleri ayrı ayrı saklanır; gerçekleşen getirilere göre hisse bazlı dinamik ensemble ağırlıkları hesaplanır |
 | **Portföy optimizasyonu** | Monte Carlo simülasyonu ile risk profiline göre (düşük/orta/yüksek) optimal ağırlıklar |
 | **Performans takibi** | Bireysel hisse ve portföy seviyesinde tahmin doğruluğu; benchmark karşılaştırması |

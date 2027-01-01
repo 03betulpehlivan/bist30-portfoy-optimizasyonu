@@ -121,6 +121,9 @@
     $('#portfoy-liste').innerHTML = `<div class="pay-serit" aria-hidden="true">${p.map((x, i) => `<i style="flex:${x.agirlik};background:${renk(i)}"></i>`).join('')}</div>
       <table class="tablo"><thead><tr><th>Hisse</th><th>Pay</th><th class="gizle">Beklenen</th><th>Şu ana kadar</th></tr></thead><tbody>${p.map((x, i) => `<tr><td><button type="button" class="kim" data-k="${x.k}"><i style="background:${renk(i)}"></i><span><b>${x.k}</b><small>${kac(x.ad)}</small></span></button></td><td>%${para(x.agirlik * 100, 1)}</td><td class="gizle">${renkli(x.tahmin)}</td><td>${renkli(x.simdi)}</td></tr>`).join('')}</tbody></table>
       <p class="dipnot">Sistem bu portföyün haftayı artıda bitirme olasılığını %${para(V.hafta.portfoy_olasilik * 100)} görüyor. Hesabına göre 20 haftanın 19'unda kayıp %${para(V.hafta.var95 * 100, 1)} sınırını aşmaz.</p>`;
+    const r = V.rapor || {}, l = [['pdf', 'PDF indir', 'PDF raporunu'], ['xlsx', 'Excel indir', 'Excel tablosunu']].filter(([u]) => r[u]);
+    $('#rapor').hidden = !l.length;
+    $('#rapor').innerHTML = l.map(([u, ad, ne]) => `<a class="dugme" href="${kac(r[u])}" download aria-label="Haftanın ${ne} indir">${ad}</a>`).join('');
   }
   function hesap() {
     const g = $('#tutar'), t = Math.min(1e9, Number(g.value.replace(/\D/g, '')) || 0), h = V.hafta;

@@ -1,6 +1,7 @@
 """Canli site (GitHub Pages): yayinlanan gercek tahminleri guncel fiyatlarla birlestirir.
 
     python pages/canli_site.py --veri market-data           # -> _site/
+    (istege bagli) --rapor weekly-report                    # projem/weekly_mail.py'nin urettigi PDF/Excel de siteye konur
 
 Cikti: index.html + stil/js, veri.json (sayfanin butun sayilari) ve gecmis.json (portfoy robotunun 2018'den beri
 fiyatlari; yalnizca robot acilinca indirilir). Sunucu gerekmez: veriyi GitHub Actions hazirlar, hesap tarayicida yapilir.
@@ -445,13 +446,29 @@ def veri_uret(klasor):
     }
 
 
+def rapor_ekle(klasor, cikti, gun):
+    """Haftalik PDF/Excel raporunu siteye kopyalar; {'pdf': adres, 'xlsx': adres} doner (olmayan dosya atlanir)."""
+    sonuc = {}
+    for uzanti, imza in (("pdf", b"%PDF"), ("xlsx", b"PK")):
+        dosya = Path(klasor) / f"BIST30.{uzanti}" if klasor else None
+        if dosya is None or not dosya.is_file() or not dosya.read_bytes().startswith(imza):
+            continue
+        ad = f"rapor/BIST30-haftalik-rapor-{date.fromisoformat(gun):%d-%m-%Y}.{uzanti}"
+        (Path(cikti) / "rapor").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dosya, Path(cikti) / ad)
+        sonuc[uzanti] = ad
+    return sonuc
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--veri", default="market-data", help="tahmin-verisi dalinin klasoru")
     a.add_argument("--cikti", default=str(ROOT / "_site"))
+    a.add_argument("--rapor", help="BIST30.pdf ve BIST30.xlsx dosyalarinin klasoru (yoksa indirme dugmeleri gorunmez)")
     s = a.parse_args()
     (gecmis, veri), cikti = veri_uret(Path(s.veri)), Path(s.cikti)
     cikti.mkdir(parents=True, exist_ok=True)
+    veri["rapor"] = rapor_ekle(s.rapor, cikti, veri["hafta"]["tahmin_gunu"])
     (cikti / "gecmis.json").write_text(json.dumps(gecmis, separators=(",", ":")), encoding="utf-8")
     (cikti / "veri.json").write_text(json.dumps(veri, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     sayfa = (KAYNAK / "index.html").read_text(encoding="utf-8")
@@ -462,7 +479,8 @@ def main():
     (cikti / "index.html").write_text(sayfa, encoding="utf-8")
     h = veri["hafta"]
     print(f"[+] Site hazir: {len(veri['hisseler'])} hisse, {len(veri['haftalar'])} sonuclanan hafta, "
-          f"tahmin {h['tahmin_gunu']}, fiyat {veri['fiyat_zamani']}, alinamayan fiyat {veri['eksik_fiyat'] or 'yok'}")
+          f"tahmin {h['tahmin_gunu']}, fiyat {veri['fiyat_zamani']}, alinamayan fiyat {veri['eksik_fiyat'] or 'yok'}, "
+          f"rapor {', '.join(veri['rapor']) or 'yok'}")
 
 
 if __name__ == "__main__":
