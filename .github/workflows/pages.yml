@@ -6,6 +6,7 @@ on:
       - 'projem/config.py'
       - 'projem/ipo_predictor.py'
       - 'projem/weekly_mail.py'
+      - 'projem/utils/weekly_picks.py'
       - 'projem/data/**'
       - 'pages/**'
       - '.github/workflows/pages.yml'
@@ -45,13 +46,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      # E-postayla giden PDF ve Excel raporunun aynisi. Uretilemezse site, indirme dugmeleri olmadan yayinlanir.
+      # Indirilebilir PDF ve Excel: e-postadaki raporun, yalnizca yukselis beklenen hisseleri iceren hali.
+      # Uretilemezse site, indirme dugmeleri olmadan yayinlanir.
       # GITHUB_EVENT_NAME kaldirilir: weekly_mail.py'deki "bu calismanin verisi mi" kontrolu yalnizca e-posta icindir.
       - name: Haftalik raporu hazirla
         continue-on-error: true
         run: |
           python -m pip install --quiet reportlab==4.4.3 xlsxwriter==3.2.5
-          env -u GITHUB_EVENT_NAME python projem/weekly_mail.py
+          env -u GITHUB_EVENT_NAME python projem/weekly_mail.py --site
       # Tahminleri, guncel fiyatlari ve fiyat gecmisini siteye yazar; yalnizca standart kutuphane kullanir
       - run: python pages/canli_site.py --veri market-data --rapor weekly-report
       - uses: actions/upload-pages-artifact@v3

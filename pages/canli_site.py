@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KAYNAK = ROOT / "pages" / "site"
 CANLI = "https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/"
 ILK_SIRA = 8                                     # portfoye girebilecek hisse sayisi (PANEL_MAX_TICKERS)
+KAPANIS = "18:00"
 ISTANBUL = timezone(timedelta(hours=3))
 UFUK = 5
 SERI_GUN = 126
@@ -52,6 +53,16 @@ AD = {
     "THYAO": ("Türk Hava Yolları", "Hava yolu"), "TOASO": ("Tofaş", "Otomotiv"), "TTKOM": ("Türk Telekom", "Telekom"),
     "TUPRS": ("Tüpraş", "Petrol"), "ULKER": ("Ülker", "Gıda"), "YKBNK": ("Yapı Kredi", "Banka"),
 }
+
+
+def _modul(ad, yol):
+    tanim = importlib.util.spec_from_file_location(ad, ROOT / "projem" / yol)
+    modul = importlib.util.module_from_spec(tanim)
+    tanim.loader.exec_module(modul)
+    return modul
+
+
+haftanin_hisseleri = _modul("weekly_picks", "utils/weekly_picks.py").weekly_picks
 
 
 class SiteHatasi(RuntimeError):
@@ -155,7 +166,33 @@ def getiri(seri, tahmin_gunu, hedef):
     bas = oncesi[-1]
     sonrasi = [i for i, g in enumerate(seri["gun"]) if g >= hedef]
     son = sonrasi[0] if sonrasi else len(seri["gun"]) - 1
-    return seri["duzeltilmis"][son] / seri["duzeltilmis"][bas] - 1, seri["gun"][bas], seri["gun"][son], bool(sonrasi)
+    # Hedef gun seans surerken bitmis sayilmaz; kapanis fiyati beklenir
+    bitti = bool(sonrasi) and (son < len(seri["gun"]) - 1 or seri["zaman"][:10] > seri["gun"][son] or seri["zaman"][11:16] >= KAPANIS)
+    return seri["duzeltilmis"][son] / seri["duzeltilmis"][bas] - 1, seri["gun"][bas], seri["gun"][son], bitti
+
+
+def bekleyenleri_tamamla(tahmin, portfoy, fiyat):
+    """Suresi dolmus ama sonucu henuz veritabanina yazilmamis haftalari sitedeki fiyatlarla tamamlar.
+
+    Kural uygulamayla aynidir (performance_tracker.py). Ornek: hedef gun tatilse sonuc sonraki islem gununde belli olur,
+    veritabanina ise ancak bir sonraki cuma yazilir; karne o gunu beklemesin. Veritabani degismez."""
+    def sonuc(kod, gun):
+        seri = fiyat.get(kod)
+        g = getiri(seri, gun, is_gunu_ekle(date.fromisoformat(gun), UFUK).isoformat()) if seri else None
+        return g[0] if g and g[3] else None
+    tahmin = [dict(s) for s in tahmin]
+    portfoy = [dict(s) for s in portfoy]
+    for s in tahmin:
+        if s["gerceklesen_getiri"] is None:
+            s["gerceklesen_getiri"] = sonuc(s["ticker"].removesuffix(".IS"), s["gun"])
+    for p in portfoy:
+        if p["portfoy_gerceklesen_getiri"] is None or p["benchmark_getiri"] is None:
+            pay = {k.removesuffix(".IS"): w for k, w in json.loads(p["portfoy_agirliklari"] or "{}").items() if w}
+            parca, endeks = {k: sonuc(k, p["gun"]) for k in pay}, sonuc("XU030", p["gun"])
+            if pay and endeks is not None and None not in parca.values():
+                p["portfoy_gerceklesen_getiri"] = sum(w * parca[k] for k, w in pay.items()) / sum(pay.values())
+                p["benchmark_getiri"] = endeks
+    return tahmin, portfoy
 
 
 # ---------------------------------------------------------------- tahminler
@@ -295,9 +332,7 @@ def makro_gorunum(fiyat):
 
 def halka_arz():
     """projem/ipo_predictor.py'nin verisi ve tahminleri + borsaya girenlerin fiyatlardan sayilan gercek tavan gunu."""
-    tanim = importlib.util.spec_from_file_location("ipo_predictor", ROOT / "projem" / "ipo_predictor.py")
-    ipo = importlib.util.module_from_spec(tanim)
-    tanim.loader.exec_module(ipo)
+    ipo = _modul("ipo_predictor", "ipo_predictor.py")
     tarih = lambda ad: json.loads((ROOT / "projem" / "data" / ad).read_text(encoding="utf-8")).get("son_guncelleme")
     liste = []
     for a in ipo.load_upcoming_ipos():
@@ -366,6 +401,11 @@ def veri_uret(klasor):
     if any(fiyat.get(h) is None for h in [*hisseler, "XU030"]):
         raise SiteHatasi("fiyat verisi eksik; yayindaki site oldugu gibi kalir")
 
+    tahmin, portfoy = bekleyenleri_tamamla(tahmin, portfoy, fiyat)
+    panel = any(panel_mi(s) for s in hafta.values())
+    beklenti = {h: s["tahmini_getiri"] for h, s in hafta.items()}
+    secilen = set(haftanin_hisseleri(beklenti, panel, [h for h, w in agirlik.items() if w > .0005]))
+
     eski_gecmis = (onceki_veri("gecmis.json") or {}) if alinamayan else {}
     tablo = gecmis_tablosu(hisseler, fiyat, eski_gecmis)
     try:
@@ -382,7 +422,7 @@ def veri_uret(klasor):
 
     kartlar = []
     for h in hisseler:
-        t, s = hafta.get(h), fiyat[h]
+        t, s = hafta.get(h) if h in secilen else None, fiyat[h]     # digerlerinin bu haftaki tahmini siteye yazilmaz
         gecmis = [x for x in tahmin if x["ticker"] == h + ".IS" and x["gerceklesen_getiri"] is not None]
         kartlar.append({
             "k": h, "ad": AD.get(h, (h, ""))[0], "sektor": AD.get(h, (h, ""))[1],
@@ -429,7 +469,7 @@ def veri_uret(klasor):
         "dolar": {"fiyat": round(dolar["kapanis"][-1], 2),
                   "gunluk": yuvarla(dolar["kapanis"][-1] / dolar["kapanis"][-2] - 1)} if dolar else None,
         "hafta": {
-            "tahmin_gunu": bugunku, "panel": any(panel_mi(s) for s in hafta.values()), "baslangic": endeks[1], "son_fiyat_gunu": endeks[2], "hedef": hedef,
+            "tahmin_gunu": bugunku, "panel": panel, "incelenen": len(hafta), "baslangic": endeks[1], "son_fiyat_gunu": endeks[2], "hedef": hedef,
             "gecen_gun": min(gecen, UFUK), "toplam_gun": UFUK, "bitti": endeks[3],
             "portfoy_tahmin": yuvarla(p["portfoy_tahmini_getiri"]), "portfoy_olasilik": yuvarla(p["yukselis_olasiligi"], 4),
             "var95": yuvarla(p["var_95"]), "portfoy_simdi": yuvarla(sum(w * simdi[h][0] for h, w in agirlik.items() if simdi.get(h))),

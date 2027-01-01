@@ -75,7 +75,7 @@ main:focus-visible { outline: 0; } .sayfa[hidden] { display: none; } .sayfa { an
 .kulvar .ray u { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--yazi); border-radius: 1px; } .kulvar .sifir { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--yazi-3); }
 .kulvar .sonuc { min-width: 62px; text-align: right; font-weight: 750; font-size: 1.08rem; }
 
-.harita { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.harita { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .harita .bos { grid-column: 1 / -1; }
 .kare { border: 1px solid transparent; border-radius: 11px; padding: 11px 4px 10px; min-height: 76px; text-align: center; line-height: 1.25; display: flex; flex-direction: column; justify-content: center; gap: 3px; transition: background .6s, transform .2s var(--egri), border-color .2s; }
 .kare:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .45); } .kare b { font-size: .92rem; font-weight: 700; letter-spacing: -.01em; } .kare span { font-size: .82rem; font-variant-numeric: tabular-nums; opacity: .92; }
 
@@ -156,7 +156,7 @@ dialog { width: min(760px, 100% - 28px); max-height: min(880px, 100dvh - 28px); 
 }
 @media (max-width: 640px) {
   main, footer { width: calc(100% - 32px); } .kart { padding: 20px 18px; } .bolum { padding: 44px 0 0; } .sayfa-bas { padding: 30px 0 22px; } .kahraman { padding-top: 28px; } .ozet, .senaryo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pay { grid-template-columns: 58px minmax(0, 1fr) 52px 92px; gap: 9px; font-size: .88rem; } .secici.buyuk button { padding: 9px 6px; font-size: .84rem; white-space: normal; line-height: 1.25; } .gunler-buyuk { gap: 2px; }
-  .harita { gap: 5px; grid-template-columns: repeat(5, minmax(0, 1fr)); } .kare { min-height: 62px; padding: 8px 2px; border-radius: 9px; } .kare b { font-size: .78rem; } .kare span { font-size: .74rem; }
+  .harita { gap: 6px; } .kare { min-height: 62px; padding: 8px 2px; border-radius: 9px; } .kare b { font-size: .78rem; } .kare span { font-size: .74rem; }
   .kulvar { grid-template-columns: 124px 1fr auto; gap: 10px; font-size: .9rem; } .kulvar .sonuc { min-width: 54px; } .gunler i { width: 13px; } .hisse-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hisse { padding: 14px; }
   .secici { width: 100%; } .secici button { flex: 1; padding-inline: 4px; font-size: .84rem; } #ara { max-width: none; flex-basis: 100%; }
   .uzun-liste { columns: 1; } .adimlar { grid-template-columns: minmax(0, 1fr); gap: 24px; } .karne-ust { grid-template-columns: minmax(0, 1fr); gap: 12px; } .tablo .gizle { display: none; }

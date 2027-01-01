@@ -12,6 +12,7 @@ from email.utils import formatdate, make_msgid
 from pathlib import Path
 
 import market_data
+from utils.weekly_picks import weekly_picks
 
 DATA = Path("market-data")
 OUT = Path("weekly-report")
@@ -21,7 +22,7 @@ def pct(x):
     return "—" if x is None else f"%{100*x:.2f}".replace(".", ",")
 
 
-def previous_report(con, day):
+def previous_report(con, day, public=False):
     # Compare with the preceding published batch, even if its results are pending.
     prior = con.execute("""SELECT max(date(tahmin_tarihi)) FROM tahminler
         WHERE tahmin_horizon=5 AND date(tahmin_tarihi) < ?
@@ -37,6 +38,8 @@ def previous_report(con, day):
     errors = []
     correct = 0
     for ticker, forecast, actual in rows:
+        if public and actual is None and forecast <= 0:
+            continue                 # Sitedeki rapor: sonucu belli olmayan haftada da yalnizca yukselis beklenenler
         error, direction = None, "Bekliyor"
         if actual is not None:
             error = abs(forecast-actual)*100
@@ -76,7 +79,8 @@ def display(row):
             for i,v in enumerate(row)]
 
 
-def report():
+def report(public=False):
+    """E-posta raporu 30 hissenin tamamini icerir; ``public`` (sitedeki PDF/Excel) yalnizca yukselis beklenenleri."""
     db = DATA / "tahmin_verisi.db"
     meta = market_data.verify_status(DATA / "durum.json", db)
     if os.getenv("GITHUB_EVENT_NAME") == "workflow_run":
@@ -88,11 +92,11 @@ def report():
     label = day.strftime("%d.%m.%Y")
     con = sqlite3.connect(db.resolve().as_uri()+"?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
-    previous = previous_report(con, day)
+    previous = previous_report(con, day, public)
     portfolio = con.execute("""SELECT * FROM portfoy_performans
         WHERE date(tahmin_tarihi)=? AND tahmin_horizon=5
         ORDER BY tahmin_tarihi DESC LIMIT 1""", (day.isoformat(),)).fetchone()
-    rows = con.execute("""SELECT ticker,tahmini_getiri,yukselis_olasiligi FROM (
+    rows = con.execute("""SELECT ticker,tahmini_getiri,yukselis_olasiligi,model_tipi FROM (
         SELECT *,row_number() OVER (PARTITION BY ticker ORDER BY tahmin_tarihi DESC,id DESC) AS rn
         FROM tahminler WHERE date(tahmin_tarihi)=? AND tahmin_horizon=5)
         WHERE rn=1 AND tahmini_getiri IS NOT NULL ORDER BY tahmini_getiri DESC""",
@@ -101,13 +105,20 @@ def report():
     if not portfolio or not rows:
         raise SystemExit("Portföy veya tahminler eksik.")
     weights = json.loads(portfolio["portfoy_agirliklari"])
+    scope = f"{len(rows)} hisse"
+    if public:
+        picks = weekly_picks({r["ticker"]: r["tahmini_getiri"] for r in rows},
+                             any("Panel" in (r["model_tipi"] or "") for r in rows),
+                             [t for t, w in weights.items() if w > .0005])
+        rows = [r for r in rows if r["ticker"] in picks]
+        scope = f"Yükseliş beklenen {len(rows)} hisse"
     summary = "   |   ".join(k+" "+pct(portfolio[v]) for k,v in [
         ("Beklenen getiri", "portfoy_tahmini_getiri"), ("Yükseliş olasılığı", "yukselis_olasiligi"),
         ("Volatilite", "portfoy_vol")])
     title = f"BIST30 haftalık tahminleri · {label}"
     headers = ["Hisse", "Tahmini getiri", "Yükseliş olasılığı", "Portföy ağırlığı"]
-    values = [(t.removesuffix(".IS"), r, p, weights.get(t, 0)) for t,r,p in rows]
-    note = f"{len(rows)} hisse · 5 işlem günü · Model tahminidir, yatırım tavsiyesi değildir."
+    values = [(t.removesuffix(".IS"), r, p, weights.get(t, 0)) for t,r,p,_ in rows]
+    note = f"{scope} · 5 işlem günü · Model tahminidir, yatırım tavsiyesi değildir."
     current = ("Yeni tahmin · "+label,
                [note, summary, "Haftalık %95 VaR "+pct(portfolio["var_95"])], headers, values)
     sections = [previous, current]
@@ -210,4 +221,4 @@ def send():
 
 
 if __name__ == "__main__":
-    send() if sys.argv[1:]==["--send"] else report()
+    send() if sys.argv[1:]==["--send"] else report(public=sys.argv[1:]==["--site"])

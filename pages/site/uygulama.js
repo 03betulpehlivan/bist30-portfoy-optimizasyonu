@@ -9,7 +9,7 @@
   const GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
   const RENK = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef'];
   const PO = (window.PO = { sayfalar: {} });
-  const durum = { harita: 'tahmin', sirala: 'tahmin', ara: '', hepsi: false, vade: '12', ay: 66 };
+  const durum = { harita: 'tahmin', sirala: 'tahmin', vade: '12', ay: 66 };
   let V = null;
 
   /* ---- yazı ve sayı ---- */
@@ -90,12 +90,13 @@
     const h = o('BIST 30', V.endeks.fiyat, V.endeks.gunluk, 0) + (V.dolar ? o('Dolar', V.dolar.fiyat, V.dolar.gunluk) : '') + V.hisseler.map((x) => o(x.k, x.fiyat, x.gunluk)).join('');
     $('#serit').innerHTML = h + `<div aria-hidden="true" style="display:flex">${h}</div>`;
   }
+  const secilen = () => V.hisseler.filter((x) => x.tahmin != null);       // yükseliş beklenenler; diğerlerinin tahmini sitede yok
   function kahraman() {
-    const h = V.hafta, art = V.hisseler.filter((x) => x.tahmin > 0).length, n = V.hisseler.filter((x) => x.tahmin != null).length;
-    $('#baslik').innerHTML = art === 0 ? 'Yapay zekâ bu hafta <em>yükseliş beklemiyor</em>' : art === n ? 'Yapay zekâ bu hafta <em>bütün hisselerde yükseliş</em> bekliyor' : `Yapay zekâ bu hafta <em>${art} hissede yükseliş</em> bekliyor`;
-    const ilk = [...V.hisseler].filter((x) => x.tahmin != null).sort((x, y) => y.tahmin - x.tahmin).map((x) => x.k);
-    if (h.panel) $('#baslik').innerHTML = `Yapay zekânın bu haftaki favorileri <em>${ilk[0]}, ${ilk[1]} ve ${ilk[2]}</em>`;
-    $('#giris').textContent = `${h.panel ? `${n} hisseyi birbiriyle karşılaştırdı, ortalamadan iyi gitmesini beklediği ${V.hisseler.filter((x) => x.agirlik > .0005).length} tanesiyle portföy kurdu. ` : art && art < n ? `Kalan ${n - art} hissede yükseliş beklenmiyor. ` : ''}Tahminler ${gunAy(h.baslangic)} kapanışından sonra yapıldı. ${h.bitti ? 'Hafta tamamlandı; yeni tahminler cuma akşamı gelir.' : `Sonuç ${gunAyAd(h.hedef)} akşamı belli olacak.`}`;
+    const h = V.hafta, art = secilen().length, n = h.incelenen;
+    $('#baslik').innerHTML = art ? `Yapay zekâ bu hafta <em>${art} hissede yükseliş</em> bekliyor` : 'Yapay zekâ bu hafta <em>yükseliş beklemiyor</em>';
+    const ilk = secilen().sort((x, y) => y.tahmin - x.tahmin).map((x) => x.k);
+    if (h.panel && ilk.length > 2) $('#baslik').innerHTML = `Yapay zekânın bu haftaki favorileri <em>${ilk[0]}, ${ilk[1]} ve ${ilk[2]}</em>`;
+    $('#giris').textContent = `${h.panel ? `${n} hisseyi birbiriyle karşılaştırdı, ortalamadan iyi gitmesini beklediği ${V.hisseler.filter((x) => x.agirlik > .0005).length} tanesiyle portföy kurdu. ` : `${n} hisseyi inceledi. `}Tahminler ${gunAy(h.baslangic)} kapanışından sonra yapıldı. ${h.bitti ? 'Hafta tamamlandı; yeni tahminler cuma akşamı gelir.' : `Sonuç ${gunAyAd(h.hedef)} akşamı belli olacak.`}`;
     const ust = Math.max(Math.abs(h.portfoy_simdi), Math.abs(h.endeks_simdi), Math.abs(h.portfoy_tahmin), .01) * 1.08, eksi = Math.min(h.portfoy_simdi, h.endeks_simdi, h.portfoy_tahmin) < 0, yer = (v) => eksi ? 50 + v / ust * 50 : v / ust * 100;
     const kulvar = (ad, v, renk, isaret) => `<div class="kulvar"><span>${ad}</span><div class="ray">${eksi ? '<span class="sifir" style="left:50%"></span>' : ''}<i style="left:${Math.min(yer(0), yer(v))}%;width:${Math.abs(yer(v) - yer(0))}%;background:${renk}"></i>${isaret != null ? `<u style="left:${yer(isaret)}%"></u>` : ''}</div><span class="sonuc sayi">${yuzde(v)}</span></div>`;
     $('#yaris').innerHTML = `<div class="yaris-ust"><strong>${h.bitti ? 'Hafta böyle bitti' : h.gecen_gun ? 'Hafta şu ana kadar' : 'Hafta başlamak üzere'}</strong><span style="display:flex;align-items:center;gap:10px">${h.gecen_gun}/${h.toplam_gun} gün<span class="gunler">${Array.from({ length: h.toplam_gun }, (_, i) => `<i class="${i < h.gecen_gun ? 'dolu' : ''}"></i>`).join('')}</span></span></div>
@@ -103,13 +104,11 @@
       <p class="dipnot">Beyaz çizgi, sistemin portföy için hafta başında beklediği getiri: ${yuzde(h.portfoy_tahmin)}.</p>`;
   }
   function harita() {
-    const a = durum.harita, panel = V.hafta.panel, T = V.hisseler.filter((x) => x.tahmin != null), ort = T.reduce((t, x) => t + x.tahmin, 0) / T.length;
-    const orta = panel && a === 'tahmin' ? ort : 0, tavan = { tahmin: panel ? .003 : .03, simdi: .08, gunluk: .04 }[a];
-    const l = [...V.hisseler].sort((x, y) => (y[a] ?? -9) - (x[a] ?? -9)), kutu = $('#harita');
-    kutu.innerHTML = l.map((x) => { const v = (x[a] ?? orta) - orta, g = Math.min(1, Math.abs(v) / tavan), y = orta ? v : yuvar(v, 1), r = y > 0 ? '38,166,122' : y < 0 ? '214,76,92' : '110,125,160'; return `<button type="button" class="kare" data-k="${x.k}" aria-label="${kac(x.ad)}: ${yuzde(x[a])}. Ayrıntıyı aç" style="background:rgba(${r},${(.2 + .7 * g).toFixed(2)})"><b>${x.k}</b><span>${yuzde(x[a])}</span></button>`; }).join('');
-    const d = V.hisseler.filter((x) => x.tahmin != null && x.tahmin * x.simdi > 0).length;
-    const iyi = T.filter((x) => x.tahmin > ort), gecen = iyi.filter((x) => x.simdi > V.hafta.endeks_simdi).length;
-    $('#harita-not').textContent = { tahmin: panel ? 'Sayı, 5 iş günü için beklenen değişim. Yeşil hisselerin ortalamadan iyi, kırmızıların ortalamadan zayıf gitmesi bekleniyor.' : 'Sistemin 5 iş günü için beklediği değişim. Renk canlandıkça beklenti güçlenir.', gunluk: `${gunAyAd(V.fiyat_zamani.slice(0, 10))} günü bir önceki kapanışa göre değişim.`, simdi: V.hafta.gecen_gun ? `${gunAy(V.hafta.baslangic)} kapanışından beri değişim. ${panel ? `Ortalamadan iyi gitmesi beklenen ${iyi.length} hissenin ${ek(gecen)} endeksi ${V.hafta.bitti ? 'geçti' : 'geçiyor'}.` : `${V.hafta.bitti ? '' : 'Şu an '}30 tahminin ${ek(d)} doğru yönde.`}` : 'Takip, ilk işlem günüyle başlar.' }[a];
+    const a = durum.harita, panel = V.hafta.panel, T = secilen(), tavan = { tahmin: panel ? .01 : .03, simdi: .08, gunluk: .04 }[a];
+    const l = [...T].sort((x, y) => (y[a] ?? -9) - (x[a] ?? -9)), kutu = $('#harita');
+    kutu.innerHTML = l.map((x) => { const v = x[a] ?? 0, g = Math.min(1, Math.abs(v) / tavan), y = yuvar(v, 1), r = y > 0 ? '38,166,122' : y < 0 ? '214,76,92' : '110,125,160'; return `<button type="button" class="kare" data-k="${x.k}" aria-label="${kac(x.ad)}: ${yuzde(x[a])}. Ayrıntıyı aç" style="background:rgba(${r},${(.2 + .7 * g).toFixed(2)})"><b>${x.k}</b><span>${yuzde(x[a])}</span></button>`; }).join('') || '<p class="bos">Bu hafta yükseliş beklenen hisse yok.</p>';
+    const d = T.filter((x) => x.simdi > 0).length, gecen = T.filter((x) => x.simdi > V.hafta.endeks_simdi).length;
+    $('#harita-not').textContent = { tahmin: panel ? 'Sayı, 5 iş günü için beklenen değişim. Bu hisselerin ortalamadan iyi gitmesi bekleniyor.' : 'Sistemin 5 iş günü için beklediği değişim. Renk canlandıkça beklenti güçlenir.', gunluk: `${gunAyAd(V.fiyat_zamani.slice(0, 10))} günü bir önceki kapanışa göre değişim.`, simdi: V.hafta.gecen_gun ? `${gunAy(V.hafta.baslangic)} kapanışından beri değişim. ${!T.length ? '' : panel ? `Bu ${T.length} hissenin ${ek(gecen)} endeksi ${V.hafta.bitti ? 'geçti' : 'geçiyor'}.` : `Bu ${T.length} hissenin ${ek(d)} ${V.hafta.bitti ? 'yükseldi' : 'yükselişte'}.`}` : 'Takip, ilk işlem günüyle başlar.' }[a];
     basili('#harita-sec', 'd', a);
   }
   const basili = (kutu, ad, deger) => $$(`${kutu} button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[ad] === String(deger)));
@@ -133,13 +132,10 @@
   }
 
   /* ---- hisseler ---- */
-  const sade = (s) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
   function hisseler() {
-    const q = sade(durum.ara.trim()), a = durum.sirala;
-    const l = V.hisseler.filter((x) => !q || sade(`${x.k} ${x.ad} ${x.sektor}`).includes(q)).sort((x, y) => a === 'k' ? x.k.localeCompare(y.k) : (y[a] ?? -9) - (x[a] ?? -9));
-    const g = durum.hepsi || q ? l : l.slice(0, 12);
-    $('#hisse-izgara').innerHTML = g.map((x) => { const d = V.fiyatlar[x.k].kapanis.slice(-44); return `<button type="button" class="kart hisse" data-k="${x.k}"><span class="sira"><span class="kod">${x.k}</span><span class="sayi">${fiyat(x.fiyat)}</span></span><span class="sira"><span class="ad">${kac(x.ad)}</span><span class="ad ${yon(x.gunluk)}">${yuzde(x.gunluk)}</span></span>${minik(d, d.at(-1) >= d[0] ? 'var(--art)' : 'var(--az)')}<span class="sira"><span class="et">Beklenen</span><span class="et">Şu ana kadar</span></span><span class="sira"><span class="beklenti sayi ${yon(x.tahmin)}">${yuzde(x.tahmin)}</span><span class="sayi ${yon(x.simdi)}" style="font-weight:650">${yuzde(x.simdi)}</span></span></button>`; }).join('') || '<p class="bos">Bu aramayla eşleşen hisse yok.</p>';
-    $('#daha').hidden = durum.hepsi || !!q; basili('#sirala', 's', a);
+    const a = durum.sirala, g = secilen().sort((x, y) => a === 'k' ? x.k.localeCompare(y.k) : (y[a] ?? -9) - (x[a] ?? -9));
+    $('#hisse-izgara').innerHTML = g.map((x) => { const d = V.fiyatlar[x.k].kapanis.slice(-44); return `<button type="button" class="kart hisse" data-k="${x.k}"><span class="sira"><span class="kod">${x.k}</span><span class="sayi">${fiyat(x.fiyat)}</span></span><span class="sira"><span class="ad">${kac(x.ad)}</span><span class="ad ${yon(x.gunluk)}">${yuzde(x.gunluk)}</span></span>${minik(d, d.at(-1) >= d[0] ? 'var(--art)' : 'var(--az)')}<span class="sira"><span class="et">Beklenen</span><span class="et">Şu ana kadar</span></span><span class="sira"><span class="beklenti sayi ${yon(x.tahmin)}">${yuzde(x.tahmin)}</span><span class="sayi ${yon(x.simdi)}" style="font-weight:650">${yuzde(x.simdi)}</span></span></button>`; }).join('') || '<p class="bos">Bu hafta yükseliş beklenen hisse yok.</p>';
+    basili('#sirala', 's', a);
   }
   function detay(k) {
     const x = V.hisseler.find((h) => h.k === k), f = V.fiyatlar[k], h = V.hafta; if (!x) return;
@@ -148,7 +144,7 @@
       <div class="detay-fiyat"><b class="sayi">${fiyat(x.fiyat)} TL</b>${renkli(x.gunluk)}<span class="et" style="color:var(--yazi-2)">son gün</span></div>
       <div class="detay-orta"><div class="secici" id="detay-sec" role="group" aria-label="Süre"><button type="button" data-a="22">1 ay</button><button type="button" data-a="66">3 ay</button><button type="button" data-a="126">6 ay</button></div></div>
       <div class="grafik" id="detay-grafik" data-ad="${kac(x.ad)} fiyat grafiği"></div>
-      <div class="olgular"><div><span>Bu hafta beklenen</span><b class="${yon(x.tahmin)}">${yuzde(x.tahmin)}</b></div><div><span>Yükselme olasılığı</span><b>${x.olasilik == null ? '–' : `%${para(x.olasilik * 100)}`}</b></div><div><span>${h.bitti ? 'Hafta sonucu' : 'Şu ana kadar'}</span><b class="${yon(x.simdi)}">${yuzde(x.simdi)}</b></div><div><span>Portföydeki payı</span><b>${x.agirlik > .0005 ? `%${para(x.agirlik * 100, 1)}` : 'Yok'}</b></div></div>
+      ${x.tahmin == null ? `<p class="detay-metin">Bu hisse, bu haftanın yükseliş beklenen hisseleri arasında değil. ${h.gecen_gun ? `${h.bitti ? 'Haftayı' : 'Hafta başından beri değişimi'} ${renkli(x.simdi)}${h.bitti ? ' ile bitirdi' : ''}.` : ''}</p>` : `<div class="olgular"><div><span>Bu hafta beklenen</span><b class="${yon(x.tahmin)}">${yuzde(x.tahmin)}</b></div><div><span>Yükselme olasılığı</span><b>${x.olasilik == null ? '–' : `%${para(x.olasilik * 100)}`}</b></div><div><span>${h.bitti ? 'Hafta sonucu' : 'Şu ana kadar'}</span><b class="${yon(x.simdi)}">${yuzde(x.simdi)}</b></div><div><span>Portföydeki payı</span><b>${x.agirlik > .0005 ? `%${para(x.agirlik * 100, 1)}` : 'Yok'}</b></div></div>`}
       ${x.arima != null && x.lstm != null ? `<h3>Tahmin nasıl oluştu?</h3><p class="detay-metin">${kim}. İstatistik yöntemi ${yuzde(x.arima)}, derin öğrenme ${yuzde(x.lstm)} dedi. ${h.panel ? `Sistem bunları, hisseleri birbirine göre sıralayan modelle birleştirdi ve ${x.k} hissesini 30 içinde ${V.hisseler.filter((y) => y.tahmin > x.tahmin).length + 1}. sıraya koydu. Beklenen değişim bu sıradan gelir.` : `Sistem bu ikisini birleştirip geçmiş hatalarına göre düzeltti ve ${yuzde(x.tahmin)} sonucuna vardı.`}</p>` : ''}
       ${n ? `<h3>Bu hissede ${n} tahminin ${ek(d)} doğru yönü bildi</h3><div class="noktalar">${x.gecmis.map((g) => `<i tabindex="0" style="background:${g[1] * g[2] > 0 ? 'var(--art)' : 'var(--az)'}" data-ip="<b>${gunAyYil(g[0])}</b><br>Beklenen ${yuzde(g[1])}, gerçekleşen ${yuzde(g[2])}">${g[1] * g[2] > 0 ? '✓' : '×'}</i>`).join('')}</div><p class="detay-metin">Eskiden yeniye. Bir kareye dokun, o haftanın sonucunu gör.</p>` : ''}
       ${Object.keys(x.vade).length ? `<h3>Uzun vadede beklenen</h3><div class="olgular" style="margin:12px 0 0">${['1', '3', '6', '12'].filter((v) => x.vade[v]).map((v) => `<div><span>${v} ay</span><b class="${yon(x.vade[v][0])}">${yuzde(x.vade[v][0])}</b></div>`).join('')}</div><p class="dipnot">${V.uzun_vade_guncelleme ? `Bu dört değer ${gunAyYil(V.uzun_vade_guncelleme)} tarihli hesaptan.` : ''}</p>` : ''}`;
@@ -242,8 +238,6 @@
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && b.tagName === 'BUTTON') { ipucuGizle(); detay(b.dataset.k); } });
     const sec = (kutu, ad, alan, is) => $(kutu).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { durum[alan] = b.dataset[ad]; is(); } });
     sec('#harita-sec', 'd', 'harita', harita); sec('#sirala', 's', 'sirala', hisseler); sec('#uzun-sec', 'v', 'vade', uzun);
-    $('#ara').addEventListener('input', (e) => { durum.ara = e.target.value; hisseler(); });
-    $('#daha').addEventListener('click', () => { durum.hepsi = true; hisseler(); });
     $('#tutar').addEventListener('input', (e) => { const s = e.target.value.replace(/\D/g, '').slice(0, 9); e.target.value = s ? para(Number(s)) : ''; hesap(); });
     $('#hizli').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { $('#tutar').value = b.textContent; hesap(); } });
     const p = $('#detay'); p.addEventListener('click', (e) => { if (e.target === p || e.target.closest('.kapat')) p.close(); }); p.addEventListener('close', () => { ipucuGizle(); document.body.append(ipucu); });
