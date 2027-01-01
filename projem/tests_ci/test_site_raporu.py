@@ -30,3 +30,11 @@ def test_bozuk_dosya_siteye_konmaz(tmp_path):
     (tmp_path / "BIST30.pdf").write_bytes(b"")
     (tmp_path / "BIST30.xlsx").write_bytes(b"<html>hata</html>")
     assert canli_site.rapor_ekle(tmp_path, tmp_path / "site", "2027-01-01") == {}
+
+
+def test_sayfanin_gosterdigi_dosyalar_siteye_kopyalanir():
+    """Bağlantı paylaşılınca çıkan görsel ve ikonlar: dosya depoda olmalı, site kurulurken de kopyalanmalı."""
+    sayfa = (canli_site.KAYNAK / "index.html").read_text(encoding="utf-8")
+    kurucu = YOL.read_text(encoding="utf-8")
+    for ad in ("stil.css", "hesap.js", "uygulama.js", "araclar.js", "paylas.jpg", "simge.png"):
+        assert ad in sayfa and f'"{ad}"' in kurucu and (canli_site.KAYNAK / ad).stat().st_size > 0, ad

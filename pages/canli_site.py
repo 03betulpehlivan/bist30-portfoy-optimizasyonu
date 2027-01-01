@@ -516,6 +516,8 @@ def main():
         ozet = hashlib.sha256((KAYNAK / ad).read_bytes()).hexdigest()[:10]
         sayfa = sayfa.replace(f'"{ad}"', f'"{ad}?v={ozet}"')
         shutil.copyfile(KAYNAK / ad, cikti / ad)
+    for ad in ("paylas.jpg", "simge.png"):                                     # baglanti onizlemesi ve telefon ana ekran simgesi
+        shutil.copyfile(KAYNAK / ad, cikti / ad)
     (cikti / "index.html").write_text(sayfa, encoding="utf-8")
     h = veri["hafta"]
     print(f"[+] Site hazir: {len(veri['hisseler'])} hisse, {len(veri['haftalar'])} sonuclanan hafta, "
