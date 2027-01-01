@@ -92,7 +92,7 @@ GitHub yoğun olduğunda bu işler gecikebilir.
 
 ## Kurulum
 
-Python 3.11 gerekir.
+Siteyi kullanmak için kurulum gerekmez, [canlı site](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/) herkese açıktır. Aşağıdaki adımlar, Flask uygulamasını kendi bilgisayarında çalıştırmak isteyenler içindir. Python 3.11 gerekir.
 
 ```bash
 git clone https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu.git
@@ -101,7 +101,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Uygulama http://127.0.0.1:5000 adresinde açılır. Güncel tahminler açılıştan kısa süre sonra bu depodan kendiliğinden iner, modelleri çalıştırmak gerekmez.
+Uygulama çalışırken aynı bilgisayarın tarayıcısında `http://127.0.0.1:5000` adresinden açılır. Güncel tahminler açılıştan kısa süre sonra bu depodan kendiliğinden iner, modelleri çalıştırmak gerekmez.
 
 Docker ile, depo klasöründe:
 
@@ -109,7 +109,7 @@ Docker ile, depo klasöründe:
 docker compose up -d --build
 ```
 
-Uygulama bu kez http://localhost:8000 adresinde açılır.
+Bu kez adres `http://localhost:8000` olur.
 
 ## Proje yapısı
 
