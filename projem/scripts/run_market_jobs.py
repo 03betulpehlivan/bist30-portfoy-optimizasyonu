@@ -33,7 +33,7 @@ import sys
 import tempfile
 import time
 import traceback
-from datetime import datetime
+from datetime import datetime, timedelta
 
 try:  # projem/ kokunu sys.path'e ekler (dogrudan calistirma veya 'from scripts import ...')
     import scripts._bootstrap  # noqa: F401
@@ -49,9 +49,31 @@ JOB_CHOICES = ("auto", "weekly", "monthly", "both")
 DEFAULT_MIN_TICKERS = 15  # BIST30'un yarisi: daha azi "veri indirilemedi" sayilir
 
 
-def select_jobs(job, today):
-    """(haftalik_calissin_mi, aylik_calissin_mi)"""
+MONTHLY_MAX_AGE_DAYS = 35  # iki "ayin son Cumasi" arasi en fazla 35 gun
+
+
+def monthly_due(today, last_monthly=None):
+    """
+    Aylik is bu calismada gerekli mi?
+
+    - Ayin son Cumasi. GitHub zamanlanmis isi saatlerce geciktirip gece yarisindan sonra
+      baslatabildigi icin Cumartesi, bir onceki Cuma sayilir.
+    - Son aylik hesap 35 gunden eskiyse (bir ay atlanmis demektir) beklemeden telafi edilir.
+    """
     from market_data import is_last_friday_of_month
+
+    friday = today - timedelta(days=1) if today.weekday() == 5 else today
+    if is_last_friday_of_month(friday):
+        return True
+    try:
+        last = datetime.strptime(str(last_monthly)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return False
+    return (today - last).days > MONTHLY_MAX_AGE_DAYS
+
+
+def select_jobs(job, today, last_monthly=None):
+    """(haftalik_calissin_mi, aylik_calissin_mi)"""
 
     if job == "weekly":
         return True, False
@@ -60,7 +82,7 @@ def select_jobs(job, today):
     if job == "both":
         return True, True
     if job == "auto":
-        return True, is_last_friday_of_month(today)
+        return True, monthly_due(today, last_monthly)
     raise ValueError(f"Gecersiz --job: {job!r}")
 
 
@@ -310,10 +332,11 @@ def main(argv=None, weekly_fn=None, monthly_fn=None, today=None):
     import market_data as md
 
     today = today or md.istanbul_today()
-    run_w, run_m = select_jobs(args.job, today)
+    last_monthly = snapshot(db_path)["monthly_max"]
+    run_w, run_m = select_jobs(args.job, today, last_monthly)
     print("=" * 60)
     print(f"[*] Model isleri: job={args.job} | Istanbul tarihi={today} "
-          f"(ayin son Cumasi={md.is_last_friday_of_month(today)}) | "
+          f"(aylik is gerekli={monthly_due(today, last_monthly)}, son aylik={last_monthly}) | "
           f"haftalik={'evet' if run_w else 'hayir'} aylik={'evet' if run_m else 'hayir'}")
     print(f"[*] DB: {db_path}")
     print("=" * 60)

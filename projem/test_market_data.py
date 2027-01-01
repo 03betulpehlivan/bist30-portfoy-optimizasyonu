@@ -476,6 +476,22 @@ class RunMarketJobsTests(_TmpDirCase):
         with self.assertRaises(ValueError):
             sj("gunluk", self.OTHER_FRIDAY)
 
+    def test_monthly_runs_when_github_starts_after_midnight(self):
+        """25 Aralik 2026 Cuma isi 26 Aralik 00:26'da basladi ve aylik is atlandi."""
+        sj = run_market_jobs.select_jobs
+        self.assertEqual(sj("auto", date(2026, 12, 26)), (True, True))
+        self.assertEqual(sj("auto", date(2027, 5, 1)), (True, True))    # Cuma 30 Nisan, ay degismis
+        self.assertEqual(sj("auto", date(2026, 12, 19)), (True, False))
+        self.assertEqual(sj("auto", date(2027, 1, 2)), (True, False))
+
+    def test_missed_month_is_caught_up(self):
+        sj = run_market_jobs.select_jobs
+        self.assertEqual(sj("auto", self.OTHER_FRIDAY, "2026-09-06 18:02:11"), (True, True))
+        self.assertEqual(sj("auto", self.OTHER_FRIDAY, "2026-11-27 19:40:00"), (True, False))
+        self.assertEqual(sj("auto", date(2027, 1, 29), "2026-12-25 19:40:00"), (True, True))
+        self.assertEqual(sj("auto", self.OTHER_FRIDAY, None), (True, False))
+        self.assertEqual(sj("weekly", self.OTHER_FRIDAY, "2026-09-06 18:02:11"), (True, False))
+
     def _work_db(self):
         work = self.p("work.db")
         make_app_db(work)  # kisisel tablolar bile olsa paket temiz olmali

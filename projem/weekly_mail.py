@@ -127,7 +127,7 @@ def report():
             style = "background:#143556;color:white" if not i else "background:#eef6fa" if i%2 else ""
             body += f'<tr style="{style}">' + "".join(f"<td>{html.escape(x)}</td>" for x in row) + "</tr>"
         body += "</table>"
-    body += '<p><a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">Arayüz demosunu aç</a></p></div>'
+    body += '<p><a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">Sitede ayrıntıları gör</a></p></div>'
     (OUT/"body.html").write_text(body,encoding="utf8")
     (OUT/"body.txt").write_text(chr(10).join(plain),encoding="utf8")
     attachments(sections,title)
