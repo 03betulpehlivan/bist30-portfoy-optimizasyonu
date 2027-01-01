@@ -7,6 +7,7 @@ on:
       - 'projem/ipo_predictor.py'
       - 'projem/weekly_mail.py'
       - 'projem/utils/weekly_picks.py'
+      - 'projem/utils/dates.py'
       - 'projem/data/**'
       - 'pages/**'
       - '.github/workflows/pages.yml'

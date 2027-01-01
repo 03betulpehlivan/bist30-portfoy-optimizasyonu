@@ -79,8 +79,19 @@ def test_fiyati_eksik_hisse_varsa_o_gun_beklenir(tmp_path):
     assert karne.kaydet(veri(), tmp_path).startswith("Karne: 31 Aralık kapanışı")
 
 
-def test_tatilde_ust_uste_binen_iki_hafta_da_kaydedilir(tmp_path):
+def test_erken_sonuclanan_hafta_persembede_biter(tmp_path):
+    """Enes'in kararı: 25 Aralık haftası 31 Aralık kapanışıyla, 4 günlük sonuçlanır."""
+    biten = {"gun": "2026-12-26", "portfoy": .04, "endeks": .04, "dogru": 20, "n": 30, "pay": {"AAA": .75, "BBB": .25}}
+    karne.kaydet(veri(son="2027-01-04", haftalar=[biten], tahmin_gunu="2027-01-02", baslangic="2026-12-31", hedef="2027-01-08"), tmp_path)
+    gunler = [(s["tahmin_tarihi"], s["tarih"]) for s in satirlar(tmp_path, "gunluk.csv")]
+    assert ("2026-12-26", "2027-01-04") not in gunler and ("2027-01-02", "2027-01-04") in gunler
+    metin = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert metin.count("31 Aralık 2026 kapanışıyla sonuçlandı") == 1 and "26 Aralık 2026 tahmini, son günü tatile denk geldiği için" in metin
+
+
+def test_tatilde_ust_uste_binen_iki_hafta_da_kaydedilir(tmp_path, monkeypatch):
     """1 Ocak tatil: eski haftanın sonucu 4 Ocak'ta belli olur, yeni tahmin ise ondan önce yapılır."""
+    monkeypatch.setattr(karne.site.tarihler, "EARLY_CLOSE", {})
     karne.kaydet(veri(), tmp_path)
     yeni = dict(tahmin_gunu="2027-01-02", baslangic="2026-12-31", hedef="2027-01-08")
     mesaj = karne.kaydet(veri(**yeni), tmp_path)

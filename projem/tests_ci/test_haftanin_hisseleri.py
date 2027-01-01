@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 KOK = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(KOK / "projem"))
 
@@ -49,12 +51,32 @@ def hafta(zaman, n=6):
     return t[0]["gerceklesen_getiri"], p[0]["portfoy_gerceklesen_getiri"], p[0]["benchmark_getiri"]
 
 
-def test_tatilde_ve_seans_surerken_sonuc_beklenir():
+@pytest.fixture
+def genel_kural(monkeypatch):
+    """Erken sonuçlanan hafta listesi boşken: tatilde sonraki işlem günü beklenir."""
+    monkeypatch.setattr(canli_site.tarihler, "EARLY_CLOSE", {})
+
+
+def test_bu_hafta_persembe_kapanisiyla_sonuclanir():
+    """Enes'in kararı: 1 Ocak tatil olduğu için 25 Aralık haftası 31 Aralık'ta, 4 günlük biter."""
+    assert hafta("2026-12-31T16:13+03:00", 5) == (None, None, None)
+    for zaman, n in (("2026-12-31T18:09+03:00", 5), ("2027-01-04T18:09+03:00", 6)):
+        hisse, portfoy, endeks = hafta(zaman, n)
+        assert round(hisse, 9) == round(portfoy, 9) == .04 and round(endeks, 9) == .004
+
+
+def test_haftanin_gun_sayisi():
+    assert canli_site.gun_sayisi("2026-12-25", "2026-12-31") == 4
+    assert canli_site.gun_sayisi("2026-12-31", "2027-01-08") == 5
+    assert canli_site.gun_sayisi("2026-12-25", "2027-01-04") == 5
+
+
+def test_tatilde_ve_seans_surerken_sonuc_beklenir(genel_kural):
     assert hafta("2026-12-31T18:09+03:00", 5) == (None, None, None)
     assert hafta("2027-01-04T11:13+03:00") == (None, None, None)
 
 
-def test_kapanistan_sonra_sonuc_yazilir():
+def test_kapanistan_sonra_sonuc_yazilir(genel_kural):
     hisse, portfoy, endeks = hafta("2027-01-04T18:09+03:00")
     assert round(hisse, 9) == round(portfoy, 9) == .1 and round(endeks, 9) == .05
 

@@ -63,6 +63,8 @@ def _modul(ad, yol):
 
 
 haftanin_hisseleri = _modul("weekly_picks", "utils/weekly_picks.py").weekly_picks
+tarihler = _modul("dates", "utils/dates.py")
+is_gunu_ekle = tarihler.add_business_days        # sonuc gunu uygulamayla ayni yerden gelir
 
 
 class SiteHatasi(RuntimeError):
@@ -145,17 +147,17 @@ def fiyatlari_topla(hisseler):
 
 # ---------------------------------------------------------------- tarih ve getiri kurallari
 
-def is_gunu_ekle(gun, n):
-    while n:
-        gun += timedelta(days=1)
-        n -= gun.weekday() < 5
-    return gun
-
-
 def islem_gunu(gun):
     while gun.weekday() > 4 or (gun.month, gun.day) in TATIL:
         gun += timedelta(days=1)
     return gun
+
+
+def gun_sayisi(bas, hedef):
+    """Haftanin islem gunu sayisi: normalde 5, erken sonuclanan haftada daha az."""
+    bas, hedef = date.fromisoformat(bas), date.fromisoformat(hedef)
+    gunler = (bas + timedelta(days=i) for i in range(1, (hedef - bas).days + 1))
+    return min(UFUK, sum(g == islem_gunu(g) for g in gunler))
 
 
 def getiri(seri, tahmin_gunu, hedef):
@@ -419,6 +421,7 @@ def veri_uret(klasor):
     simdi = {h: getiri(fiyat[h], bugunku, ham_hedef) for h in [*hisseler, "XU030"]}
     endeks = simdi["XU030"]
     gecen = len([g for g in fiyat["XU030"]["gun"] if endeks[1] < g <= endeks[2]])
+    toplam = gun_sayisi(endeks[1], hedef)
 
     kartlar = []
     for h in hisseler:
@@ -470,7 +473,7 @@ def veri_uret(klasor):
                   "gunluk": yuvarla(dolar["kapanis"][-1] / dolar["kapanis"][-2] - 1)} if dolar else None,
         "hafta": {
             "tahmin_gunu": bugunku, "panel": panel, "incelenen": len(hafta), "baslangic": endeks[1], "son_fiyat_gunu": endeks[2], "hedef": hedef,
-            "gecen_gun": min(gecen, UFUK), "toplam_gun": UFUK, "bitti": endeks[3],
+            "gecen_gun": min(gecen, toplam), "toplam_gun": toplam, "bitti": endeks[3],
             "portfoy_tahmin": yuvarla(p["portfoy_tahmini_getiri"]), "portfoy_olasilik": yuvarla(p["yukselis_olasiligi"], 4),
             "var95": yuvarla(p["var_95"]), "portfoy_simdi": yuvarla(sum(w * simdi[h][0] for h, w in agirlik.items() if simdi.get(h))),
             "endeks_simdi": yuvarla(endeks[0]),

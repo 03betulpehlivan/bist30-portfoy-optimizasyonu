@@ -102,11 +102,14 @@ def sayfa(veri, gunluk, haftalar):
     hisseler = sorted((k for k in veri["hisseler"] if k["tahmin"] is not None), key=lambda k: -k["tahmin"])
     olculen = [s for s in haftalar if s["portfoy_yuzde"]]
     portfoy = bist = 100.0
-    for s in olculen:
-        portfoy, bist = portfoy * (1 + float(s["portfoy_yuzde"]) / 100), bist * (1 + float(s["bist30_yuzde"]) / 100)
+    for x in veri["haftalar"]:                   # yuvarlanmamis getiriler: toplam, sitedeki karneyle ayni cikar
+        if x["portfoy"] is not None:
+            portfoy, bist = portfoy * (1 + x["portfoy"]), bist * (1 + x["endeks"])
     tl = lambda x: f"{x:.1f}".replace(".", ",")  # noqa: E731
     gunler = tablo(["Kapanış", "Önerilen portföy", "BIST 30", "Fark (puan)"],
                    [[tarih(s["tarih"]), yuzde(s["portfoy_yuzde"]), yuzde(s["bist30_yuzde"]), puan(s["fark_puan"])] for s in bu_hafta])
+    erken = "".join(f"\n\n{tarih(s['tahmin_tarihi'])} tahmini, son günü tatile denk geldiği için {tarih(g.isoformat())} kapanışıyla sonuçlandı."
+                    for s in haftalar if (g := site.tarihler.early_close(date.fromisoformat(s["tahmin_tarihi"]))))
     return f"""# Karne kayıtları
 
 Bu klasörü GitHub Actions yazar. Her borsa gününün kapanışından sonra o günün sonucu, her yeni haftalık tahminde de tahminin kendisi buraya eklenir. Tahminler sonuç belli olmadan kaydedilir; commit tarihleri bunu gösterir.
@@ -115,7 +118,7 @@ Son kapanış: **{tarih(h["son_fiyat_gunu"])}** · [Canlı karne]({SITE}#/karne)
 
 ## Bu haftanın tahmini
 
-{tarih(h["baslangic"])} kapanışından sonra yapıldı. Sonuç {tarih(h["hedef"])} kapanışında belli olur.
+{tarih(h["baslangic"])} kapanışından sonra yapıldı. Sonuç {tarih(h["hedef"])} kapanışında belli {"oldu" if h.get("bitti") else "olur"}.
 
 {gunler if bu_hafta else "Haftanın ilk kapanışı bekleniyor."}
 
@@ -128,7 +131,7 @@ Son kapanış: **{tarih(h["son_fiyat_gunu"])}** · [Canlı karne]({SITE}#/karne)
 
 {tablo(["Tahmin tarihi", "Önerilen portföy", "BIST 30", "Fark (puan)", "Doğru yön"],
        [[tarih(s["tahmin_tarihi"]), yuzde(s["portfoy_yuzde"]), yuzde(s["bist30_yuzde"]), puan(s["fark_puan"]),
-         f"{s['dogru_yon']}/{s['hisse_sayisi']}"] for s in reversed(haftalar)])}
+         f"{s['dogru_yon']}/{s['hisse_sayisi']}"] for s in reversed(haftalar)])}{erken}
 
 ## Dosyalar
 

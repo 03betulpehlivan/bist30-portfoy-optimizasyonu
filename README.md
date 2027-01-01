@@ -77,8 +77,8 @@ Yayımlanan beklenti, endeksin uzun dönem haftalık ortalamasına hissenin sır
 
 | Ölçüm | Sonuç |
 |---|---|
-| **Önerilen portföy**<br>Canlı, 22 hafta | 14 haftada BIST 30 endeksini geçti. 100 TL portföyde 99,4 TL, endekste 96,3 TL oldu. |
-| **Tek tek hisselerin yönü**<br>Canlı, 635 tahmin | 316'sı doğru, yani yaklaşık yarısı. |
+| **Önerilen portföy**<br>Canlı, 23 hafta | 14 haftada BIST 30 endeksini geçti. 100 TL portföyde 105,7 TL, endekste 102,5 TL oldu. |
+| **Tek tek hisselerin yönü**<br>Canlı, 665 tahmin | 324'ü doğru, yani yaklaşık yarısı. |
 | **Sıralama modeli**<br>2024-2026 verisiyle test, 149 hafta | En beğendiği 8 hisse, 30 hissenin ortalamasını haftada ortalama 0,21 puan geçti. |
 
 > **Not:** Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [sitedeki karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne) ve [karne klasöründe](karne/). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
@@ -100,7 +100,7 @@ Site için sunucu gerekmez, bütün işler GitHub Actions üzerinde kendiliğind
 |---|---|
 | Borsa açıkken yarım saatte bir | Fiyatlar çekilir, site yenilenir |
 | Her borsa günü kapanıştan sonra | Günün sonucu [karne](karne/) klasörüne yazılır ve depoya kaydedilir |
-| Her cuma 19.30 | Yeni haftanın tahminleri yapılır, süresi dolanlar karneye yazılır, rapor e-postayla gider |
+| Her cuma gecesi, borsa kapandıktan sonra | Yeni haftanın tahminleri yapılır, süresi dolanlar karneye yazılır, rapor e-postayla gider |
 | Ayın son cuması | 1, 3, 6 ve 12 aylık beklentiler de hesaplanır |
 | Her kod değişikliğinde | 400'den fazla test çalışır |
 

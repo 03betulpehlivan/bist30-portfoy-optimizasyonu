@@ -20,6 +20,7 @@ import testing_db  # noqa: F401  (proje importlarindan once: gercek DB'yi korur,
 
 import performance_tracker as pt  # noqa: E402
 import portfolio_performance_tracker as ppt  # noqa: E402
+from utils import dates  # noqa: E402
 from utils.last_price import last_price_since  # noqa: E402
 
 PRICES = pd.DataFrame(
@@ -81,10 +82,25 @@ class TestLastPriceSince(unittest.TestCase):
         self.assertIsNone(last_price_since(SimpleNamespace(Ticker=broken), "X", date(2027, 1, 1)))
 
 
+class TestEarlyClose(unittest.TestCase):
+    def test_only_the_listed_week_changes(self):
+        day = date(2026, 12, 26)
+        self.assertEqual(dates.add_business_days(day, 5), date(2026, 12, 31))
+        self.assertEqual(dates.add_business_days(pd.Timestamp("2026-12-26 00:30"), 5), pd.Timestamp("2026-12-31 00:30"))
+        self.assertEqual(dates.add_business_days(date(2026, 12, 19), 5), date(2026, 12, 25))
+        self.assertEqual(dates.add_business_days(date(2027, 1, 2), 5), date(2027, 1, 8))
+
+    def test_other_horizons_keep_the_plain_rule(self):
+        self.assertEqual(dates.add_business_days(date(2026, 12, 30), 2), date(2027, 1, 1))
+
+
 class TestHolidayWeek(unittest.TestCase):
     WEIGHTS = {"AKBNK.IS": 0.5, "TUPRS.IS": 0.5}
 
     def setUp(self):
+        early = patch.object(dates, "EARLY_CLOSE", {})      # genel kural: erken sonuçlanan hafta yok
+        early.start()
+        self.addCleanup(early.stop)
         folder = tempfile.TemporaryDirectory(prefix="mpt_tatil_", ignore_cleanup_errors=True)
         self.addCleanup(folder.cleanup)
         self.db = os.path.join(folder.name, "t.db")
@@ -108,6 +124,13 @@ class TestHolidayWeek(unittest.TestCase):
             return stock, *conn.execute("SELECT portfoy_gerceklesen_getiri, benchmark_getiri FROM portfoy_performans").fetchone()
         finally:
             conn.close()
+
+    def test_listed_week_ends_on_the_early_close(self):
+        with patch.object(dates, "EARLY_CLOSE", {date(2027, 1, 1): date(2026, 12, 31)}):
+            stock, portfolio, index = self.run_on(date(2027, 1, 1))
+        self.assertAlmostEqual(stock, 0.04, places=9)
+        self.assertAlmostEqual(portfolio, 0.5 * 0.04 + 0.5 * 0.02, places=9)
+        self.assertAlmostEqual(index, 0.004, places=9)
 
     def test_result_waits_on_the_holiday(self):
         self.assertEqual(self.run_on(date(2027, 1, 1)), (None, None, None))
