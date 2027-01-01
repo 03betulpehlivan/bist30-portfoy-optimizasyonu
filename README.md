@@ -26,7 +26,7 @@ portföy önerisi ve herkese açık başarı karnesi.
     <td width="50%" valign="top">
       <a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/tahminler"><img src="docs/gorseller/hisse-tahminleri.webp" alt="Hisse Tahminleri sayfası"></a>
       <br><b>Hisse Tahminleri</b><br>
-      Bu hafta yükselmesi beklenen hisseler, grafikleri ve 1-12 aylık beklentiler.
+      Bu hafta yükselmesi beklenen hisseler, grafikleri ve 12 aya kadar beklentiler.
     </td>
     <td width="50%" valign="top">
       <a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne"><img src="docs/gorseller/basari-karnesi.webp" alt="Başarı Karnesi sayfası"></a>
@@ -56,21 +56,12 @@ Depodaki **Flask uygulaması** aynı tahminlerin üzerine üyelik, kayıtlı por
 
 Bir haftada borsanın yönünü güvenilir biçimde bilmek mümkün değil. Bu yüzden sistem, hangi hissenin diğerlerinden iyi gideceğini bulmaya çalışır.
 
-```mermaid
-flowchart LR
-    A["30 hissenin fiyatları,<br/>dolar, petrol, BIST 100"] --> B["ARIMA +<br/>Black-Litterman"]
-    A --> C["LSTM"]
-    D["~125 BIST hissesinin<br/>2010'dan beri verisi"] --> E["Sıralama modeli"]
-    B --> O["Ortak beklenti"]
-    C --> O
-    O -- "%30" --> F["30 hissenin<br/>sıralaması"]
-    E -- "%70" --> F
-    F --> G["İlk 8 hisse"]
-    G --> H["Portföy dağılımı"]
-    H --> I["5 iş günü sonra<br/>karne"]
-    classDef vurgu fill:#0284c7,stroke:#38bdf8,color:#ffffff
-    class E,F,H vurgu
-```
+<p>
+<picture>
+  <source media="(max-width: 560px)" srcset="docs/gorseller/tahmin-akisi-dar.webp">
+  <img src="docs/gorseller/tahmin-akisi.webp" alt="30 hissenin fiyatları, dolar, petrol ve BIST 100 verisi ARIMA + Black-Litterman ile LSTM modellerine girer, ikisi ortak beklentiyi verir. Yaklaşık 125 hissenin 2010'dan beri verisi sıralama modeline girer. 30 hissenin sıralaması yüzde 30 ortak beklentiden, yüzde 70 sıralama modelinden oluşur. İlk 8 hisse seçilir, portföy dağılımı yapılır, 5 iş günü sonra sonuç karneye yazılır.">
+</picture>
+</p>
 
 | Model | Görevi |
 |---|---|
@@ -78,7 +69,7 @@ flowchart LR
 | **ARIMA + Black-Litterman** | Her hissenin haftalık getirisini tahmin eder ve piyasa dengesine göre yumuşatır. |
 | **LSTM**<br>Üç katmanlı sinir ağı | Aynı getiriyi teknik göstergelerden ayrıca tahmin eder. İkisinin ortak payı %30'dur. |
 | **GARCH(1,1)** | Her hissenin ne kadar dalgalandığını ölçer. |
-| **Monte Carlo** | Seçilen hisseler için 25.000 dağılım dener, piyasanın durumuna en uygun olanı seçer. |
+| **Monte Carlo** | Haftalık portföy için 25.000 dağılım dener, piyasanın durumuna en uygun olanı seçer. |
 
 Yayımlanan beklenti, endeksin uzun dönem haftalık ortalamasına hissenin sırasından gelen farkın eklenmesiyle bulunur. Sıralama modelinin verisi alınamazsa sistem kalan modellerle çalışmaya devam eder.
 
@@ -90,25 +81,18 @@ Yayımlanan beklenti, endeksin uzun dönem haftalık ortalamasına hissenin sır
 | **Tek tek hisselerin yönü**<br>Canlı, 635 tahmin | 316'sı doğru, yani yaklaşık yarısı. |
 | **Sıralama modeli**<br>2024-2026 verisiyle test, 149 hafta | En beğendiği 8 hisse, 30 hissenin ortalamasını haftada ortalama 0,21 puan geçti. |
 
-> [!NOTE]
-> Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [sitedeki karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne) ve [karne klasöründe](karne/). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
+> **Not:** Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [sitedeki karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne) ve [karne klasöründe](karne/). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
 
 ## Mimari
 
 Site için sunucu gerekmez, bütün işler GitHub Actions üzerinde kendiliğinden döner.
 
-```mermaid
-flowchart LR
-    Y["Yahoo Finance"] --> M["Model işleri<br/>GitHub Actions"]
-    M --> V[("tahmin-verisi<br/>dalı")]
-    V --> S["Canlı site<br/>GitHub Pages"]
-    Y -- "güncel fiyatlar" --> S
-    V --> P["Haftalık e-posta<br/>PDF ve Excel"]
-    V --> F["Flask uygulaması"]
-    K[("Üyelikler ve<br/>portföyler")] --- F
-    classDef vurgu fill:#0284c7,stroke:#38bdf8,color:#ffffff
-    class S,F vurgu
-```
+<p>
+<picture>
+  <source media="(max-width: 560px)" srcset="docs/gorseller/mimari-dar.webp">
+  <img src="docs/gorseller/mimari.webp" alt="Model işleri Yahoo Finance verisini GitHub Actions üzerinde işleyip tahmin-verisi dalına yazar. Canlı site, haftalık e-posta ve Flask uygulaması bu daldan beslenir. Canlı site güncel fiyatları doğrudan Yahoo Finance'ten alır. Üyelikler ve portföyler yalnızca Flask uygulamasına bağlıdır.">
+</picture>
+</p>
 
 `tahmin-verisi` dalında yalnızca piyasa verisi bulunur. Üyelikler ve kayıtlı portföyler uygulamanın çalıştığı bilgisayardaki SQLite veritabanında kalır, GitHub'a gönderilmez.
 
@@ -168,7 +152,7 @@ Testler internete çıkmaz ve gerçek veritabanına dokunmaz.
 
 ## Kullanılanlar
 
-![Python](https://img.shields.io/badge/Python-0d1829?style=flat-square&logo=python&logoColor=38bdf8) ![Flask](https://img.shields.io/badge/Flask-0d1829?style=flat-square&logo=flask&logoColor=38bdf8) ![SQLite](https://img.shields.io/badge/SQLite-0d1829?style=flat-square&logo=sqlite&logoColor=38bdf8) ![TensorFlow](https://img.shields.io/badge/TensorFlow-0d1829?style=flat-square&logo=tensorflow&logoColor=38bdf8) ![Keras](https://img.shields.io/badge/Keras-0d1829?style=flat-square&logo=keras&logoColor=38bdf8) ![scikit-learn](https://img.shields.io/badge/scikit--learn-0d1829?style=flat-square&logo=scikitlearn&logoColor=38bdf8) ![pandas](https://img.shields.io/badge/pandas-0d1829?style=flat-square&logo=pandas&logoColor=38bdf8) ![NumPy](https://img.shields.io/badge/NumPy-0d1829?style=flat-square&logo=numpy&logoColor=38bdf8) ![SciPy](https://img.shields.io/badge/SciPy-0d1829?style=flat-square&logo=scipy&logoColor=38bdf8) ![Plotly](https://img.shields.io/badge/Plotly-0d1829?style=flat-square&logo=plotly&logoColor=38bdf8) ![Docker](https://img.shields.io/badge/Docker-0d1829?style=flat-square&logo=docker&logoColor=38bdf8) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-0d1829?style=flat-square&logo=githubactions&logoColor=38bdf8)
+![Python](https://img.shields.io/badge/Python-0b1f3a?style=flat-square&logo=python&logoColor=6db3ff) ![Flask](https://img.shields.io/badge/Flask-0b1f3a?style=flat-square&logo=flask&logoColor=6db3ff) ![SQLite](https://img.shields.io/badge/SQLite-0b1f3a?style=flat-square&logo=sqlite&logoColor=6db3ff) ![TensorFlow](https://img.shields.io/badge/TensorFlow-0b1f3a?style=flat-square&logo=tensorflow&logoColor=6db3ff) ![Keras](https://img.shields.io/badge/Keras-0b1f3a?style=flat-square&logo=keras&logoColor=6db3ff) ![scikit-learn](https://img.shields.io/badge/scikit--learn-0b1f3a?style=flat-square&logo=scikitlearn&logoColor=6db3ff) ![pandas](https://img.shields.io/badge/pandas-0b1f3a?style=flat-square&logo=pandas&logoColor=6db3ff) ![NumPy](https://img.shields.io/badge/NumPy-0b1f3a?style=flat-square&logo=numpy&logoColor=6db3ff) ![SciPy](https://img.shields.io/badge/SciPy-0b1f3a?style=flat-square&logo=scipy&logoColor=6db3ff) ![Plotly](https://img.shields.io/badge/Plotly-0b1f3a?style=flat-square&logo=plotly&logoColor=6db3ff) ![Docker](https://img.shields.io/badge/Docker-0b1f3a?style=flat-square&logo=docker&logoColor=6db3ff) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-0b1f3a?style=flat-square&logo=githubactions&logoColor=6db3ff)
 
 Zaman serileri için `statsmodels`, `pmdarima` ve `arch`; canlı site için ek kütüphane kullanmayan HTML, CSS ve JavaScript.
 
@@ -183,7 +167,6 @@ Zaman serileri için `statsmodels`, `pmdarima` ve `arch`; canlı site için ek k
 
 ---
 
-> [!IMPORTANT]
-> Bu proje bir bitirme tezi çalışmasıdır ve akademik kullanım içindir. Tahminler ve portföyler **yatırım tavsiyesi değildir**; geçmiş sonuçlar gelecek için güvence vermez.
+> **Önemli:** Bu proje bir bitirme tezi çalışmasıdır ve akademik kullanım içindir. Tahminler ve portföyler **yatırım tavsiyesi değildir**; geçmiş sonuçlar gelecek için güvence vermez.
 
 Geliştiren: [Enes Karaca](https://github.com/EnesKaraca44)
