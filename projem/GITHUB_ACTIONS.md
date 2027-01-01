@@ -62,6 +62,7 @@ Notlar:
 - Bu klasörü elle değiştirmeyin; `gunluk.csv` ve `tahminler.csv` dosyalarına yalnızca satır eklenir.
 - Bot `master` dalına yazdığı için kendi değişikliğinizi göndermeden önce `git pull --rebase` çalıştırın.
 - Durdurmak için: **Actions → karne-kaydi → ··· → Disable workflow**.
+- Aynı iş akışı fork'larda kayıt yazmaz, yalnızca fork'un `master` dalını bu depoyla eşitler. Eşitleyemezse uyarı verir; o zaman **Sync fork → Update branch** gerekir.
 
 ## İlk kurulum: seed verisini yüklemek (bir kez)
 

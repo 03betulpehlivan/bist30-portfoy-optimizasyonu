@@ -8,6 +8,8 @@ on:
     # 18:47 Istanbul (UTC+3), kapanistan sonra. Ikincisi yedektir: ilki atlanir ya da fiyat gelmezse tamamlar.
     - cron: "47 15 * * 1-5"
     - cron: "23 19 * * 1-5"
+    # 07:41 Istanbul: gece gelen haftalik tahminden sonraki sabah. Fork'lar en gec bu saatte esitlenir.
+    - cron: "41 4 * * 2-6"
   workflow_run:
     workflows: [model-jobs]
     types: [completed]
@@ -27,6 +29,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Yalnizca fork'larda calisir: fork'un master dalini bu depoyla ayni hale getirir.
+  # Zorlama yapmaz: fork'ta ayri commit varsa ya da is akisi dosyasi degistiyse dokunmaz, "Sync fork" gerekir.
+  fork-esitle:
+    if: github.repository_owner != 'EnesKaraca44'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ANA_DEPO: https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu.git
+      HEDEF: master
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.HEDEF }}
+          fetch-depth: 0
+      - name: Ana depoyla esitle
+        run: |
+          git fetch "$ANA_DEPO" master
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Fork zaten guncel."
+            exit 0
+          fi
+          sayi=$(git rev-list --count HEAD..FETCH_HEAD)
+          if git merge-base --is-ancestor HEAD FETCH_HEAD && git push origin "FETCH_HEAD:refs/heads/$HEDEF"; then
+            echo "$sayi commit alindi." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Fork esitlenemedi::$sayi commit geride. Depo sayfasinda Sync fork > Update branch secin."
+          fi
+
   kaydet:
     if: github.repository_owner == 'EnesKaraca44'     # fork'larda calismaz
     runs-on: ubuntu-latest
