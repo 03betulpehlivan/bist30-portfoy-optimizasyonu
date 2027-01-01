@@ -55,6 +55,14 @@ Notlar:
 - Herkese açık depolarda 60 gün boyunca hiç commit olmazsa GitHub zamanlanmış iş
   akışlarını kapatabilir; Actions sekmesinden yeniden etkinleştirin.
 
+## Karne kayıtları (`karne/` klasörü)
+
+`.github/workflows/karne-kaydi.yml` her borsa günü 18:47'de (yedek: 22:23) ve her `model-jobs` çalışmasından sonra sonuçları `karne/` klasörüne yazıp `master` dalına commit atar. Tatilde, borsa açıkken veya yeni kayıt yokken commit atmaz.
+
+- Bu klasörü elle değiştirmeyin; `gunluk.csv` ve `tahminler.csv` dosyalarına yalnızca satır eklenir.
+- Bot `master` dalına yazdığı için kendi değişikliğinizi göndermeden önce `git pull --rebase` çalıştırın.
+- Durdurmak için: **Actions → karne-kaydi → ··· → Disable workflow**.
+
 ## İlk kurulum: seed verisini yüklemek (bir kez)
 
 İş akışı mevcut tahmin geçmişinin üzerine ekleme yapar; bu yüzden önce yerel

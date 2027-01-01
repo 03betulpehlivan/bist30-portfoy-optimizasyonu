@@ -91,7 +91,7 @@ Yayımlanan beklenti, endeksin uzun dönem haftalık ortalamasına hissenin sır
 | **Sıralama modeli**<br>2024-2026 verisiyle test, 149 hafta | En beğendiği 8 hisse, 30 hissenin ortalamasını haftada ortalama 0,21 puan geçti. |
 
 > [!NOTE]
-> Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
+> Canlı sonuçlar 1 Ocak 2027 tarihli ve sıralama modelinden önceki yönteme ait; güncel hali [sitedeki karnede](https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/#/karne) ve [karne klasöründe](karne/). Alım satım masrafı hiçbirine dahil değil. Sıralama modelinin farkı küçük ve tek başına kesin kanıt sayılmaz. Ölçümlerin ayrıntısı [teknik belgede](docs/TEKNIK.md#backtest-sonuçları).
 
 ## Mimari
 
@@ -115,6 +115,7 @@ flowchart LR
 | Ne zaman | Ne olur |
 |---|---|
 | Borsa açıkken yarım saatte bir | Fiyatlar çekilir, site yenilenir |
+| Her borsa günü kapanıştan sonra | Günün sonucu [karne](karne/) klasörüne yazılır ve depoya kaydedilir |
 | Her cuma 19.30 | Yeni haftanın tahminleri yapılır, süresi dolanlar karneye yazılır, rapor e-postayla gider |
 | Ayın son cuması | 1, 3, 6 ve 12 aylık beklentiler de hesaplanır |
 | Her kod değişikliğinde | 400'den fazla test çalışır |
@@ -159,6 +160,7 @@ Testler internete çıkmaz ve gerçek veritabanına dokunmaz.
 │   ├── routes/         Sayfalar ve API
 │   └── scripts/        Bakım ve ölçüm araçları
 ├── pages/              Canlı site
+├── karne/              Botun yazdığı günlük ve haftalık sonuçlar
 ├── lstm_models/        Eğitilmiş LSTM modelleri
 ├── docs/               Teknik belge ve görseller
 └── .github/workflows/  Otomatik işler

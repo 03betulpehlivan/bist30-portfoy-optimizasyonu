@@ -161,6 +161,7 @@ Haftalık ve aylık model işleri artık elle çalıştırılmaz; **GitHub Actio
 |----|-------|-----------|
 | Haftalık tahmin (`weekly_forecast.py`) | Her Cuma 19:30 (TR) | `tahminler`, `portfoy_performans` |
 | Aylık beklenen getiriler (`batch_job.py`, 1/3/6/12 ay) | Ayın son Cuması | `beklenen_getiriler` |
+| Karne kaydı (`pages/karne_kaydi.py`) | Her borsa günü 18:47 (TR) ve her yeni tahminden sonra | `karne/` klasörü, `master` dalına bot commit'i |
 
 Actions yalnızca **piyasa verisini** (kişisel veri yok) depodaki `tahmin-verisi` dalına `tahmin_verisi.db` + `durum.json` olarak yayınlar. Kurulum, elle tetikleme ve sorun giderme: [`projem/GITHUB_ACTIONS.md`](../projem/GITHUB_ACTIONS.md).
 

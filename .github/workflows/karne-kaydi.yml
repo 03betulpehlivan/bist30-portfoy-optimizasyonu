@@ -1,0 +1,71 @@
+name: karne-kaydi
+
+# Her borsa gununun kapanisindan sonra ve her yeni haftalik tahminden sonra sonuclari karne/ klasorune
+# yazip master'a commit atar. Yeni kayit yoksa (tatil, borsa acik) commit atilmaz.
+# GITHUB_TOKEN ile atilan commit baska is akislarini tetiklemez; yalnizca karne/ klasoru degisir.
+on:
+  schedule:
+    # 18:47 Istanbul (UTC+3), kapanistan sonra. Ikincisi yedektir: ilki atlanir ya da fiyat gelmezse tamamlar.
+    - cron: "47 15 * * 1-5"
+    - cron: "23 19 * * 1-5"
+  workflow_run:
+    workflows: [model-jobs]
+    types: [completed]
+    branches: [master]
+  push:
+    branches: [master]
+    paths:
+      - 'pages/karne_kaydi.py'
+      - '.github/workflows/karne-kaydi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karne-kaydi
+  cancel-in-progress: false
+
+jobs:
+  kaydet:
+    if: github.repository_owner == 'EnesKaraca44'     # fork'larda calismaz
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DAL: ${{ github.ref_name }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/checkout@v5          # haftalik tahminler (kisisel veri icermez)
+        with:
+          ref: tahmin-verisi
+          path: market-data
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      # Siteyle ayni hesap: ayni betik, ayni fiyatlar. Yalnizca standart kutuphane kullanir
+      - name: Guncel sonuclari hesapla
+        run: |
+          python pages/canli_site.py --veri market-data --cikti "$RUNNER_TEMP/site"
+          python pages/karne_kaydi.py --site "$RUNNER_TEMP/site" --mesaj "$RUNNER_TEMP/mesaj.txt"
+      - name: Commit at
+        run: |
+          if [ ! -s "$RUNNER_TEMP/mesaj.txt" ]; then
+            echo "Yeni kayit yok; commit atilmadi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add karne
+          git commit -F "$RUNNER_TEMP/mesaj.txt"
+          for deneme in 1 2 3; do
+            if git push origin "HEAD:$DAL"; then
+              exit 0
+            fi
+            echo "::warning::Push reddedildi (dal bu arada degismis); yeniden deneniyor."
+            git pull --rebase origin "$DAL"
+          done
+          exit 1
