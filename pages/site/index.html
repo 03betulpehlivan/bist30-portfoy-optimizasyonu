@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060c16">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#081629">
 <title>PortföyOptim · BIST 30 için yapay zekâ destekli portföy</title>
 <meta name="description" content="BIST 30 hisseleri için her hafta yenilenen yapay zekâ tahminleri, portföy robotu, halka arz tavan analizi ve açık başarı karnesi.">
 <link rel="canonical" href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">
@@ -20,99 +19,91 @@
 <meta property="og:image:alt" content="PortföyOptim: BIST 30 için her hafta yenilenen yapay zekâ tahminleri">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="simge.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230ea5e9'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@500..700&amp;display=swap">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<div class="gok" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
-  <symbol id="i-ana" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-tahmin" viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></symbol>
-  <symbol id="i-bulten" viewBox="0 0 24 24"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></symbol>
-  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 12V4a8 8 0 1 0 8 8zM15.500 3.500a8 8 0 0 1 5 5h-5z"/></symbol>
-  <symbol id="i-arz" viewBox="0 0 24 24"><path d="M5 20h14M6 16V9M12 16V4M18 16v-5M9.500 6.500L12 4l2.500 2.500"/></symbol>
-  <symbol id="i-yarisma" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7M12 17v3"/></symbol>
-  <symbol id="i-karne" viewBox="0 0 24 24"><path d="M5 4v16h15M9 16v-4M13 16V8M17 16v-6"/></symbol>
-  <symbol id="i-nasil" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 11v5M12 8v.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-asagi" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </defs></svg>
 
-<header class="yan">
-  <a class="logo" href="#/" aria-label="PortföyOptim, ana sayfa">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 21l6-6 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>PortföyOptim<small>Yatırım Platformu</small></span>
-  </a>
-  <nav id="menu" aria-label="Ana menü">
-    <a href="#/" data-s="ana"><svg><use href="#i-ana"/></svg>Ana Sayfa</a>
-    <p>Yapay zekâ</p>
-    <a href="#/tahminler" data-s="tahminler"><svg><use href="#i-tahmin"/></svg>Hisse Tahminleri</a>
-    <a href="#/bulten" data-s="bulten"><svg><use href="#i-bulten"/></svg>Haftalık Bülten</a>
-    <a href="#/karne" data-s="karne"><svg><use href="#i-karne"/></svg>Başarı Karnesi</a>
-    <p>Araçlar</p>
-    <a href="#/robot" data-s="robot"><svg><use href="#i-robot"/></svg>Portföy Robotu</a>
-    <a href="#/halka-arz" data-s="halka-arz"><svg><use href="#i-arz"/></svg>Halka Arz Tavan Analizi</a>
-    <a href="#/yarisma" data-s="yarisma"><svg><use href="#i-yarisma"/></svg>Yapay Zekâyı Yen</a>
-    <p>Hakkında</p>
-    <a href="#/nasil" data-s="nasil"><svg><use href="#i-nasil"/></svg>Nasıl Çalışır?</a>
-  </nav>
+<div class="piyasa koyu"><div class="kap">
+  <div class="serit" aria-label="Son fiyatlar"><div class="serit-ic" id="serit"></div></div>
   <p class="durum" id="durum"><i></i><span>Veriler yükleniyor…</span></p>
-</header>
+</div></div>
+<header class="tepe"><div class="kap">
+  <a class="logo" href="#/" aria-label="PortföyOptim, ana sayfa">PortföyOptim<small>Yatırım Platformu</small></a>
+  <nav id="menu" aria-label="Ana menü">
+    <a href="#/" data-s="ana">Ana Sayfa</a>
+    <a href="#/tahminler" data-s="tahminler">Hisse Tahminleri</a>
+    <a href="#/bulten" data-s="bulten">Haftalık Bülten</a>
+    <a href="#/karne" data-s="karne">Başarı Karnesi</a>
+    <div class="acilir" id="acilir">
+      <button type="button" aria-expanded="false" aria-controls="araclar">Araçlar<svg aria-hidden="true"><use href="#i-asagi"/></svg></button>
+      <div class="acilir-ic" id="araclar">
+        <a href="#/robot" data-s="robot"><b>Portföy Robotu</b><span>Vadeni ve riskini seç, dağılımı hesaplasın</span></a>
+        <a href="#/halka-arz" data-s="halka-arz"><b>Halka Arz Tavan Analizi</b><span>Kaç gün tavan yapabileceğini gör</span></a>
+        <a href="#/yarisma" data-s="yarisma"><b>Yapay Zekâyı Yen</b><span>Beş hisse seç, yapay zekâyla yarış</span></a>
+      </div>
+    </div>
+    <a href="#/nasil" data-s="nasil">Nasıl Çalışır?</a>
+  </nav>
+  <a class="firma" href="https://karacacode.com/tr"><span>Bir KaracaCode ürünü</span><img src="karacacode-acik.svg" alt="KaracaCode" width="571" height="132"></a>
+  <button type="button" class="menu-ac" id="menu-ac" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg><use href="#i-menu"/></svg></button>
+</div></header>
 
-<div class="govde">
-<div class="serit" aria-label="Son fiyatlar"><div class="serit-ic" id="serit"></div></div>
 <main id="icerik" tabindex="-1">
 
 <article class="sayfa" data-sayfa="ana">
-  <section class="kahraman">
-    <div class="kahraman-sol">
-      <h1 id="baslik">BIST 30 bu hafta nereye?</h1>
-      <p class="giris" id="giris"></p>
-      <div class="kart yaris" id="yaris"></div>
-      <div class="dugmeler"><a class="dugme ana" href="#/robot">Kendi portföyünü oluştur</a><a class="dugme" href="#/bulten">Bu haftanın bülteni</a></div>
-    </div>
-    <div class="kart">
-      <div class="kart-bas">
-        <h2 class="kucuk-bas">Yükseliş beklenen hisseler</h2>
-        <div class="secici" id="harita-sec" role="group" aria-label="Haritada ne gösterilsin?">
-          <button type="button" data-d="tahmin">Beklenen</button><button type="button" data-d="simdi">Şu ana kadar</button><button type="button" data-d="gunluk">Son gün</button>
-        </div>
-      </div>
-      <div class="harita" id="harita"></div>
-      <p class="dipnot" id="harita-not"></p>
-    </div>
-  </section>
-  <section class="bolum"><div class="bolum-bas"><h2>Piyasa radarı</h2></div><div class="uclu" id="radar"></div></section>
-  <section class="bolum">
+  <section class="karsilama koyu"><div class="kap">
+    <div><h1 id="baslik">BIST 30 bu hafta nereye?</h1><p id="giris"></p>
+      <div class="dugmeler"><a class="dugme ana" href="#/robot">Kendi portföyünü oluştur</a><a class="dugme" href="#/bulten">Bu haftanın bülteni</a></div></div>
+    <div class="yaris" id="yaris"></div>
+  </div></section>
+  <section class="bolum"><div class="kap">
+    <div class="bolum-bas yan-yana"><h2>Yükseliş beklenen hisseler</h2>
+      <div class="secici" id="harita-sec" role="group" aria-label="Haritada ne gösterilsin?"><button type="button" data-d="tahmin">Beklenen</button><button type="button" data-d="simdi">Şu ana kadar</button><button type="button" data-d="gunluk">Son gün</button></div></div>
+    <div class="harita" id="harita"></div>
+    <p class="dipnot" id="harita-not"></p>
+  </div></section>
+  <section class="bolum zeminli"><div class="kap"><div class="bolum-bas"><h2>Piyasa radarı</h2></div><div class="pano" id="radar"></div></div></section>
+  <section class="bolum"><div class="kap">
     <div class="bolum-bas"><h2>Neler yapabilirsin?</h2></div>
-    <div class="arac-izgara">
-      <a class="kart arac" href="#/robot"><svg><use href="#i-robot"/></svg><h3>Portföy Robotu</h3><p>Vadeyi, hisse sayısını ve riski seç. Robot 20.000 farklı dağılımı dener, parayı nasıl böleceğini gösterir.</p></a>
-      <a class="kart arac" href="#/halka-arz"><svg><use href="#i-arz"/></svg><h3>Halka Arz Tavan Analizi</h3><p>Bir halka arzın kaç gün tavan yapabileceğini geçmiş halka arzlara bakarak hesapla.</p></a>
-      <a class="kart arac" href="#/yarisma"><svg><use href="#i-yarisma"/></svg><h3>Yapay Zekâyı Yen</h3><p>Beş hisse seç, yapay zekânın beşlisiyle yarış. Bağlantıyı gönder, arkadaşların da katılsın.</p></a>
+    <div class="arac-liste">
+      <a class="arac" href="#/robot"><h3>Portföy Robotu<svg aria-hidden="true"><use href="#i-ileri"/></svg></h3><p>Vadeyi, hisse sayısını ve riski seç. Robot 20.000 farklı dağılımı dener, parayı nasıl böleceğini gösterir.</p></a>
+      <a class="arac" href="#/halka-arz"><h3>Halka Arz Tavan Analizi<svg aria-hidden="true"><use href="#i-ileri"/></svg></h3><p>Bir halka arzın kaç gün tavan yapabileceğini geçmiş halka arzlara bakarak hesapla.</p></a>
+      <a class="arac" href="#/yarisma"><h3>Yapay Zekâyı Yen<svg aria-hidden="true"><use href="#i-ileri"/></svg></h3><p>Beş hisse seç, yapay zekânın beşlisiyle yarış. Bağlantıyı gönder, arkadaşların da katılsın.</p></a>
     </div>
-  </section>
+  </div></section>
 </article>
 
 <article class="sayfa" data-sayfa="tahminler" hidden>
-  <div class="sayfa-bas"><h1>Hisse Tahminleri</h1><p>Yapay zekânın bu hafta yükselmesini beklediği hisseler. Bir hisseye dokununca grafiği ve geçmiş tahminleri açılır.</p></div>
-  <div class="araclar">
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Hisse Tahminleri</h1><p>Yapay zekânın bu hafta yükselmesini beklediği hisseler. Bir hisseye dokununca grafiği ve geçmiş tahminleri açılır.</p></div></div><dl class="kunye" id="kunye-tahmin"></dl></div></header>
+  <div class="kap icerik">
+  <div class="kart tam">
+  <div class="kart-bas"><h2 class="kucuk-bas">Yükseliş beklenen hisseler</h2>
     <div class="secici" id="sirala" role="group" aria-label="Sıralama"><button type="button" data-s="tahmin">Beklenti</button><button type="button" data-s="simdi">Şu ana kadar</button><button type="button" data-s="gunluk">Son gün</button><button type="button" data-s="k">A-Z</button></div>
   </div>
-  <div class="hisse-izgara" id="hisse-izgara"></div>
+  <div id="hisse-izgara"></div>
+  </div>
   <section class="bolum">
     <div class="bolum-bas"><h2>Uzun vadede ne bekleniyor?</h2><p id="uzun-giris"></p></div>
-    <div class="secici" id="uzun-sec" role="group" aria-label="Vade"><button type="button" data-v="1">1 ay</button><button type="button" data-v="3">3 ay</button><button type="button" data-v="6">6 ay</button><button type="button" data-v="12">12 ay</button></div>
-    <div class="kart"><div class="uzun-liste" id="uzun-liste"></div></div>
+    <div class="kart"><div class="kart-bas"><h3 class="kucuk-bas">Beklenen değişim</h3><div class="secici" id="uzun-sec" role="group" aria-label="Vade"><button type="button" data-v="1">1 ay</button><button type="button" data-v="3">3 ay</button><button type="button" data-v="6">6 ay</button><button type="button" data-v="12">12 ay</button></div></div><div class="uzun-liste" id="uzun-liste"></div></div>
   </section>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="bulten" hidden>
-  <div class="sayfa-bas"><h1 id="portfoy-baslik">Haftalık Bülten</h1><p>Yapay zekâ her cuma, yükselmesini beklediği hisselerden bir portföy kurar ve paranın ne kadarının nereye gideceğini önerir.</p><div class="dugmeler" id="rapor" hidden></div></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1 id="portfoy-baslik">Haftalık Bülten</h1><p>Yapay zekâ her cuma, yükselmesini beklediği hisselerden bir portföy kurar ve paranın ne kadarının nereye gideceğini önerir.</p></div><div class="dugmeler" id="rapor" hidden></div></div><dl class="kunye" id="kunye-bulten"></dl></div></header>
+  <div class="kap icerik">
   <div class="ikili">
-    <div class="kart" id="portfoy-liste"></div>
+    <div class="kart tam" id="portfoy-liste"></div>
     <div class="kart hesap">
       <h3>Bu portföye para koysaydın</h3>
       <label for="tutar">Yatırılan para</label>
@@ -122,35 +113,45 @@
     </div>
   </div>
   <section class="bolum"><div class="bolum-bas"><h2>Geçmiş bültenler</h2><p>Hangi hafta ne dendi, ne oldu?</p></div><div class="kart" id="arsiv"></div></section>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="karne" hidden>
-  <div class="sayfa-bas"><h1>Başarı Karnesi</h1><p id="karne-giris"></p></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Başarı Karnesi</h1><p id="karne-giris"></p></div></div></div></header>
+  <div class="kap icerik">
   <div class="kart" id="karne-portfoy"></div>
   <div class="kart" id="karne-sira"></div>
   <div class="kart" id="karne-hisse"></div>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="robot" hidden>
-  <div class="sayfa-bas"><h1>Portföy Robotu</h1><p>Seçimini yap, robot en uygun dağılımı o anda hesaplasın.</p></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Portföy Robotu</h1><p>Seçimini yap, robot en uygun dağılımı o anda hesaplasın.</p></div></div></div></header>
+  <div class="kap icerik">
   <div class="secici buyuk" id="robot-sec" role="group" aria-label="Robotun işi"><button type="button" data-r="yz">Yapay zekâ kursun</button><button type="button" data-r="kendi">Hisseleri ben seçeyim</button><button type="button" data-r="kiyas">İkisini karşılaştır</button></div>
   <div class="robot"><form class="kart robot-form" id="robot-form"></form><div id="robot-sonuc" aria-live="polite"></div></div>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="halka-arz" hidden>
-  <div class="sayfa-bas"><h1>Halka Arz Tavan Analizi</h1><p>Bir halka arzın kaç gün üst üste tavan yapabileceğini, ona en çok benzeyen geçmiş halka arzlara bakarak hesaplar.</p></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Halka Arz Tavan Analizi</h1><p>Bir halka arzın kaç gün üst üste tavan yapabileceğini, ona en çok benzeyen geçmiş halka arzlara bakarak hesaplar.</p></div></div></div></header>
+  <div class="kap icerik">
   <div class="ikili ters"><form class="kart" id="arz-form"></form><div class="kart" id="arz-sonuc" aria-live="polite"></div></div>
-  <section class="bolum"><div class="bolum-bas"><h2>Model ne dedi, ne oldu?</h2><p id="arz-giris"></p></div><div class="uclu" id="arz-liste"></div><p class="dipnot" id="arz-test"></p><details class="veri"><summary>Modelin baktığı geçmiş halka arzlar</summary><div id="arz-gecmis"></div></details></section>
+  <section class="bolum"><div class="bolum-bas"><h2>Model ne dedi, ne oldu?</h2><p id="arz-giris"></p></div><div class="kart tam" id="arz-liste"></div><p class="dipnot" id="arz-test"></p><details class="veri"><summary>Modelin baktığı geçmiş halka arzlar</summary><div id="arz-gecmis"></div></details></section>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="yarisma" hidden>
-  <div class="sayfa-bas"><h1>Yapay Zekâyı Yen</h1><p>BIST 30'dan beş hisse seç. Yapay zekânın beşlisiyle, endeksle ve arkadaşlarınla yarış; sıralama gerçek fiyatlarla kendiliğinden değişir.</p></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Yapay Zekâyı Yen</h1><p>BIST 30'dan beş hisse seç. Yapay zekânın beşlisiyle, endeksle ve arkadaşlarınla yarış; sıralama gerçek fiyatlarla kendiliğinden değişir.</p></div></div></div></header>
+  <div class="kap icerik">
   <div id="davet"></div>
   <div class="ikili"><div class="kart" id="tablo-yaris"></div><form class="kart" id="yaris-form"></form></div>
+  </div>
 </article>
 
 <article class="sayfa" data-sayfa="nasil" hidden>
-  <div class="sayfa-bas"><h1>Nasıl Çalışır?</h1><p>Her cuma borsa kapandıktan sonra aynı dört adım kendiliğinden çalışır. Fiyatlar ise borsa açıkken gün boyu yenilenir.</p></div>
+  <header class="sayfa-bas"><div class="kap"><div class="sayfa-ad"><div><h1>Nasıl Çalışır?</h1><p>Her cuma borsa kapandıktan sonra aynı dört adım kendiliğinden çalışır. Fiyatlar ise borsa açıkken gün boyu yenilenir.</p></div></div></div></header>
+  <div class="kap icerik">
   <ol class="adimlar">
     <li><h3>Veriyi toplar</h3><p>30 hissenin fiyatlarına, dolara, petrole ve borsa endeksine bakar. Fiyatlardan 51 teknik gösterge hesaplar.</p></li>
     <li data-panel="0"><h3>İki ayrı yöntemle tahmin eder</h3><p>Biri istatistik (ARIMA ve Black-Litterman), diğeri derin öğrenme (LSTM). İkisinin görüşü birleştirilir.</p></li>
@@ -159,27 +160,32 @@
     <li data-panel="1" hidden><h3>Portföyü kurar</h3><p>Sıralamadaki ilk 8 hisseyi alır, binlerce farklı dağılımı dener ve beklenen getiri ile riski en iyi dengeleyeni seçer.</p></li>
     <li><h3>Kendini ölçer</h3><p>Beş iş günü sonra gerçek fiyatlara bakar ve sonucu karneye yazar, tutsa da tutmasa da.</p></li>
   </ol>
-  <section class="bolum" data-panel="1" hidden><div class="bolum-bas"><h2>Ne kadar güvenmeli?</h2></div>
+  <section class="bolum yanli" data-panel="1" hidden><div class="bolum-bas"><h2>Ne kadar güvenmeli?</h2></div>
     <div class="metin">
       <p>Bir haftada borsanın yönünü kimse güvenilir biçimde bilemez. Sistem bu yüzden hangi hissenin diğerlerinden iyi gideceğini bulmaya çalışır.</p>
       <p>Model geliştirilirken hiç bakılmayan 2024-2026 verisinde, sıralama modelinin en beğendiği 8 hisse 30 hissenin ortalamasını haftada ortalama 0,2 puan geçti. Bu küçük bir fark: alım satım masrafı çoğunu silebilir, şans payı da dışlanamaz.</p>
     </div></section>
-  <section class="bolum"><div class="bolum-bas"><h2>Risk bildirimi</h2></div>
+  <section class="bolum yanli"><div class="bolum-bas"><h2>Risk bildirimi</h2></div>
     <div class="metin">
       <p>Bu sitedeki tahminler, portföyler ve analizler yatırım danışmanlığı değildir. Genel bilgidir; senin mali durumuna ya da risk tercihine göre hazırlanmaz.</p>
       <p>Tahminler geçmiş verilerden üretilir ve yanılabilir. Yükseliş beklenen bir hisse düşebilir, paranın bir kısmını ya da tamamını kaybedebilirsin. Geçmiş sonuçlar gelecek için güvence vermez.</p>
       <p>Fiyatlar üçüncü taraf kaynaktan alınır; gecikmeli ya da eksik olabilir. Alım satım masrafı ve vergi hesaplara katılmaz.</p>
       <p>Site üyelik istemez, kişisel veri toplamaz. Yarışmaya eklediğin portföyler yalnızca kendi tarayıcında durur.</p>
     </div></section>
+  </div>
 </article>
 </main>
 
-<footer>
-  <p class="uyari"><strong>Yatırım tavsiyesi değildir.</strong> Bir bitirme tezinin sonuçlarını gösterir. <a href="#/nasil">Risk bildirimi</a></p>
-  <p class="alt-bag"><span>PortföyOptim · Enes Karaca</span><a href="https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu">GitHub</a><a id="kosu" hidden>Son tahmin çalışması</a></p>
-  <p class="alt-not" id="alt-not"></p>
-</footer>
-</div>
+<footer class="koyu"><div class="kap">
+  <div class="alt-izgara">
+    <div class="alt-firma"><a href="https://karacacode.com/tr"><img src="karacacode-koyu.svg" alt="KaracaCode" width="571" height="132"></a><p>PortföyOptim, özel yazılımlar geliştiren KaracaCode’un ürünüdür.</p></div>
+    <nav aria-label="Yapay zekâ sayfaları"><h2>Yapay zekâ</h2><a href="#/tahminler">Hisse Tahminleri</a><a href="#/bulten">Haftalık Bülten</a><a href="#/karne">Başarı Karnesi</a></nav>
+    <nav aria-label="Araç sayfaları"><h2>Araçlar</h2><a href="#/robot">Portföy Robotu</a><a href="#/halka-arz">Halka Arz Tavan Analizi</a><a href="#/yarisma">Yapay Zekâyı Yen</a></nav>
+    <nav aria-label="Kaynaklar"><h2>Kaynaklar</h2><a href="#/nasil">Nasıl Çalışır?</a><a href="https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu">Kaynak kodu</a><a href="https://karacacode.com/tr/iletisim">İletişim</a><a id="kosu" hidden>Son tahmin çalışması</a></nav>
+  </div>
+  <p class="uyari"><strong>Yatırım tavsiyesi değildir.</strong> Tahminler yanılabilir; geçmiş sonuçlar gelecek için güvence vermez. <a href="#/nasil">Risk bildirimi</a></p>
+  <div class="alt-son"><p id="alt-not"></p><p>© KaracaCode · Geliştiren: Enes Karaca</p></div>
+</div></footer>
 
 <dialog id="detay" aria-labelledby="detay-ad"><div id="detay-ic"></div></dialog>
 <div id="ipucu" class="ipucu" role="status" hidden></div>
