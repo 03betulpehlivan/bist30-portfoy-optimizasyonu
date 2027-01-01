@@ -123,19 +123,19 @@ def report(public=False):
                [note, summary, "Haftalık %95 VaR "+pct(portfolio["var_95"])], headers, values)
     sections = [previous, current]
     OUT.mkdir(exist_ok=True)
-    body = '<div style="font:14px Arial;color:#153451;max-width:680px">'
+    body = '<div style="font:14px Arial;color:#1c2325;max-width:680px">'
     body += f'<h2>{title}</h2>'
     plain = [title]
     for heading, notes, columns, data in sections:
         plain.extend(["",heading,*notes])
-        body += f'<h3 style="color:#08776b">{heading}</h3>'
+        body += f'<h3 style="color:#00785c">{heading}</h3>'
         body += "".join(f"<p>{html.escape(line)}</p>" for line in notes)
         if not data:
             continue
         body += '<table width="100%" cellpadding="6" style="font-size:13px">'
         for i,row in enumerate([columns]+[display(r) for r in data]):
             plain.append(" | ".join(row))
-            style = "background:#143556;color:white" if not i else "background:#eef6fa" if i%2 else ""
+            style = "background:#131819;color:white" if not i else "background:#edf9f5" if i%2 else ""
             body += f'<tr style="{style}">' + "".join(f"<td>{html.escape(x)}</td>" for x in row) + "</tr>"
         body += "</table>"
     body += '<p><a href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">Sitede ayrıntıları gör</a></p></div>'
@@ -148,7 +148,7 @@ def report(public=False):
 def attachments(sections,title):
     import xlsxwriter
     with xlsxwriter.Workbook(str(OUT/"BIST30.xlsx"), {"strings_to_formulas":False,"strings_to_urls":False}) as book:
-        head = book.add_format({"bold":True,"bg_color":"#D9EAF4"})
+        head = book.add_format({"bold":True,"bg_color":"#D3F5EA"})
         percent = book.add_format({"num_format":"0.00%"})
         points = book.add_format({"num_format":"0.00"})
         for heading, notes, columns, data in sections:
@@ -176,7 +176,7 @@ def attachments(sections,title):
     pdf = Canvas(str(OUT/"BIST30.pdf"), pagesize=(595,842))
     pdf.setTitle(title)
     for heading, notes, columns, data in sections:
-        pdf.setFillColorRGB(.07,.19,.32)
+        pdf.setFillColorRGB(.075,.094,.098)
         pdf.setFont("Report",18)
         pdf.drawString(32,796,"BIST30  /  "+heading)
         pdf.setFont("Report",10)
@@ -185,9 +185,9 @@ def attachments(sections,title):
         positions = [40,122,216,320,467] if len(columns)==5 else [40,145,280,430]
         for i,row in enumerate([columns]+[display(r) for r in data]):
             y = 681-i*min(20,630/max(1,len(data)))
-            pdf.setFillColorRGB(*((.07,.19,.32) if not i else (.93,.96,.98) if i%2 else (1,1,1)))
+            pdf.setFillColorRGB(*((.075,.094,.098) if not i else (.93,.976,.96) if i%2 else (1,1,1)))
             pdf.rect(30,y-5,535,19,fill=1,stroke=0)
-            pdf.setFillColorRGB(*((1,1,1) if not i else (.07,.19,.32)))
+            pdf.setFillColorRGB(*((1,1,1) if not i else (.075,.094,.098)))
             for x,text in zip(positions,row):
                 pdf.drawString(x,y,text)
         pdf.showPage()
