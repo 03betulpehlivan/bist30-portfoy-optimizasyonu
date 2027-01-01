@@ -12,8 +12,25 @@ warnings.filterwarnings('ignore')
 
 from config import DB_PATH as DB_NAME, BIST30
 from utils.dates import add_business_days
+from utils.last_price import last_price_since
 
 DEBUG = False
+
+# Hedef gün uzun bir bayrama denk gelirse ilk işlem günü bir haftadan geç olabilir
+PRICE_WINDOW_DAYS = 15
+# Bu kadar yeni hedeflerde kapanış henüz yayınlanmamış olabilir: eksikse tahmin edilmez, beklenir
+RECENT_DAYS = 4
+
+
+def _index_end_price(index_prices, index_dates, target_date):
+    """Endeksin hedef gündeki (kapalıysa sonraki ilk işlem günündeki) kapanışı; henüz yoksa None."""
+    after = index_prices[index_dates.values >= target_date].dropna()
+    after = after[after > 0]
+    if len(after) > 0:
+        return float(after.iloc[0])
+    if target_date >= datetime.now().date() - timedelta(days=RECENT_DAYS):
+        return last_price_since(yf, 'XU030.IS', target_date)
+    return None
 
 def setup_portfolio_performance_table():
     """Portföy performans tablosunu oluşturur"""
@@ -278,7 +295,7 @@ def calculate_portfolio_actual(forecast_date, horizon_days, weights_dict):
         
         # Fiyat verilerini çek
         start = (forecast_date - timedelta(days=5)).strftime('%Y-%m-%d')
-        end = (target_date + timedelta(days=5)).strftime('%Y-%m-%d')
+        end = (target_date + timedelta(days=PRICE_WINDOW_DAYS)).strftime('%Y-%m-%d')
         
         if DEBUG:
             print(f"[Actual] Tahmin: {forecast_date}, Hedef: {target_date}, Veri aralığı: {start} - {end}")
@@ -345,17 +362,13 @@ def calculate_portfolio_actual(forecast_date, horizon_days, weights_dict):
                         val = float(fut_valid.iloc[0])
                 
                 # Eğer bulunamadıysa (örneğin Cuma kapanışı yfinance daily barda NaN ise), fast_info'ya bak
-                if val is None and target_date >= today_date - timedelta(days=4):
-                    try:
-                        tk = yf.Ticker(ticker)
-                        fi = getattr(tk, 'fast_info', None)
-                        if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']) and float(fi['lastPrice']) > 0:
-                            val = float(fi['lastPrice'])
-                    except Exception:
-                        pass
+                # Hedef gün tatilse son fiyat önceki güne aittir; o zaman None döner ve sonuç beklenir
+                recent = target_date >= today_date - timedelta(days=RECENT_DAYS)
+                if val is None and recent:
+                    val = last_price_since(yf, ticker, target_date)
                 
                 # Fallback: ffill yapılmış tablodan al
-                if val is None:
+                if val is None and not recent:
                     if target_ts in prices.index and not pd.isna(prices.loc[target_ts, ticker]) and float(prices.loc[target_ts, ticker]) > 0:
                         val = float(prices.loc[target_ts, ticker])
                     elif len(prices[prices.index >= target_ts]) > 0:
@@ -432,7 +445,7 @@ def get_portfolio_actual_breakdown(forecast_date, horizon_days, weights_dict):
             forecast_date_obj = pd.to_datetime(forecast_date_obj).date()
         target_date = add_business_days(forecast_date_obj, horizon_days)
         start = (pd.Timestamp(forecast_date_obj) - timedelta(days=5)).strftime('%Y-%m-%d')
-        end = (target_date + timedelta(days=5)).strftime('%Y-%m-%d')
+        end = (target_date + timedelta(days=PRICE_WINDOW_DAYS)).strftime('%Y-%m-%d')
         tickers = list(weights_dict.keys())
         prices = yf.download(tickers, start=start, end=end, progress=False)['Close']
         if prices.empty or len(prices) < 2:
@@ -471,15 +484,9 @@ def get_portfolio_actual_breakdown(forecast_date, horizon_days, weights_dict):
                     if len(fut_v) > 0 and float(fut_v.iloc[0]) > 0:
                         val = float(fut_v.iloc[0])
                         dt = fut_v.index[0]
-                if val is None and target_date >= today_date - timedelta(days=4):
-                    try:
-                        tk = yf.Ticker(t)
-                        fi = getattr(tk, 'fast_info', None)
-                        if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']) and float(fi['lastPrice']) > 0:
-                            val = float(fi['lastPrice'])
-                            dt = target_ts
-                    except Exception:
-                        pass
+                if val is None and target_date >= today_date - timedelta(days=RECENT_DAYS):
+                    val = last_price_since(yf, t, target_date)
+                    dt = target_ts if val is not None else None
                 end_prices[t] = val
                 end_dates[t] = dt
         total_ret = 0.0
@@ -671,7 +678,7 @@ def backfill_portfolio_performance(lookback_days=30):
             benchmark_return = None
             try:
                 start = (forecast_date - timedelta(days=5)).strftime('%Y-%m-%d')
-                end = (target_date + timedelta(days=5)).strftime('%Y-%m-%d')
+                end = (target_date + timedelta(days=PRICE_WINDOW_DAYS)).strftime('%Y-%m-%d')
                 index_prices = yf.download('XU030.IS', start=start, end=end, progress=False)['Close']
                 if index_prices is None or (hasattr(index_prices, 'empty') and index_prices.empty):
                     index_prices = pd.Series(dtype=float)
@@ -692,31 +699,9 @@ def backfill_portfolio_performance(lookback_days=30):
                     else:
                         start_idx = index_prices.iloc[np.where(start_mask)[0][-1]]
                     # Bitis: target_date veya sonrasi ilk is gunu
-                    end_mask = index_dates.values >= target_date
-                    if not end_mask.any():
-                        if target_date >= datetime.now().date() - timedelta(days=4):
-                            try:
-                                tk = yf.Ticker('XU030.IS')
-                                fi = getattr(tk, 'fast_info', None)
-                                if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']):
-                                    end_idx = float(fi['lastPrice'])
-                                else:
-                                    end_idx = index_prices.iloc[-1]
-                            except Exception:
-                                end_idx = index_prices.iloc[-1]
-                        else:
-                            end_idx = index_prices.iloc[-1]
-                    else:
-                        end_idx = index_prices.iloc[np.where(end_mask)[0][0]]
-                    
-                    if pd.isna(end_idx) or end_idx <= 0:
-                        try:
-                            tk = yf.Ticker('XU030.IS')
-                            fi = getattr(tk, 'fast_info', None)
-                            if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']):
-                                end_idx = float(fi['lastPrice'])
-                        except Exception:
-                            pass
+                    end_idx = _index_end_price(index_prices, index_dates, target_date)
+                    if end_idx is None:
+                        raise ValueError("endeksin hedef gün kapanışı henüz yok")
 
                     benchmark_return = float((end_idx / start_idx) - 1)
                     if DEBUG:
@@ -726,6 +711,11 @@ def backfill_portfolio_performance(lookback_days=30):
                     print(f"[Backfill] Benchmark hesaplanamadı: {e}")
                 pass
             
+            # Endeks sonucu henüz yoksa hafta yarım yazılmaz; bir sonraki çalışmada ikisi birlikte yazılır
+            if benchmark_return is None and target_date >= today - timedelta(days=RECENT_DAYS):
+                print(f"[Backfill] Bekliyor: {forecast_date} (BIST30 kapanisi henuz yok)")
+                continue
+
             # Güncelle - ORİJİNAL timestamp ile (kayıt eşleşmesi için)
             save_portfolio_forecast(
                 forecast_timestamp, horizon, predicted, 
@@ -754,7 +744,7 @@ def get_benchmark_return(forecast_date, target_date, max_retries=3):
         if hasattr(target_date, 'date'):
             target_date = target_date.date()
         start = (pd.Timestamp(forecast_date) - timedelta(days=5)).strftime('%Y-%m-%d')
-        end = (pd.Timestamp(target_date) + timedelta(days=5)).strftime('%Y-%m-%d')
+        end = (pd.Timestamp(target_date) + timedelta(days=PRICE_WINDOW_DAYS)).strftime('%Y-%m-%d')
         index_prices = None
         for attempt in range(max_retries):
             try:
@@ -781,31 +771,9 @@ def get_benchmark_return(forecast_date, target_date, max_retries=3):
             start_idx = index_prices.iloc[0]
         else:
             start_idx = index_prices.iloc[np.where(start_mask)[0][-1]]
-        end_mask = index_dates.values >= target_date
-        if not end_mask.any():
-            if target_date >= datetime.now().date() - timedelta(days=4):
-                try:
-                    tk = yf.Ticker('XU030.IS')
-                    fi = getattr(tk, 'fast_info', None)
-                    if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']):
-                        end_idx = float(fi['lastPrice'])
-                    else:
-                        end_idx = index_prices.iloc[-1]
-                except Exception:
-                    end_idx = index_prices.iloc[-1]
-            else:
-                end_idx = index_prices.iloc[-1]
-        else:
-            end_idx = index_prices.iloc[np.where(end_mask)[0][0]]
-
-        if pd.isna(end_idx) or end_idx <= 0:
-            try:
-                tk = yf.Ticker('XU030.IS')
-                fi = getattr(tk, 'fast_info', None)
-                if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']):
-                    end_idx = float(fi['lastPrice'])
-            except Exception:
-                pass
+        end_idx = _index_end_price(index_prices, index_dates, target_date)
+        if end_idx is None:
+            return None
 
         return float((end_idx / start_idx) - 1)
     except Exception:

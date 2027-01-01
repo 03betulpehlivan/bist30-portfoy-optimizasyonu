@@ -13,6 +13,7 @@ warnings.filterwarnings('ignore')
 
 from config import DB_PATH as DB_NAME
 from utils.dates import add_business_days
+from utils.last_price import last_price_since
 from db.schema import ensure_tahminler_schema
 
 def setup_performance_tables():
@@ -223,13 +224,8 @@ def backfill_actuals_for_ticker(ticker, horizon_days=5, lookback_days=30):
                         if len(future_prices) > 0 and float(future_prices.iloc[0]) > 0:
                             end_price = float(future_prices.iloc[0])
                         elif target_date >= today - timedelta(days=4):
-                            try:
-                                tk = yf.Ticker(ticker)
-                                fi = getattr(tk, 'fast_info', None)
-                                if fi and 'lastPrice' in fi and fi['lastPrice'] and not pd.isna(fi['lastPrice']) and float(fi['lastPrice']) > 0:
-                                    end_price = float(fi['lastPrice'])
-                            except Exception:
-                                pass
+                            # Kapanış henüz gelmemiş olabilir; hedef gün tatilse None döner ve sonuç beklenir
+                            end_price = last_price_since(yf, ticker, target_date)
                     
                     if end_price is None or pd.isna(end_price) or end_price <= 0:
                         continue
