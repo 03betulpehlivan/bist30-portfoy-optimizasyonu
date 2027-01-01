@@ -32,7 +32,8 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Aylik hesap (30 hisse x 4 vade) tek basina yarim saati bulabilir; haftalik tahmin yarida kesilmesin
+    timeout-minutes: 180
     env:
       TZ: Europe/Istanbul
       PYTHONIOENCODING: utf-8
