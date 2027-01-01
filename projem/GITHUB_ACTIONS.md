@@ -45,6 +45,11 @@ Notlar:
 - Türkiye yıl boyu UTC+3 olduğundan cron saati sabittir. Borsa 18:00'de kapanır.
 - GitHub zamanlanmış işleri yoğunlukta birkaç dakika (bazen daha fazla) geciktirebilir.
 - "Ayın son Cuması" İstanbul tarihine göre hesaplanır (`market_data.is_last_friday_of_month`).
+  GitHub işi gece yarısından sonra başlatırsa Cumartesi, bir önceki Cuma sayılır. Son aylık hesap
+  35 günden eskiyse (bir ay atlanmışsa) ilk haftalık çalışmada kendiliğinden telafi edilir
+  (`run_market_jobs.monthly_due`).
+- Haftalık iş, panel sıralama modeli için ~125 hissenin fiyatını ayrıca indirir. İndirme başarısız
+  olursa iş durmaz; tahmin ARIMA+BL+LSTM yoluyla üretilir ve günlükte `Panel modeli` uyarısı görünür.
 - Zamanlanmış iş akışları **yalnızca varsayılan dalda (master)** çalışır: dosya master'a
   birleştirilmeden zamanlama devreye girmez.
 - Herkese açık depolarda 60 gün boyunca hiç commit olmazsa GitHub zamanlanmış iş

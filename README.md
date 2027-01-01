@@ -1,5 +1,12 @@
 # PortföyOptim — BIST 30 ML Destekli Portföy Optimizasyonu
 
+[![tests](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/tests.yml/badge.svg)](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/tests.yml)
+[![CI/CD](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu/actions/workflows/ci-cd.yml)
+
+**Canlı site:** https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/
+
+**Geliştirenler:** [Enes Karaca](https://github.com/EnesKaraca44) · [Betül Pehlivan](https://github.com/03betulpehlivan)
+
 Modern Portföy Teorisi (MPT), Black-Litterman dengeleme, ARIMA zaman serisi modelleri ve LSTM derin öğrenmeyi bir araya getirerek BIST 30 hisseleri için getiri/risk tahmini ve optimal portföy önerisi sunan Flask tabanlı web uygulaması.
 
 > **Not:** Uygulama kaynak kodu `projem/` klasöründedir. Veritabanı (`mpt_veritabani.db`), eğitilmiş LSTM modelleri (`lstm_models/`) ve yedekler (`backups/`) depo kökünde tutulur. LSTM modelleri depoya dahildir; veritabanı ve yedekler git'e girmez (`.gitignore`). Konumlar ortam değişkenleriyle değiştirilebilir (`MPT_DB_PATH`, `LSTM_MODELS_DIR`, `BACKUP_DIR`).
@@ -33,7 +40,8 @@ PortföyOptim, tek bir platformda şu işlevleri birleştirir:
 | Alan | Açıklama |
 |------|----------|
 | **Uzun vade tahmin** | Her BIST 30 hissesi için 1, 3, 6 ve 12 aylık dönem getirisi (ARIMA + Black-Litterman + LSTM ensemble) |
-| **Haftalık tahmin** | 5 iş günlük ufuk; yükseliş olasılığı, dinamik stop-loss, bias düzeltmesi |
+| **Haftalık tahmin** | 5 iş günlük ufuk; ARIMA + BL + LSTM sonucu, hisseleri birbirine göre sıralayan panel modeliyle birleştirilir; yükseliş olasılığı, dinamik stop-loss |
+| **Canlı site** | GitHub Pages; tahminler, bülten, karne, portföy robotu, halka arz analizi ve yarışma. Fiyatlar borsa açıkken yaklaşık yarım saatte bir yenilenir, sunucu gerekmez (`pages/`) |
 | **Bileşen model takibi** | ARIMA, BL ve LSTM tahminleri ayrı ayrı saklanır; gerçekleşen getirilere göre hisse bazlı dinamik ensemble ağırlıkları hesaplanır |
 | **Portföy optimizasyonu** | Monte Carlo simülasyonu ile risk profiline göre (düşük/orta/yüksek) optimal ağırlıklar |
 | **Performans takibi** | Bireysel hisse ve portföy seviyesinde tahmin doğruluğu; benchmark karşılaştırması |
@@ -146,6 +154,9 @@ Model etiketi: `ARIMA+BL` veya `ARIMA+BL+LSTM`.
 
 - **Ufuk:** 5 iş günü (Pazartesi–Cuma)
 - **Ek çıktılar:** `prob_up` (yükseliş olasılığı), `stop_loss`, `bias_correction`, portföy VaR95
+- **Panel sıralama modeli** (`forecasting/panel_ranker.py`): bir haftalık hareketin çoğu piyasanın tamamından gelir ve yönü güvenilir biçimde bilinemez; ölçülebilen bilgi hisselerin birbirine göre sırasındadır. Model her çalışmada ~125 BIST hissesinin 2010'dan bugüne verisiyle eğitilir (Ridge + gradyan artırmalı ağaç + extra trees). Yayınlanan tahmin = endeksin uzun dönem haftalık ortalaması + sıraya göre fark; sıra %70 panel, %30 ARIMA/BL/LSTM. Etikete `+Panel` eklenir, önceki yöntemin tahmini `ham_tahmini_getiri` kolonunda kalır.
+- **Portföy:** panel devredeyken yalnızca ilk 8 hisse optimizasyona girer.
+- **Geri dönüş:** panel verisi indirilemezse veya kontrollerden geçmezse tahmin eski yoldan (hata düzeltmesi dahil) üretilir. Tamamen kapatmak için `USE_PANEL_RANKER=0`.
 - **Kayıt:** `tahminler` tablosu; duplicate gün kontrolü yapılır. Yayınlanan ensemble tahminin yanında bileşen tahminleri de saklanır (`arima_tahmini_getiri`, `bl_tahmini_getiri`, `lstm_tahmini_getiri`).
 - **Otomasyon:** GitHub Actions (her Cuma 19:30 TR; bkz. [Otomatik Tahminler](#otomatik-tahminler-github-actions)). Yerel alternatif (isteğe bağlı): `projem/run_weekly_forecast.bat` (Windows Görev Zamanlayıcı) veya `projem/run_weekly_forecast.sh` (Linux cron / Docker); ikisi de önce veritabanı yedeği alır. Actions kullanılıyorsa yerel görevi kapatın (çift çalışmayı önlemek için).
 
@@ -360,6 +371,7 @@ Uygulama: **http://127.0.0.1:5000**
 | `check_macro_live.py` | Makro açık/kapalı kısa karşılaştırma (canlı veri) |
 | `model_performance_report.py` | Hisse bazlı model (ARIMA/LSTM/ensemble) performans raporu |
 | `calibrate_probability.py` | Yükseliş olasılığı kalibrasyonu (Brier skoru) |
+| `run_panel_backtest.py` | Panel sıralama modelinin yıl yıl ileri yürüyen ölçümü |
 | `run_bias_backtest.py` | Ham vs bias-düzeltilmiş tahmin backtest'i |
 | `run_macro_backtest_report.py`, `compare_macro_forecasts.py` | Makro feature backtest / karşılaştırma |
 | `run_ipo_backtest.py`, `verify_ipo_ceiling_days.py`, `ipo_manual_verification.py` | IPO modeli backtest ve veri doğrulama |
@@ -425,7 +437,7 @@ projem24032026/
     │   ├── legal.py             # /kvkk, /kullanim-kosullari, /risk-bildirimi
     │   └── views.py             # geriye uyumluluk (yalnızca yeniden dışa aktarım)
     ├── portfolio/optimizer.py   # Monte Carlo optimizasyon
-    ├── forecasting/             # arima, black_litterman, garch, batch/weekly pipeline, risk_metrics, prices
+    ├── forecasting/             # arima, black_litterman, garch, batch/weekly pipeline, panel_ranker, risk_metrics, prices
     ├── db/                      # schema.py, repository.py, migrate_legacy.py
     ├── services/                # charts.py (Plotly), helpers.py, mailer.py (SMTP)
     ├── utils/dates.py
@@ -472,6 +484,7 @@ Ana veritabanı: `mpt_veritabani.db` (repo kökü; `MPT_DB_PATH` ile değiştiri
 | Ayar | Varsayılan | Açıklama |
 |------|------------|----------|
 | `USE_LSTM` | `True` | LSTM ensemble aktif |
+| `USE_PANEL_RANKER` | `1` (ortam değişkeni) | Haftalık tahminde panel sıralama modeli |
 | `USE_MACRO_FEATURES` | `True` | Makro exog + rejim overlay |
 | `USE_EVDS_INTEREST` | `True` | TCMB politika faizi |
 | `ANNUAL_ARIMA_CLIP_MAX` | `0.80` | Yıllık tahmin üst/alt sınırı (±%80) |
@@ -515,6 +528,19 @@ MPT_TEST_DB_SOURCE=none python -m unittest discover -p "test_*.py"
 ---
 
 ## Backtest Sonuçları
+
+### Haftalık panel sıralama modeli
+
+Her yıl yalnızca önceki yılların verisiyle eğitilen modelle ölçülmüştür (`python scripts/run_panel_backtest.py`).
+
+| Dönem | Hafta | Sıralama korelasyonu (IC) | İlk 8 hisse − 30 hisse ortalaması |
+|-------|-------|---------------------------|-----------------------------------|
+| 2014–2023 (model bu dönemde seçildi) | 499 | +0.049 (t = 4.8) | +%0.22 / hafta (t = 3.2) |
+| 2024–2026 (model seçilirken bakılmadı) | 149 | +0.031 (t = 1.5) | +%0.21 / hafta (t = 1.5) |
+
+Okurken dikkat: işlem maliyeti dahil değildir ve listenin yarıya yakını her hafta değiştiği için maliyet bu farkın çoğunu silebilir. 2024–2026 sonucu tek başına istatistiksel olarak kesin değildir. Bugünkü BIST 30 listesi geçmişe uygulandığından endekse göre değil, aynı 30 hissenin ortalamasına göre karşılaştırılır. Tek tek hisselerin haftalık yönünü bilmekte "hepsi yükselir" demeye karşı bir üstünlük yoktur (yaklaşık %52–54).
+
+### Uzun vade modeli
 
 **Test dönemi:** Aralık 2024 – Aralık 2025 (1 yıl)
 
