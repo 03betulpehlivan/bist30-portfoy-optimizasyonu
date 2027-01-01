@@ -31,6 +31,7 @@ permissions:
 
 jobs:
   run:
+    if: github.repository_owner == 'EnesKaraca44'     # fork'larda calismaz
     runs-on: ubuntu-latest
     # Aylik hesap (30 hisse x 4 vade) tek basina yarim saati bulabilir; haftalik tahmin yarida kesilmesin
     timeout-minutes: 180

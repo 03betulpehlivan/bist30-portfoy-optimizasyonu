@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ !github.event.repository.fork }}     # site yalnizca ana depodan yayinlanir
+    if: github.repository_owner == 'EnesKaraca44'     # fork'larda calismaz
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
