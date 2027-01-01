@@ -39,7 +39,7 @@
   function bulut(kutu, nokta, isaret) {
     const W = Math.max(280, kutu.clientWidth), H = 300, sol = 50, alt = 46, ust = 12, sag = 14, x = nokta.map((n) => n[0]).concat(isaret.map((i) => i.risk)), y = nokta.map((n) => n[1]).concat(isaret.map((i) => i.getiri)), ar = (d) => { const a = Math.min(...d), b = Math.max(...d), p = (b - a) * .07 || .01; return [a - p, b + p]; }, [x0, x1] = ar(x), [y0, y1] = ar(y), X = (v) => sol + (v - x0) / (x1 - x0) * (W - sol - sag), Y = (v) => ust + (1 - (v - y0) / (y1 - y0)) * (H - ust - alt), b = (v, a) => `%${para(v * 100, a < .01 ? 1 : 0)}`;
     const yb = basamak(y0, y1), xb = basamak(x0, x1, W < 480 ? 3 : 6); let g = yb.map((v) => `<line x1="${sol}" x2="${W - sag}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--izgara)"/><text x="${sol - 9}" y="${Y(v) + 4}" text-anchor="end">${b(v, yb[1] - yb[0])}</text>`).join('') + xb.map((v) => `<text x="${X(v)}" y="${H - 26}" text-anchor="middle">${b(v, xb[1] - xb[0])}</text>`).join('');
-    g += `<text x="${(W + sol) / 2}" y="${H - 6}" text-anchor="middle">Dalgalanma (risk)</text><path d="${nokta.map((n) => `M${X(n[0]).toFixed(1)} ${Y(n[1]).toFixed(1)}h0`).join('')}" stroke="var(--veri)" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>`;
+    g += `<text x="${(W + sol) / 2}" y="${H - 6}" text-anchor="middle">Dalgalanma (risk)</text><path d="${nokta.map((n) => `M${X(n[0]).toFixed(1)} ${Y(n[1]).toFixed(1)}h0`).join('')}" stroke="var(--veri-2)" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>`;
     for (const i of isaret) g += `<circle cx="${X(i.risk)}" cy="${Y(i.getiri)}" r="7" fill="${i.renk}" stroke="var(--kart)" stroke-width="2.500" tabindex="0" data-ip="<b>${i.ad}</b><br>Beklenen ${yuzde(i.getiri)}<br>Dalgalanma %${para(i.risk * 100, 1)}"/>`;
     kutu.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Denenen portföylerin risk ve beklenen getirisi">${g}</svg>`;
   }
@@ -61,7 +61,7 @@
     if (is === 'yz') {
       const p = s.secilen, g = s.gecmis, a = g.portfoy.at(-1), b = g.ortalama.at(-1), rj = { bull: 'Piyasa yükseliş eğiliminde olduğu için robot getiriyi öne aldı.', bear: 'Piyasa düşüş eğiliminde olduğu için robot daha temkinli davrandı.', sideways: 'Piyasa net bir yön göstermediği için robot getiri ile riski dengeledi.' }[V.piyasa.rejim.rejim];
       kutu.innerHTML = `<div class="kart"><h3>${R.adet === 30 ? '30 hisselik' : `${R.adet} hisselik`}, ${PROFIL[R.profil][0].toLocaleLowerCase('tr')} riskli portföyün</h3>
-        ${ozet([[`${ay} ayda beklenen`, yuzde(p.getiri), yon(p.getiri)], ['Artıda bitme olasılığı', `%${para(s.olasilik * 100)}`], ['Dalgalanma', `%${para(p.risk * 100, 1)}`], ['Sharpe oranı', oran(p.sharpe)]])}
+        ${ozet([[`${ay} ayda beklenen`, yuzde(p.getiri)], ['Artıda bitme olasılığı', `%${para(s.olasilik * 100)}`], ['Dalgalanma', `%${para(p.risk * 100, 1)}`], ['Sharpe oranı', oran(p.sharpe)]])}
         ${paylar(s.kod, p.w, T)}${faizNotu(p, ay)}
         <div class="alt-dugme"><button type="button" class="dugme ana" id="robot-kaydet">Yarışmaya ekle</button><span>Kaydet, gerçek fiyatlarla nasıl gittiğini izle.</span></div>
         <p class="dipnot">${rj} ${V.uzun_vade_guncelleme ? `Beklentiler ${gunAyYil(V.uzun_vade_guncelleme)} tarihli tahminlerden geliyor.` : ''}</p></div>

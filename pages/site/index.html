@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081629">
+<meta name="theme-color" content="#0e1213">
 <title>PortföyOptim · BIST 30 için yapay zekâ destekli portföy</title>
 <meta name="description" content="BIST 30 hisseleri için her hafta yenilenen yapay zekâ tahminleri, portföy robotu, halka arz tavan analizi ve açık başarı karnesi.">
 <link rel="canonical" href="https://eneskaraca44.github.io/bist30-portfoy-optimizasyonu/">
@@ -19,10 +19,10 @@
 <meta property="og:image:alt" content="PortföyOptim: BIST 30 için her hafta yenilenen yapay zekâ tahminleri">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="simge.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1213'/%3E%3Cg transform='translate(7.500 5.600) scale(.0709)'%3E%3Cpath fill='%2300f5ba' d='M0 0H139A101 101 0 0 1 139 202H86V294H0Z'/%3E%3Cpath d='M33 164L100 113L141 148L250 46' fill='none' stroke='%230e1213' stroke-width='22'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
@@ -31,14 +31,16 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-asagi" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <mask id="logo-cizgi"><path fill="#fff" d="M0 0H240V294H0Z"/><path d="M33 164L100 113L141 148L250 46" fill="none" stroke="#000" stroke-width="15"/></mask>
+  <symbol id="i-logo" viewBox="0 0 240 294"><path fill="#00f5ba" mask="url(#logo-cizgi)" d="M0 0H139A101 101 0 0 1 139 202H86V294H0Z"/></symbol>
 </defs></svg>
 
-<div class="piyasa koyu"><div class="kap">
+<div class="piyasa"><div class="kap">
   <div class="serit" aria-label="Son fiyatlar"><div class="serit-ic" id="serit"></div></div>
   <p class="durum" id="durum"><i></i><span>Veriler yükleniyor…</span></p>
 </div></div>
 <header class="tepe"><div class="kap">
-  <a class="logo" href="#/" aria-label="PortföyOptim, ana sayfa">PortföyOptim<small>Yatırım Platformu</small></a>
+  <a class="logo" href="#/" aria-label="PortföyOptim, ana sayfa"><svg aria-hidden="true"><use href="#i-logo"/></svg>PortföyOptim</a>
   <nav id="menu" aria-label="Ana menü">
     <a href="#/" data-s="ana">Ana Sayfa</a>
     <a href="#/tahminler" data-s="tahminler">Hisse Tahminleri</a>
@@ -54,14 +56,14 @@
     </div>
     <a href="#/nasil" data-s="nasil">Nasıl Çalışır?</a>
   </nav>
-  <a class="firma" href="https://karacacode.com/tr"><span>Bir KaracaCode ürünü</span><img src="karacacode-acik.svg" alt="KaracaCode" width="571" height="132"></a>
+  <a class="firma" href="https://karacacode.com/tr"><span>Bir KaracaCode ürünü</span><img src="karacacode-koyu.svg" alt="KaracaCode" width="571" height="132"></a>
   <button type="button" class="menu-ac" id="menu-ac" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg><use href="#i-menu"/></svg></button>
 </div></header>
 
 <main id="icerik" tabindex="-1">
 
 <article class="sayfa" data-sayfa="ana">
-  <section class="karsilama koyu"><div class="kap">
+  <section class="karsilama"><svg viewBox="0 0 240 294" aria-hidden="true"><defs><linearGradient id="cam-p" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#00f5ba" stop-opacity=".62"/><stop offset=".55" stop-color="#00f5ba" stop-opacity=".16"/><stop offset="1" stop-color="#00f5ba" stop-opacity=".03"/></linearGradient></defs><path fill="url(#cam-p)" stroke="#00f5ba" stroke-opacity=".35" stroke-width=".8" mask="url(#logo-cizgi)" d="M0 0H139A101 101 0 0 1 139 202H86V294H0Z"/></svg><div class="kap">
     <div><h1 id="baslik">BIST 30 bu hafta nereye?</h1><p id="giris"></p>
       <div class="dugmeler"><a class="dugme ana" href="#/robot">Kendi portföyünü oluştur</a><a class="dugme" href="#/bulten">Bu haftanın bülteni</a></div></div>
     <div class="yaris" id="yaris"></div>
@@ -176,9 +178,9 @@
 </article>
 </main>
 
-<footer class="koyu"><div class="kap">
+<footer><div class="kap">
   <div class="alt-izgara">
-    <div class="alt-firma"><a href="https://karacacode.com/tr"><img src="karacacode-koyu.svg" alt="KaracaCode" width="571" height="132"></a><p>PortföyOptim, özel yazılımlar geliştiren KaracaCode’un ürünüdür.</p></div>
+    <div class="alt-firma"><a class="logo" href="#/" aria-label="PortföyOptim, ana sayfa"><svg aria-hidden="true"><use href="#i-logo"/></svg>PortföyOptim</a><p>PortföyOptim, özel yazılımlar geliştiren KaracaCode’un ürünüdür.</p><a href="https://karacacode.com/tr"><img src="karacacode-koyu.svg" alt="KaracaCode" width="571" height="132"></a></div>
     <nav aria-label="Yapay zekâ sayfaları"><h2>Yapay zekâ</h2><a href="#/tahminler">Hisse Tahminleri</a><a href="#/bulten">Haftalık Bülten</a><a href="#/karne">Başarı Karnesi</a></nav>
     <nav aria-label="Araç sayfaları"><h2>Araçlar</h2><a href="#/robot">Portföy Robotu</a><a href="#/halka-arz">Halka Arz Tavan Analizi</a><a href="#/yarisma">Yapay Zekâyı Yen</a></nav>
     <nav aria-label="Kaynaklar"><h2>Kaynaklar</h2><a href="#/nasil">Nasıl Çalışır?</a><a href="https://github.com/EnesKaraca44/bist30-portfoy-optimizasyonu">Kaynak kodu</a><a href="https://karacacode.com/tr/iletisim">İletişim</a><a id="kosu" hidden>Son tahmin çalışması</a></nav>

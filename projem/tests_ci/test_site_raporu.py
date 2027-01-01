@@ -36,5 +36,5 @@ def test_sayfanin_gosterdigi_dosyalar_siteye_kopyalanir():
     """Bağlantı paylaşılınca çıkan görsel ve ikonlar: dosya depoda olmalı, site kurulurken de kopyalanmalı."""
     sayfa = (canli_site.KAYNAK / "index.html").read_text(encoding="utf-8")
     kurucu = YOL.read_text(encoding="utf-8")
-    for ad in ("stil.css", "hesap.js", "uygulama.js", "araclar.js", "paylas.jpg", "simge.png", "karacacode-acik.svg", "karacacode-koyu.svg"):
+    for ad in ("stil.css", "hesap.js", "uygulama.js", "araclar.js", "paylas.jpg", "simge.png", "karacacode-koyu.svg"):
         assert ad in sayfa and f'"{ad}"' in kurucu and (canli_site.KAYNAK / ad).stat().st_size > 0, ad
