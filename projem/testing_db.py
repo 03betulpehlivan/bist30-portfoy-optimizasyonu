@@ -45,6 +45,9 @@ RUN_NETWORK_TESTS = os.environ.get("RUN_NETWORK_TESTS") == "1"
 os.environ.setdefault("MARKET_SYNC_ENABLED", "0")
 os.environ.setdefault("MARKET_SYNC_RETRY_DELAY", "0")  # testlerde yeniden deneme beklemesi yok
 
+# Panel siralama modeli ~125 hisse indirir; testler eski yolu ve (acikca acarak) yeni yolu ayri dener.
+os.environ.setdefault("USE_PANEL_RANKER", "0")
+
 
 def _norm(path):
     return os.path.normcase(os.path.realpath(os.path.abspath(path)))

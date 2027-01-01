@@ -118,6 +118,7 @@ def calculate_portfolio_forecast(forecast_date, horizon_days=5, forecasts_dict=N
             return None
 
         # --- POZİTİF GETİRİ + REJİM/GÜVEN FİLTRESİ ---
+        from forecasting.panel_ranker import PANEL_MAX_TICKERS
         from forecasting.weekly_pipeline import select_tickers_for_portfolio
 
         high_conf = {
@@ -132,6 +133,10 @@ def calculate_portfolio_forecast(forecast_date, horizon_days=5, forecasts_dict=N
             market_regime=market_regime,
             min_tickers=5,
             high_confidence_tickers=high_conf if high_conf else None,
+            # Panel modeli devredeyse beklentilerin cogu pozitiftir; yalnizca ilk siradakiler alinir
+            max_tickers=PANEL_MAX_TICKERS if forecasts_dict and any(
+                isinstance(d, dict) and "Panel" in str(d.get("model")) for d in forecasts_dict.values()
+            ) else None,
         )
         valid_tickers = selected
         regime_label = (market_regime or {}).get("regime", "")

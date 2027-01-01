@@ -30,6 +30,10 @@ ENSEMBLE_ARIMA_W = 0.5
 ENSEMBLE_LSTM_W = 0.5
 USE_LSTM = True
 
+# Haftalik tahminde hisseleri birbirine gore siralayan panel modeli (forecasting/panel_ranker.py).
+# Kapatmak icin USE_PANEL_RANKER=0: haftalik tahmin eski ARIMA+BL+LSTM yoluyla uretilir.
+USE_PANEL_RANKER = os.environ.get("USE_PANEL_RANKER", "1").strip().lower() not in ("0", "false", "no", "off")
+
 # Yillik ARIMA/LSTM tahmin clip (backtest ile ayni)
 ANNUAL_ARIMA_CLIP_MAX = 0.80
 

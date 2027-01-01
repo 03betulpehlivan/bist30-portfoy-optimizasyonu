@@ -200,11 +200,16 @@ def select_tickers_for_portfolio(
     market_regime: dict | None = None,
     min_tickers: int = 5,
     high_confidence_tickers: set[str] | None = None,
+    max_tickers: int | None = None,
 ) -> list[str]:
     """
     Portföy için hisse seçimi — rejime göre getiri veya risk-ayarlı skor.
     high_confidence_tickers verilirse önce onlardan seç.
+    max_tickers verilirse (panel modeli) yalnızca beklenen getirisi en yüksek o kadar hisse seçilir.
     """
+    if max_tickers:
+        return sorted(returns_dict, key=returns_dict.get, reverse=True)[:max(max_tickers, min_tickers)]
+
     valid = list(returns_dict.keys())
     if len(valid) <= min_tickers:
         return valid

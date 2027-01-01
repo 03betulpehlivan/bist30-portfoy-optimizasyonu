@@ -84,7 +84,7 @@ def register_routes(app):
                 if forecast_count >= 5 and portfolio_count == 0:
                     print(f"[Auto-Portfolio] Hisse tahminleri var ({forecast_count}) ama portföy yok. DB'den hesaplanıyor...")
                     c_pro.execute("""
-                        SELECT ticker, tahmini_getiri, yukselis_olasiligi 
+                        SELECT ticker, tahmini_getiri, yukselis_olasiligi, model_tipi
                         FROM tahminler 
                         WHERE tahmin_tarihi >= ?
                         ORDER BY tahmin_tarihi DESC
@@ -97,7 +97,8 @@ def register_routes(app):
                             forecasts_dict[r[0]] = {
                                 'return': float(r[1]),
                                 'risk': 0.05,
-                                'prob_up': float(r[2]) if r[2] is not None else 0.5
+                                'prob_up': float(r[2]) if r[2] is not None else 0.5,
+                                'model': r[3],
                             }
                 
                     if len(forecasts_dict) >= 5:

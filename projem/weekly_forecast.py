@@ -28,7 +28,7 @@ try:
 except:
     FEATURES_AVAILABLE = False
 
-from config import DB_PATH as DB_NAME, BIST30
+from config import DB_PATH as DB_NAME, BIST30, USE_PANEL_RANKER
 
 try:
     from config import USE_MACRO_FEATURES
@@ -55,6 +55,7 @@ from forecasting.weekly_pipeline import (
     get_volatility_adjusted_clip,
 )
 from forecast_bias_correction import apply_bias_correction
+from forecasting.panel_ranker import combine_with_panel, get_panel_scores
 from forecasting.risk_metrics import calculate_dynamic_stop_loss
 
 DOWNLOAD_BATCH_SIZE = 8
@@ -186,6 +187,7 @@ def forecast_weekly_returns(use_lstm=False, force_refresh=False):
     print(f"\n[*] Black-Litterman dengeleme ({len(raw_arima)} hisse)...")
     bl_views = apply_black_litterman_weekly(raw_arima, returns, list(raw_arima.keys()))
 
+    ensemble = {}  # ticker -> (ARIMA/BL/LSTM sonucu, model etiketi, LSTM bileseni, clip)
     for ticker in BIST30:
         try:
             if ticker not in bl_views:
@@ -221,9 +223,36 @@ def forecast_weekly_returns(use_lstm=False, force_refresh=False):
 
             final_return = apply_regime_adjustment(final_return, market_regime)
             final_return = float(np.clip(final_return, -vol_clip, vol_clip))
+            ensemble[ticker] = (final_return, model_type, lstm_weekly, vol_clip)
 
-            raw_return = final_return
-            final_return, bias_correction = apply_bias_correction(ticker, raw_return)
+        except Exception as e:
+            print(f"  [-] {ticker}: Hata - {type(e).__name__}: {e}")
+            import traceback
+            traceback.print_exc()
+            continue
+
+    # Panel modeli hisseleri birbirine gore siralar; calismazsa (None) eski yol aynen surer.
+    panel_returns, panel_scores = None, {}
+    if ensemble and USE_PANEL_RANKER:
+        print("\n[*] Panel siralama modeli egitiliyor...")
+        panel = get_panel_scores(list(ensemble))
+        panel_returns = combine_with_panel({t: v[0] for t, v in ensemble.items()}, panel)
+        if panel_returns:
+            panel_scores = panel["scores"]
+            print(f"[+] Panel modeli devrede: veri {panel['as_of']}, "
+                  f"endeksin haftalik taban getirisi %{panel['drift']*100:.2f}")
+
+    for ticker, (raw_return, model_type, lstm_weekly, vol_clip) in ensemble.items():
+        try:
+            bl_return = bl_views[ticker]
+            if panel_returns:
+                # raw_return DB'de ham_tahmini_getiri olarak kalir: iki yontem canli karsilastirilabilir.
+                # Hisse bazli hata duzeltmesi uygulanmaz; son haftalarin piyasa hareketini
+                # tahmine tasiyip yon isabetini dusuruyordu (bkz. scripts/run_panel_backtest.py).
+                final_return, bias_correction = panel_returns[ticker], None
+                model_type += "+Panel"
+            else:
+                final_return, bias_correction = apply_bias_correction(ticker, raw_return)
             final_return = float(np.clip(final_return, -vol_clip, vol_clip))
 
             risk = raw_risk.get(ticker, 0.05)
@@ -243,6 +272,7 @@ def forecast_weekly_returns(use_lstm=False, force_refresh=False):
                 'lstm_return': float(lstm_weekly) if lstm_weekly is not None else None,
                 'prob_up': prob_up,
                 'stop_loss': stop_loss,
+                'panel_score': panel_scores.get(ticker),
             }
 
             bias_note = f", bias={bias_correction*100:+.2f}%" if bias_correction else ""
