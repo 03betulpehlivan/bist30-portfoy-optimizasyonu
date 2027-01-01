@@ -6,33 +6,28 @@ Son kapanış: **31 Aralık 2026** · [Canlı karne](https://eneskaraca44.github
 
 ## Bu haftanın tahmini
 
-25 Aralık 2026 kapanışından sonra yapıldı. Sonuç 31 Aralık 2026 kapanışında belli oldu.
+31 Aralık 2026 kapanışından sonra yapıldı. Sonuç 8 Ocak 2027 kapanışında belli olur.
 
-| Kapanış | Önerilen portföy | BIST 30 | Fark (puan) |
-|---|---:|---:|---:|
-| 28 Aralık 2026 | −%0,3 | −%0,2 | −0,1 |
-| 29 Aralık 2026 | +%3,8 | +%4,0 | −0,2 |
-| 30 Aralık 2026 | +%3,5 | +%4,1 | −0,5 |
-| 31 Aralık 2026 | +%6,3 | +%6,4 | −0,1 |
+Haftanın ilk kapanışı bekleniyor.
 
 | Yükseliş beklenen hisse | Beklenen | Portföydeki payı |
 |---|---:|---:|
-| TUPRS · Tüpraş | +%1,3 | %29,0 |
-| KCHOL · Koç Holding | +%1,1 | %25,6 |
-| BIMAS · BİM | +%1,1 | %33,3 |
-| TTKOM · Türk Telekom | +%0,6 | %2,0 |
-| SASA · Sasa Polyester | +%0,4 | %3,8 |
-| EREGL · Ereğli Demir Çelik | +%0,4 | %2,3 |
-| ULKER · Ülker | +%0,2 | %2,1 |
-| THYAO · Türk Hava Yolları | +%0,2 | %1,8 |
+| TUPRS · Tüpraş | +%0,7 | %29,2 |
+| BIMAS · BİM | +%0,7 | %19,3 |
+| ASELS · Aselsan | +%0,7 | %4,6 |
+| EREGL · Ereğli Demir Çelik | +%0,7 | %13,0 |
+| TAVHL · TAV Havalimanları | +%0,6 | %6,6 |
+| THYAO · Türk Hava Yolları | +%0,6 | %19,3 |
+| ISCTR · İş Bankası | +%0,6 | %2,9 |
+| GARAN · Garanti BBVA | +%0,6 | %5,0 |
 
 ## Sonuçlanan haftalar
 
-Önerilen portföy, ölçülen 23 haftanın 14 tanesinde BIST 30 endeksini geçti. Başta konan 100 TL portföyde 105,7 TL, endekste 102,5 TL oldu. Alım satım masrafı dahil değildir.
+Önerilen portföy, ölçülen 23 haftanın 15 tanesinde BIST 30 endeksini geçti. Başta konan 100 TL portföyde 105,7 TL, endekste 102,1 TL oldu. Alım satım masrafı dahil değildir.
 
 | Tahmin tarihi | Önerilen portföy | BIST 30 | Fark (puan) | Doğru yön |
 |---|---:|---:|---:|---:|
-| 26 Aralık 2026 | +%6,3 | +%6,4 | −0,1 | 8/30 |
+| 26 Aralık 2026 | +%6,3 | +%6,0 | +0,3 | 8/30 |
 | 25 Ekim 2026 | −%4,7 | −%3,3 | −1,4 | 7/30 |
 | 16 Ekim 2026 | −%8,4 | −%4,7 | −3,7 | 20/30 |
 | 11 Ekim 2026 | −%3,8 | −%3,9 | +0,1 | 14/30 |
