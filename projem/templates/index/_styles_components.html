@@ -849,4 +849,17 @@
             font-size: 0.8em;
             font-weight: 500;
         }
+        .forecast-freshness {
+            display: inline-block;
+            margin: 10px 0 16px;
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: .85em;
+            background: rgba(16,185,129,.12);
+            color: var(--success);
+        }
+        .forecast-freshness[data-stale="true"] {
+            background: rgba(245,158,11,.15);
+            color: var(--warning);
+        }
     </style>

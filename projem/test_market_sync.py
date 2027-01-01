@@ -599,6 +599,8 @@ class TestWebIntegration(MarketSyncTestBase):
         self.assertEqual(r.status_code, 200)
         page = r.get_data(as_text=True)
         self.assertIn('id="weeklyFreshnessBadge"', page)
+        self.assertIn('id="overviewFreshnessBadge"', page)
+        self.assertGreaterEqual(page.count("Tahminler: 02.01.2026 · GitHub Actions"), 2)
         self.assertIn("Tahminler: 02.01.2026 · GitHub Actions", page)
 
     def test_admin_button_access_control(self):

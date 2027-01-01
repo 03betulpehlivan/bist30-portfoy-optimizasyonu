@@ -1,0 +1,11 @@
+{% if market_data_status is defined %}
+{% set md = market_data_status() %}
+<p id="{{ badge_id }}" class="forecast-freshness" role="status"
+   data-stale="{{ 'true' if md.stale or not md.weekly_forecast_display else 'false' }}"
+   data-version="{{ md.updated_at or '' }}|{{ md.weekly_forecast_date or '' }}"
+   data-sync="{{ 'on' if md.enabled else 'off' }}">
+    {% if md.weekly_forecast_display %}
+    Tahminler: {{ md.weekly_forecast_display }} · {{ 'GitHub Actions' if md.source == 'github_actions' else 'yerel çalıştırma' }}{% if md.stale %} — {{ md.age_days }} gündür yeni tahmin gelmedi{% endif %}
+    {% else %}Henüz haftalık tahmin verisi yok{% endif %}
+</p>
+{% endif %}

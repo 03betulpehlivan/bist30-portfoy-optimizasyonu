@@ -12,7 +12,43 @@
         }
 
         // Sayfa yüklendiğinde disclaimer kontrolü ve portföyleri yükle
+        function watchForecastUpdates() {
+            const badges = document.querySelectorAll('.forecast-freshness');
+            if (badges[0]?.dataset.sync !== 'on') return;
+            let version = badges[0].dataset.version;
+            let busy = false;
+            async function refresh() {
+                if (busy || document.hidden) return;
+                busy = true;
+                try {
+                    const response = await fetch('/api/market_data_status', {cache: 'no-store'});
+                    if (!response.ok) return;
+                    const md = await response.json();
+                    if (!md.weekly_forecast_display) return;
+                    const next = (md.updated_at || '') + '|' + md.weekly_forecast_date;
+                    const source = md.source === 'github_actions' ? 'GitHub Actions' : 'yerel çalıştırma';
+                    const age = md.stale ? ' — ' + md.age_days + ' gündür yeni tahmin gelmedi' : '';
+                    for (const badge of badges) {
+                        badge.dataset.stale = String(md.stale);
+                        badge.textContent = 'Tahminler: ' + md.weekly_forecast_display + ' · ' + source + age;
+                    }
+                    if (version !== next && document.querySelector('#tab-weekly.active')) {
+                        await loadWeeklyForecasts();
+                    }
+                    version = next;
+                } catch (error) {
+                    console.warn('Tahmin durumu güncellenemedi', error);
+                } finally {
+                    busy = false;
+                }
+            }
+            document.addEventListener('visibilitychange', refresh);
+            setTimeout(refresh, 25000);
+            setInterval(refresh, 60000);
+        }
+
         window.onload = function () {
+            watchForecastUpdates();
             checkDisclaimer();
             loadSavedPortfolios();
             loadBistLiveTicker();

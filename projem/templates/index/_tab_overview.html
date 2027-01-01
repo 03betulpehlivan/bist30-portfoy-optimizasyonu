@@ -226,6 +226,9 @@
                     </style>
 
                     <div class="overview-bento">
+                        {% with badge_id='overviewFreshnessBadge' %}
+                            {% include 'index/_freshness.html' %}
+                        {% endwith %}
                         <div class="bento-grid">
                             <a href="javascript:void(0)"
                                 onclick="switchTab('analysis', document.querySelector('.nav-item[onclick*=\'analysis\']'))"
